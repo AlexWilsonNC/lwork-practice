@@ -937,6 +937,9 @@ const EventPage = () => {
 
     const isModernEvent = is2025Event || is2026Event;
     const noPhaseDataEvents = [
+        '2027_LAIC',
+        '2027_GDANSK',
+        '2027_BUENOS-AIRES',
         '2027_PUEBLA',
         '2027_NICE',
         '2027_LOUISVILLE',

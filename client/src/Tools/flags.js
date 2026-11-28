@@ -1,3 +1,5 @@
+// if RS - change to CS for Serbia and Montenegro
+
 import argentina from '../assets/flags/argentina.png';
 import andorra from '../assets/flags/andorra.png';
 import australia from '../assets/flags/australia.png';

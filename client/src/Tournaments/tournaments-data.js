@@ -2097,9 +2097,7 @@ const tournamentList = [
         "eventLogo": regional25,
         "date": "Oct 31, 2026",
         "flag": poland,
-        "location": "Gdańsk, Poland",
-        "eventSite": "https://www.trainerchampionships.com/event/gdansk-2027/",
-        "results": false
+        "location": "Gdańsk, Poland"
     },
     {
         "id": "2027_SEATTLE",
@@ -2130,9 +2128,7 @@ const tournamentList = [
         "eventLogo": championshipSeries27,
         "date": "Nov 14, 2026",
         "flag": argentina,
-        "location": "Buenos Aires, Argentina",
-        "eventSite": "https://www.trainerchampionships.com/event/buenos-aires-2027/",
-        "results": false
+        "location": "Buenos Aires, Argentina"
     },
     {
         "id": "2027_LAIC",
@@ -2141,9 +2137,7 @@ const tournamentList = [
         "eventLogo": internats25,
         "date": "Nov 20, 2026",
         "flag": brazil,
-        "location": "São Paulo, Brazil",
-        "eventSite": "https://championships.pokemon.com/en-us/about/international-championships",
-        "results": false
+        "location": "São Paulo, Brazil"
     },
     {
         "id": "2027_STUTTGART",

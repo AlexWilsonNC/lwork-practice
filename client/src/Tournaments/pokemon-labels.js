@@ -1,5 +1,17 @@
 const customLabelsConfig = {
     '2027': {
+        'blank-venusaur-mega': 'Mega Venusaur',
+        'blank-charizard-mega-y': 'Mega Charizard Y',
+        'froslass-mega-dudunsparce': 'Froslass Dudunsparce',
+        'talonflame-dusknoir': 'Talonflame Dusknoir',
+        'blank-rayquaza-mega': 'Mega Rayquaza',
+        'kangaskhan-mega-clefairy': 'Basic Box',
+        'joltik-pikachu': 'Joltik Box',
+        'seaking-thwackey': 'Festival Lead',
+        'blank-toucannon': 'Toucannon',
+        'blank-clefairy': 'Clefairy Box',
+        'dragapult-toucannon': 'Dragapult',
+        'blank-hydrapple': 'Hydrapple',
         'cinccino-metang': 'Cinccino',
         'ogerpon-arboliva': 'Arboliva',
         'mew-clefairy': 'Mew Box',
