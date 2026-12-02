@@ -1,5 +1,10 @@
 const customLabelsConfig = {
     '2027': {
+        'blank-dragonite-mega': 'Mega Dragonite',
+        'blank-alakazam': 'Alakazam',
+        'blank-camerupt-mega': 'Mega Camerupt',
+        'golisopod-mega-arboliva': 'Mega Golisopod Arboliva',
+        'absol-mega-audino-mega': 'Mega Absol Audino',
         'blank-venusaur-mega': 'Mega Venusaur',
         'blank-charizard-mega-y': 'Mega Charizard Y',
         'froslass-mega-dudunsparce': 'Froslass Dudunsparce',

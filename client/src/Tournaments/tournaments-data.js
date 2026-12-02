@@ -2146,9 +2146,7 @@ const tournamentList = [
         "eventLogo": regional25,
         "date": "Nov 28, 2026",
         "flag": germany,
-        "location": "Stuttgart, Germany",
-        "eventSite": "https://www.trainerchampionships.com/event/stuttgart-2027/",
-        "results": false
+        "location": "Stuttgart, Germany"
     },
     {
         "id": "2027_LAS-VEGAS",
