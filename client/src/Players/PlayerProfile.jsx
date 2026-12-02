@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { useTheme } from '../contexts/ThemeContext';
@@ -81,6 +81,12 @@ const logos = {
     championshipSeries27: championshipSeries27,
     ptcgo: ptcgo,
 }
+
+const playerRedirects = {
+    'igor-costa-PT': 'igor-costa-US',
+    'james-cox-AU': 'james-cox-NL',
+    'takashi-yoneda-JP': 'takashi-yoneda-US',
+};
 
 const PlayerProfileContainer = styled.div`
   background: ${({ theme }) => theme.body};
@@ -294,6 +300,7 @@ const getPlacementSuffix = (placement) => {
 
 const PlayerProfile = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const { theme } = useTheme();
     const [player, setPlayer] = useState(null);
     const [error, setError] = useState(null);
@@ -311,21 +318,42 @@ const PlayerProfile = () => {
         .join(' ');
 
     useEffect(() => {
-        const fetchPlayerData = async () => {
-            try {
-                const response = await fetch(`/api/players/${id}`);
-                if (!response.ok) {
-                    throw new Error('Player not found');
-                }
-                const data = await response.json();
-                setPlayer(data);
-            } catch (error) {
+    setError(null);
+    setPlayer(null);
+
+    // Redirect players who have changed countries
+    const redirectedId = playerRedirects[id];
+
+    if (redirectedId) {
+        navigate(`/player/${redirectedId}`, { replace: true });
+        return;
+    }
+
+    const controller = new AbortController();
+
+    const fetchPlayerData = async () => {
+        try {
+            const response = await fetch(`/api/players/${id}`, {
+                signal: controller.signal,
+            });
+
+            if (!response.ok) {
+                throw new Error('Player not found');
+            }
+
+            const data = await response.json();
+            setPlayer(data);
+        } catch (error) {
+            if (error.name !== 'AbortError') {
                 setError(error.message);
             }
-        };
+        }
+    };
 
-        fetchPlayerData();
-    }, [id]);
+    fetchPlayerData();
+
+    return () => controller.abort();
+}, [id, navigate]);
 
     if (error) {
         return (
@@ -455,7 +483,7 @@ const PlayerProfile = () => {
     const isSpecialEvent = (name, flag, eventId) => {
         const specialCases = [
             { name: 'igor costa', flag: 'US', events: ['2012_WORLDS', '2014_WORLDS', '2015_WORLDS'], newFlag: 'PT' },
-            { name: 'james cox', flag: 'NL', events: ['2019_WORLDS', '2020_LAIC', '2022_WORLDS'], newFlag: 'AU' },
+            { name: 'james cox', flag: 'NL', events: ['2019_WORLDS', '2020_LAIC', '2022_WORLDS'], newFlag: 'AU' }
         ];
 
         for (const specialCase of specialCases) {
@@ -464,7 +492,7 @@ const PlayerProfile = () => {
             }
         }
 
-        return flag; // Return the original flag if no special case matches
+        return flag;
     };
 
     return (

@@ -128,6 +128,8 @@ import palkiaOrigin from '../../public/assets/sprites/palkia-origin.png'
 import pikarom from '../../public/assets/sprites/pikachu-zekrom-tagteam.png'
 import giratina from '../../public/assets/sprites/giratina.png'
 import pidgeotto from '../../public/assets/sprites/pidgeotto.png'
+import naganadel from '../../public/assets/sprites/naganadel.png'
+import blacephalon from '../../public/assets/sprites/blacephalon.png'
 import oranguru from '../../public/assets/sprites/oranguru.png'
 
 const ArticleContainer = styled.div`
@@ -169,7 +171,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Oct 11, 2026</p>
+          <p>Last Updated: Dec 1, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -179,6 +181,50 @@ const ArchiveUpdates = () => {
         <div className='article-content archive-updates'>
 
           {/* <hr className='archive-updates-mini-hr'></hr> */}
+
+          <hr className='title-hr' />
+          <br />
+          <h3 className='boxxed'>December 2026</h3>
+          <br />
+          <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
+
+          
+          <h4 className='archive-update-h4'><a href='/tournaments/2020_SHEFFIELD/masters'>2020 Sheffield Regionals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2020_SHEFFIELD/masters/João%20Pires-PT' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blacephalon} alt="sprite" />
+              <img className="sprite second-sprite" src={naganadel} alt="sprite" />
+            </div>
+            <p>João Pires (Masters) - 55<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_WORLDS'>2017 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_WORLDS/masters/Zach%20Lesage-CA' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={decidueye} alt="sprite" />
+              <img className="sprite second-sprite" src={vileplume} alt="sprite" />
+            </div>
+            <p>Zach Lesage (Masters) - 113<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2016_WORLDS/seniors'>2016 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2016_WORLDS/seniors/Jackson%20Ford-CA' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={greninja} alt="sprite" />
+            </div>
+            <p>Jackson Ford (Seniors) - 31<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
 
           <hr className='title-hr' />
           <br />
