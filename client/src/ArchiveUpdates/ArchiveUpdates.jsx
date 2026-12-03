@@ -499,7 +499,7 @@ const ArchiveUpdates = () => {
               <img className="sprite" src={blank} alt="sprite" />
               <img className="sprite second-sprite" src={gengar} alt="sprite" />
             </div>
-            <p>Maximilian Armitage (Juniors) - 13<sup>th</sup> Place <span>2010 US Nationals</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+            <p>Maximilian Armitage (Juniors) - 5<sup>th</sup> Place <span>2010 US Nationals</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
           <p className='shortcircuited'><strong>Correction:</strong> Played Cursegar, not Machamp.</p>
 
