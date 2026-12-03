@@ -504,6 +504,9 @@ const customLabelsConfig = {
         'gengar-gmax-houndoom': 'Gengar VMAX',
     },
     '2022': {
+        'gyarados-vmax-jolteon': 'Gyarados VMAX',
+        'blank-inteleon': 'Inteleon Box',
+        'inteleon-frosmoth': 'Inteleon Frosmoth',
         'blank-substitute': 'Other',
         'gengar-gmax-houndoom': 'Gengar VMAX',
         'arceus-corviknight-gmax': 'Arceus Corviknight VMAX',
@@ -514,6 +517,7 @@ const customLabelsConfig = {
         'hariyama-houndoom': 'Single Strike',
         'tyranitar-houndoom': 'Single Strike',
         'blank-inteleon-vmax': 'Rapid Strike',
+        'blank-calyrex-ice-rider': 'Ice Rider Calyrex',
         'arceus-calyrex-ice-rider': 'Ice Rider Arceus',
         'blank-gengar-gmax': 'Gengar VMAX',
         'blank-arceus': 'Arceus VSTAR',
@@ -717,6 +721,7 @@ const customLabelsConfig = {
         'regirock-honchkrow': 'Regirock Walls',
     },
     '2019': {
+        'blank-weavile': 'Dark Box',
         'zygarde-complete-buzzwole': 'Zygarde Buzzroc',
         'gardevoir-zoroark': 'Gardevoir GX',
         'lycanroc-dusk-non-gmax-persian-alola': 'Lycanroc Perisan',
@@ -877,6 +882,7 @@ const customLabelsConfig = {
         'blank-buzzwole': 'Buzzwole',
     },
     '2018': {
+        'blank-necrozma-ultra': 'Ultra Necrozma',
         'zoroark-magcargo': 'Zoroark Magcargo',
         'zoroark-magnezone': 'Zoroark Magnezone',
         'zoroark-garbodor': 'Zoroark Garbodor',

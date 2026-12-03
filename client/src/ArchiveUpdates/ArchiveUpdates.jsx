@@ -131,6 +131,9 @@ import pidgeotto from '../../public/assets/sprites/pidgeotto.png'
 import naganadel from '../../public/assets/sprites/naganadel.png'
 import blacephalon from '../../public/assets/sprites/blacephalon.png'
 import oranguru from '../../public/assets/sprites/oranguru.png'
+import frosmoth from '../../public/assets/sprites/frosmoth.png'
+import charizardShiny from '../../public/assets/sprites/charizard-shiny.png'
+import mew from '../../public/assets/sprites/mew.png'
 
 const ArticleContainer = styled.div`
     width: 100%;
@@ -171,7 +174,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 1, 2026</p>
+          <p>Last Updated: Dec 3, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -188,7 +191,119 @@ const ArchiveUpdates = () => {
           <br />
           <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
 
-          
+          <h4 className='archive-update-h4'><a href='/tournaments/2022_WORLDS'>2022 Worlds</a></h4>
+          <br></br>
+
+          <a
+            href='/tournaments/2022_WORLDS/masters/Cristian%20Sarnataro-IT'
+            className='new-div-fix-wrap golden-highlight'
+          >
+            <div className="player-deck-icons">
+              <img className="sprite" src={palkiaOrigin} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+
+            <div className="golden-discovery-content">
+              <span className="golden-discovery-label">
+                ✦ HIGHLIGHT · WORLDS TOP 32
+              </span>
+
+              <p>
+                Cristian Sarnataro (Masters) - 18<sup>th</sup> Place
+                <span className='small-text-archive archive-update-has-list'>
+                  list&nbsp;✔
+                </span>
+              </p>
+            </div>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={charizardShiny} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Pedro Pertusi (Juniors) - 43<sup>rd</sup> Place</p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Kim%20Pobega-IT' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={palkiaOrigin} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Kim Pobega (Masters) - 95<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Liliana%20Imrichová-SK' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={palkiaOrigin} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Liliana Imrichová (Masters) - 104<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Travis%20Beckwith-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={mew} alt="sprite" />
+              <img className="sprite second-sprite" src={genesect} alt="sprite" />
+            </div>
+            <p>Travis Beckwith (Masters) - 114<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Bert%20Wolters-NL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={arceus} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Bert Wolters (Masters) - 129<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Mateusz%20Łaszkiewicz-PL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={palkiaOrigin} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Mateusz Łaszkiewicz (Masters) - 134<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Julius%20Brunfeldt-FI' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={inteleon} alt="sprite" />
+              <img className="sprite second-sprite" src={frosmoth} alt="sprite" />
+            </div>
+            <p>Julius Brunfeldt (Masters) - 154<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Noah%20Sakadjian-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={arceus} alt="sprite" />
+              <img className="sprite second-sprite" src={mewtwo} alt="sprite" />
+            </div>
+            <p>Noah Sakadjian (Masters) - 162<sup>nd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Piotr%20Orleański-PL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Piotr Orleański (Masters) - 176<sup>rd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2022_JOINVILLE/masters'>2022 Joinville Regionals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2022_JOINVILLE/masters/Otavio%20Gouveia-BR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={inteleon} alt="sprite" />
+            </div>
+            <p>Otavio Gouveia (Masters) - 16<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
           <h4 className='archive-update-h4'><a href='/tournaments/2020_SHEFFIELD/masters'>2020 Sheffield Regionals</a></h4>
           <br></br>
 
@@ -202,8 +317,113 @@ const ArchiveUpdates = () => {
 
           <hr className='archive-updates-mini-hr'></hr>
 
+          <h4 className='archive-update-h4'><a href='/tournaments/2019_WORLDS'>2019 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2019_WORLDS/seniors/Noah%20Sakadjian-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={pikarom} alt="sprite" />
+            </div>
+            <p>Noah Sakadjian (Seniors) - 21<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2018_WORLDS'>2018 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2018_WORLDS/masters/Athavan%20Balendran-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={rayquaza} alt="sprite" />
+            </div>
+            <p>Athavan Balendran (Masters) - 44<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Kian%20Amini-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Kian Amini (Masters) - 47<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Bryan%20de%20Vries-NL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Bryan de Vries (Masters) - 59<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Bert%20Wolters-NL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Bert Wolters (Masters) - 70<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Haruki%20Satoyama-JP' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Haruki Satoyama (Masters) - 98<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Connor%20Finton-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Connor Finton (Masters) - 102<sup>nd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Riley%20Hulbert-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={buzzwole} alt="sprite" />
+              <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
+            </div>
+            <p>Riley Hulbert (Masters) - 115<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Jake%20Ewart-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={greninja} alt="sprite" />
+            </div>
+            <p>Jake Ewart (Masters) - 118<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
           <h4 className='archive-update-h4'><a href='/tournaments/2017_WORLDS'>2017 Worlds</a></h4>
           <br></br>
+
+          <a
+            href='/tournaments/2017_WORLDS/masters/Haruki%20Satoyama-JP'
+            className='new-div-fix-wrap golden-highlight'
+          >
+            <div className="player-deck-icons">
+              <img className="sprite" src={decidueye} alt="sprite" />
+              <img className="sprite second-sprite" src={ninetalesalola} alt="sprite" />
+            </div>
+
+            <div className="golden-discovery-content">
+              <span className="golden-discovery-label">
+                ✦ HIGHLIGHT · WORLDS TOP 32
+              </span>
+
+              <p>
+                Haruki Satoyama (Masters) - 32<sup>nd</sup> Place
+                <span className='small-text-archive archive-update-has-list'>
+                  list&nbsp;✔
+                </span>
+              </p>
+            </div>
+          </a>
 
           <a href='/tournaments/2017_WORLDS/masters/Zach%20Lesage-CA' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
@@ -218,6 +438,29 @@ const ArchiveUpdates = () => {
           <h4 className='archive-update-h4'><a href='/tournaments/2016_WORLDS/seniors'>2016 Worlds</a></h4>
           <br></br>
 
+          <a
+            href='/tournaments/2016_WORLDS/masters/Diego%20Cassiraga-AR'
+            className='new-div-fix-wrap golden-highlight'
+          >
+            <div className="player-deck-icons">
+              <img className="sprite" src={bronzong} alt="sprite" />
+              <img className="sprite second-sprite" src={genesect} alt="sprite" />
+            </div>
+
+            <div className="golden-discovery-content">
+              <span className="golden-discovery-label">
+                ✦ HIGHLIGHT · WORLDS TOP 64
+              </span>
+
+              <p>
+                Diego Cassiraga (Masters) - 35<sup>th</sup> Place
+                <span className='small-text-archive archive-update-has-list'>
+                  list&nbsp;✔
+                </span>
+              </p>
+            </div>
+          </a>
+
           <a href='/tournaments/2016_WORLDS/seniors/Jackson%20Ford-CA' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={blank} alt="sprite" />
@@ -226,13 +469,47 @@ const ArchiveUpdates = () => {
             <p>Jackson Ford (Seniors) - 31<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
+          <a href='/tournaments/2016_WORLDS/juniors/' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={joltik} alt="sprite" />
+              <img className="sprite second-sprite" src={pumpkaboo} alt="sprite" />
+            </div>
+            <p>Mateus Carvalho Rocha (Juniors) - 22<sup>nd</sup> Place</p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2015_NATS_US'>2015 US Nationals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2015_NATS_US/masters/Maximilian%20Armitage-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={seismitoad} alt="sprite" />
+              <img className="sprite second-sprite" src={crobat} alt="sprite" />
+            </div>
+            <p>Maximilian Armitage (Masters) - 33<sup>rd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <p style={{ fontWeight: 600 }}>Corrections:</p>
+
+          <a href='/tournaments/2010_NATS_US/juniors' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={gengar} alt="sprite" />
+            </div>
+            <p>Maximilian Armitage (Juniors) - 13<sup>th</sup> Place <span>2010 US Nationals</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+          <p className='shortcircuited'><strong>Correction:</strong> Played Cursegar, not Machamp.</p>
+
           <hr className='title-hr' />
           <br />
           <h3 className='boxxed'>October 2026</h3>
           <br />
           <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
 
-          
+
           <h4 className='archive-update-h4'><a href='/tournaments/2020_SHEFFIELD/masters'>2020 Sheffield Regionals</a></h4>
           <br></br>
 
@@ -557,7 +834,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <h4 className='archive-update-h4'><a href='/tournaments/2015_WORLDS'>2015 Worlds</a></h4>
           <br></br>
 
@@ -577,7 +854,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <h4 className='archive-update-h4'><a href='/tournaments/2014_WORLDS'>2014 Worlds</a></h4>
           <br></br>
 
@@ -590,7 +867,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <h4 className='archive-update-h4'><a href='/tournaments/2013_WORLDS'>2013 Worlds</a></h4>
           <br></br>
 
@@ -765,7 +1042,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <h4 className='archive-update-h4'><a href='/tournaments/2017_WORLDS/masters'>2017 Worlds</a></h4>
           <br></br>
 
@@ -1604,7 +1881,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <a href='/tournaments/2012_WORLDS/masters/Xavier%20Chua-SG' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={celebi} alt="sprite" />
@@ -1748,7 +2025,7 @@ const ArchiveUpdates = () => {
             </div>
             <p>Josh Marking (Masters) - 52<sup>nd</sup> Place <span>2015 Worlds</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
-          
+
           <a href='/tournaments/2015_WORLDS/masters' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={blank} alt="sprite" />
@@ -1829,7 +2106,7 @@ const ArchiveUpdates = () => {
             <p>Jonathan Paranada (Masters) - 88<sup>th</sup> Place <span>2015 Worlds</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
-          
+
           <a href='/tournaments/2015_WORLDS/masters/Nathan%20Brower-US' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={groudonprimal} alt="sprite" />
@@ -1869,7 +2146,7 @@ const ArchiveUpdates = () => {
             </div>
             <p>Kristy Britton (Masters) - 104<sup>th</sup> Place <span>2015 Worlds</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
-          
+
           <a href='/tournaments/2015_WORLDS/masters' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={seismitoad} alt="sprite" />
@@ -1877,7 +2154,7 @@ const ArchiveUpdates = () => {
             </div>
             <p>Manuel Riemis (Masters) - 106<sup>th</sup> Place <span>2015 Worlds</span> <span className='small-text-archive archive-update-nolist'>list&nbsp;X</span></p>
           </a>
-          
+
           <a href='/tournaments/2015_WORLDS/masters' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={groudonprimal} alt="sprite" />
@@ -1951,7 +2228,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
-          
+
           <a href='/tournaments/2010_WORLDS/masters/Stephan%20Nørregård-DK' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={gengar} alt="sprite" />
@@ -2067,10 +2344,10 @@ const ArchiveUpdates = () => {
 
 
           <p className='shout-out'>Shout-out to all the people I personally pestered for their lists, <a href='https://x.com/Whimsicast' target='_blank' rel='noopener noreferrer'>Whimsicast</a> for some of the 2015 Worlds lists and the 2010 Worlds list, Limitless for the Top 128 list, and <a href='https://x.com/2_riskee' target='_blank'>@2_riskee</a> for finding the Stadium Challenge lists on pokegym! (all three sources below)</p>
-          <ul className='shout-out' style={{marginTop: '-15px', marginLeft: '25px', display: 'flex', flexDirection: 'row'}}>
-            <li style={{marginRight: '35px'}}><a href='https://pokegym.net/community/index.php?threads/deck-that-got-me-to-worlds.8595/' target='_blank'>source 1</a></li>
-            <li style={{marginRight: '35px'}}><a href='https://pokegym.net/community/index.php?threads/east-coast-stadium-challenge-report.8765/' target='_blank'>source 2</a></li>
-            <li style={{marginRight: '35px'}}><a href='https://pokegym.net/community/index.php?threads/10-under-top-4-decks.8761/#post-106724' target='_blank'>source 3</a></li>
+          <ul className='shout-out' style={{ marginTop: '-15px', marginLeft: '25px', display: 'flex', flexDirection: 'row' }}>
+            <li style={{ marginRight: '35px' }}><a href='https://pokegym.net/community/index.php?threads/deck-that-got-me-to-worlds.8595/' target='_blank'>source 1</a></li>
+            <li style={{ marginRight: '35px' }}><a href='https://pokegym.net/community/index.php?threads/east-coast-stadium-challenge-report.8765/' target='_blank'>source 2</a></li>
+            <li style={{ marginRight: '35px' }}><a href='https://pokegym.net/community/index.php?threads/10-under-top-4-decks.8761/#post-106724' target='_blank'>source 3</a></li>
           </ul>
 
           <hr className='title-hr' />
@@ -2140,7 +2417,7 @@ const ArchiveUpdates = () => {
             </div>
             <p>Jason Windham (Masters) - 26<sup>th</sup> Place <span>2007 Worlds</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
-          
+
           <hr className='title-hr' />
           <br />
           <h3 className='boxxed'>August 2025</h3>
@@ -2247,7 +2524,7 @@ const ArchiveUpdates = () => {
           </a>
 
           <a href='/tournaments/2007_WORLDS/masters' className='new-div-fix-wrap'>
-          <div className="player-deck-icons">
+            <div className="player-deck-icons">
               <img className="sprite" src={blank} alt="sprite" />
               <img className="sprite second-sprite" src={unownexclamation} alt="sprite" />
             </div>

@@ -9,6 +9,80 @@
     width: 800px;
     height: 480px;
 } */
+.new-div-fix-wrap.golden-highlight {
+    position: relative;
+    align-self: flex-start;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    gap: 8px;
+    padding: 10px 15px 6px 0px;
+    margin: 0 0 12px;
+    border: 1px solid #d4a537;
+    border-right: 4px solid #e8b94f;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(218, 165, 32, 0.06),
+        rgba(218, 165, 32, 0.20)
+    );
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+.golden-highlight .golden-discovery-content {
+    flex: 1;
+    min-width: 0;
+}
+.golden-highlight .golden-discovery-label {
+    display: block;
+    color: #c99b32;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+}
+.golden-highlight p {
+    margin: 0;
+    font-weight: 600;
+}
+.new-div-fix-wrap.golden-highlight .player-deck-icons {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+.golden-highlight .archive-update-has-list {
+    color: #c99b32 !important;
+    border-color: #c99b32;
+}
+.new-div-fix-wrap.golden-highlight:hover {
+    color: inherit !important;
+    text-decoration: none;
+    background: rgba(218, 165, 32, 0.20);
+    box-shadow: 0 0 5px rgba(218, 165, 32, 0.25);
+}
+@media screen and (max-width: 600px) {
+    .new-div-fix-wrap.golden-highlight {
+        padding: 10px 8px 10px 4px;
+        gap: 4px;
+    }
+
+    .golden-highlight .golden-discovery-label {
+        font-size: 8px;
+        letter-spacing: 0.6px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .new-div-fix-wrap.golden-highlight {
+        transition: none;
+    }
+
+    .new-div-fix-wrap.golden-highlight:hover {
+        transform: none;
+    }
+}
  .margin-top-article {
     margin-top: 25px !important;
  }
