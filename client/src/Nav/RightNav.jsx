@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 import { AuthContext } from '../contexts/AuthContext';
-import twitterIcon from '../assets/social-media-icons/x-mark.png';
+import twitterIcon from '../assets/social-media-icons/x.png';
 import discordIcon from '../assets/social-media-icons/community.png';
 import patreonIcon from '../assets/social-media-icons/support.png';
 import emailIcon from '../assets/social-media-icons/contact.png';
@@ -238,7 +238,6 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
           ?.classList.remove('social-icon-fallback-hidden');
       }}
     />
-
     <span
       className="material-symbols-outlined social-icon-fallback-hidden"
       aria-hidden="true"
@@ -263,7 +262,6 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
           ?.classList.remove('social-icon-fallback-hidden');
       }}
     />
-
     <span
       className="material-symbols-outlined social-icon-fallback-hidden"
       aria-hidden="true"
@@ -288,7 +286,6 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
           ?.classList.remove('social-icon-fallback-hidden');
       }}
     />
-
     <span
       className="material-symbols-outlined social-icon-fallback-hidden"
       aria-hidden="true"
@@ -311,7 +308,6 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
           ?.classList.remove('social-icon-fallback-hidden');
       }}
     />
-
     <span
       className="material-symbols-outlined social-icon-fallback-hidden"
       aria-hidden="true"

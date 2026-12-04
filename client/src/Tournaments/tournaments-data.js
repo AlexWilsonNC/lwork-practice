@@ -82,6 +82,7 @@ import taiwan from '../assets/flags/taiwan.png';
 import thailand from '../assets/flags/thailand.png';
 import usa from '../assets/flags/usa.png';
 import uk from '../assets/flags/uk.png';
+import uae from '../assets/flags/united-arab-emirates.png';
 import unknown from '../assets/flags/unknown.png';
 import online from '../assets/flags/wifi.png';
 
@@ -3370,6 +3371,86 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "Mar 15, 2019",
         "flag": usa
+    },
+    {
+        "id": "2019_TORONTO",
+    "name": "Toronto Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 8, 2019",
+    "flag": canada
+    },
+    {
+        "id": "2019_CANNES",
+    "name": "Cannes Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 23, 2019",
+    "flag": france
+    },
+    {
+        "id": "2019_COLLINSVILLE",
+    "name": "Collinsville Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 22, 2019",
+    "flag": usa
+    },
+    {
+        "id": "2019_PERU",
+    "name": "Peru Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 9, 2019",
+    "flag": peru
+    },
+    {
+        "id": "2019_COSTA-RICA",
+    "name": "Costa Rica Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 9, 2019",
+    "flag": costaRica
+    },
+    {
+        "id": "2019_MEXICO",
+    "name": "Mexico Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 2, 2019",
+    "flag": mexico
+    },
+    {
+        "id": "2019_CAMPINAS",
+    "name": "Campinas Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 2, 2019",
+    "flag": brazil
+    },
+    {
+        "id": "2019_ARGENTINA",
+    "name": "Argentina Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jan 19, 2019",
+    "flag": argentina
+    },
+    {
+        "id": "2019_DALLAS",
+    "name": "Dallas Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 18, 2019",
+    "flag": usa
+    },
+    {
+        "id": "2019_DUBAI",
+    "name": "Dubai Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jan 4, 2019",
+    "flag": uae
     },
 ];
 

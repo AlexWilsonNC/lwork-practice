@@ -116,6 +116,7 @@ import uk from '../assets/flags/uk.png';
 import uruguay from '../assets/flags/uruguay.png';
 import guatemala from '../assets/flags/guatemala.png';
 import bolivia from '../assets/flags/bolivia.png';
+import uae from '../assets/flags/united-arab-emirates.png';
 import all from '../assets/flags/all.png';
 import unknown from '../assets/flags/unknown.png';
 import online from '../assets/flags/wifi.png';
@@ -173,6 +174,7 @@ const flagForDiffPurpose = {
     uruguay: uruguay,
     guatemala: guatemala,
     bolivia: bolivia,
+    uae: uae,
     all: all,
     unknown: unknown,
 };

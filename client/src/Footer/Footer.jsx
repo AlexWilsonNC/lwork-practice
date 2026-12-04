@@ -1,6 +1,6 @@
 import '../css/footer.css';
 import React from 'react';
-import twitterIcon from '../assets/social-media-icons/x-mark.png';
+import twitterIcon from '../assets/social-media-icons/x.png';
 import discordIcon from '../assets/social-media-icons/community.png';
 import patreonIcon from '../assets/social-media-icons/support.png';
 import emailIcon from '../assets/social-media-icons/contact.png';
