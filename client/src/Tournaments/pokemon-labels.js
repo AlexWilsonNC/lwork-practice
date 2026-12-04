@@ -948,6 +948,8 @@ const customLabelsConfig = {
     },
     '2017': {
         'lurantis-tapu-bulu': 'Lurantis Tapu Bulu',
+        'golisopod-eevee': 'Golisopod',
+        'blank-golisopod': 'Golisopod',
         'blank-scizor-mega': 'Mega Scizor',
         'drampa-garbodor': 'Drampa Garbodor',
         'espeon-garbodor': 'Espeon Garbodor',
@@ -997,6 +999,7 @@ const customLabelsConfig = {
         'alakazam-mega-espeon': 'Mega Alakazam',
     },
     '2016': {
+        'seismitoad-crawdaunt': 'Seismitoad Crawdaunt',
         'blank-zoroark': 'Zoroark',
         'blank-yveltal': 'Yveltal',
         'blank-exeggutor': 'Exeggutor',

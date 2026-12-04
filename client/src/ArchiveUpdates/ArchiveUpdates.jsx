@@ -87,6 +87,7 @@ import hypno from '../../public/assets/sprites/hypno.png'
 import malamar from '../../public/assets/sprites/malamar.png'
 import ultranecrozma from '../../public/assets/sprites/necrozma-ultra.png'
 import zoroark from '../../public/assets/sprites/zoroark.png'
+import crawdaunt from '../../public/assets/sprites/crawdaunt.png'
 import lucario from '../../public/assets/sprites/lucario.png'
 import lycanroc from '../../public/assets/sprites/lycanroc-midnight.png'
 import greninja from '../../public/assets/sprites/greninja.png'
@@ -103,6 +104,7 @@ import xerneas from '../../public/assets/sprites/xerneas-active.png'
 import magcargo from '../../public/assets/sprites/magcargo.png'
 import lurantis from '../../public/assets/sprites/lurantis.png'
 import tapubulu from '../../public/assets/sprites/tapu-bulu.png'
+import vikavolt from '../../public/assets/sprites/vikavolt.png'
 import buzzwole from '../../public/assets/sprites/buzzwole.png'
 import hoopa from '../../public/assets/sprites/hoopa-unbound.png'
 import arceus from '../../public/assets/sprites/arceus.png'
@@ -174,7 +176,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 3, 2026</p>
+          <p>Last Updated: Dec 4, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -320,6 +322,14 @@ const ArchiveUpdates = () => {
           <h4 className='archive-update-h4'><a href='/tournaments/2019_WORLDS'>2019 Worlds</a></h4>
           <br></br>
 
+          <a href='/tournaments/2019_WORLDS/seniors/Hermanni%20Hietalahti-FI' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={malamar} alt="sprite" />
+              <img className="sprite second-sprite" src={giratina} alt="sprite" />
+            </div>
+            <p>Hermanni Hietalahti (Seniors) - 19<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
           <a href='/tournaments/2019_WORLDS/seniors/Noah%20Sakadjian-US' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={blank} alt="sprite" />
@@ -425,12 +435,36 @@ const ArchiveUpdates = () => {
             </div>
           </a>
 
+          <a href='/tournaments/2017_WORLDS/masters/Heddi%20Brahmi-FR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={drampa} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Heddi Brahmi (Masters) - 74<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
           <a href='/tournaments/2017_WORLDS/masters/Zach%20Lesage-CA' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={decidueye} alt="sprite" />
               <img className="sprite second-sprite" src={vileplume} alt="sprite" />
             </div>
             <p>Zach Lesage (Masters) - 113<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2017_WORLDS/masters/Vlastimil%20Bokr-CZ' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={golisopod} alt="sprite" />
+              <img className="sprite second-sprite" src={eevee} alt="sprite" />
+            </div>
+            <p>Vlastimil Bokr (Masters) - 122<sup>nd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2017_WORLDS/masters/Vighnesh%20Murthy-NZ' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={tapubulu} alt="sprite" />
+              <img className="sprite second-sprite" src={vikavolt} alt="sprite" />
+            </div>
+            <p>Vighnesh Murthy (Masters) - 125<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
@@ -459,6 +493,14 @@ const ArchiveUpdates = () => {
                 </span>
               </p>
             </div>
+          </a>
+
+          <a href='/tournaments/2016_WORLDS/masters/Carter%20Copeland-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={seismitoad} alt="sprite" />
+              <img className="sprite second-sprite" src={crawdaunt} alt="sprite" />
+            </div>
+            <p>Carter Copeland (Masters) - 105<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2016_WORLDS/seniors/Jackson%20Ford-CA' className='new-div-fix-wrap'>
@@ -502,6 +544,11 @@ const ArchiveUpdates = () => {
             <p>Maximilian Armitage (Juniors) - 5<sup>th</sup> Place <span>2010 US Nationals</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
           <p className='shortcircuited'><strong>Correction:</strong> Played Cursegar, not Machamp.</p>
+
+          <hr className='archive-updates-mini-hr'></hr>
+          <p className='shout-out'>- Shout-out to <a href='https://x.com/Whimsicast' target='_blank' rel='noopener noreferrer'>Whimsicast</a> for all of the above discoveries!</p>
+
+
 
           <hr className='title-hr' />
           <br />

@@ -241,11 +241,11 @@ const Homepage = () => {
                                     <img className='card-image' src={archiveUpdateImg} />
                                     <img className='card-profile-pic transparent-profile-pic' src={legendsLogoProfile} />
                                     <div className='homepage-box-content'>
-                                        <h3><span className='new-color'>More</span> long-lost <span className='new-color'>Worlds</span> Decks Discovered!</h3>
-                                        <p>A ton of decks, from 2007 through 2019 Worlds, were discovered and documented in September! Nationals and Internationals results too!</p>
+                                        <h3><span className='new-color'>New</span> long-lost <span className='new-color'>Retro</span> Decks Discovered!</h3>
+                                        <p>We've archived newly discovered results, ranging from 2015 US Nationals to the 2022 Worlds Championships! Check out these once lost decks!</p>
                                     </div>
                                     <div className='card-date-plus-read'>
-                                        <p>Oct 1, 2026</p>
+                                        <p>Dec 4, 2026</p>
                                         <p>View Updates</p>
                                     </div>
                                 </WrappedFeature>
@@ -497,11 +497,11 @@ const Homepage = () => {
                                 <img className='card-image' src={archiveUpdateImg} />
                                 <img className='card-profile-pic transparent-profile-pic' src={legendsLogoProfile} />
                                 <div className='homepage-box-content'>
-                                    <h3><span className='new-color'>More</span> long-lost <span className='new-color'>Worlds</span> Decks Discovered!</h3>
-                                    <p>A ton of decks, from 2007 through 2019 Worlds, were discovered and documented in September! Nationals and Internationals results too!</p>
+                                    <h3><span className='new-color'>New</span> long-lost <span className='new-color'>Retro</span> Decks Discovered!</h3>
+                                    <p>We've archived newly discovered results, ranging from 2015 US Nationals to the 2022 Worlds Championships! Check out these once lost decks!</p>
                                 </div>
                                 <div className='card-date-plus-read'>
-                                    <p>Oct 1, 2026</p>
+                                    <p>Dec 4, 2026</p>
                                     <p>View Updates</p>
                                 </div>
                             </WrappedFeature>

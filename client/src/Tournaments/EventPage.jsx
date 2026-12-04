@@ -793,6 +793,7 @@ const forcedArchetypeSprites = {
     'Mega Manectric': ['manectric-mega'],
     'Darkrai-EX': ['darkrai'],
     'Yanmega PRIME': ['yanmega'],
+    'Golisopod': ['golisopod'],
     'Empoleon': ['empoleon'],
     'Scizor': ['scizor'],
     'Flygon': ['flygon'],
