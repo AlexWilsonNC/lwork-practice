@@ -3516,6 +3516,14 @@ const tournamentList = [
     "date": "Oct 21, 2018",
     "flag": chile
     },
+    {
+        "id": "2019_MEMPHIS",
+    "name": "Memphis Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 5, 2018",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {

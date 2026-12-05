@@ -846,6 +846,10 @@ const customLabelsConfig = {
         'zoroark-magcargo': 'Zoroark Magcargo',
         'buzzwole-tapu-koko': 'Buzzwole Spread',
         'golisopod-weavile': 'Golisopod Weavile',
+        'blank-golisopod': 'Golisopod',
+        'glaceon-zoroark': 'Glaceon Zoroark',
+        'gardevoir-sylveon': 'Gardevoir Sylveon',
+        'ho-oh-reshiram': 'Ho-Oh Reshiram',
         // expanded
         'zygarde-complete-lycanroc-midnight': 'Zygarde Lycanroc',
         'garbodor-necrozma': 'Garbodor Necrozma',
