@@ -136,6 +136,7 @@ import oranguru from '../../public/assets/sprites/oranguru.png'
 import frosmoth from '../../public/assets/sprites/frosmoth.png'
 import charizardShiny from '../../public/assets/sprites/charizard-shiny.png'
 import mew from '../../public/assets/sprites/mew.png'
+import duraludon from '../../public/assets/sprites/duraludon-gmax.png'
 
 const ArticleContainer = styled.div`
     width: 100%;
@@ -176,7 +177,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 4, 2026</p>
+          <p>Last Updated: Dec 5, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -225,6 +226,14 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={inteleon} alt="sprite" />
             </div>
             <p>Pedro Pertusi (Juniors) - 43<sup>rd</sup> Place</p>
+          </a>
+
+          <a href='/tournaments/2022_WORLDS/masters/Stephen%20Kent-UK' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={arceus} alt="sprite" />
+              <img className="sprite second-sprite" src={duraludon} alt="sprite" />
+            </div>
+            <p>Stephen Kent (Masters) - 77<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2022_WORLDS/masters/Kim%20Pobega-IT' className='new-div-fix-wrap'>

@@ -278,7 +278,7 @@ const promoSets = {
     "TEU": "PR-SM",
     "LOT": "PR-SM",
     "DRM": "PR-SM",
-    "CES": "PR-SM",
+    "CES": ["PR-SM", "DRM"],
     "FLI": "PR-SM",
     "UPR": ["PR-SM", "CIN", "SUM", "GRI", "BUS"],
     "CIN": "PR-SM",

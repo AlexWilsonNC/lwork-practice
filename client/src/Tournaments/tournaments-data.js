@@ -3452,6 +3452,70 @@ const tournamentList = [
     "date": "Jan 4, 2019",
     "flag": uae
     },
+    {
+        "id": "2019_ANAHEIM",
+    "name": "Anaheim Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 14, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2019_HARROGATE",
+    "name": "Harrogate Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 15, 2018",
+    "flag": uk
+    },
+    {
+        "id": "2019_CHILE2",
+    "name": "Chile Special Event #2",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Dec 8, 2018",
+    "flag": chile
+    },
+    {
+        "id": "2019_BRISBANE",
+    "name": "Brisbane Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 1, 2018",
+    "flag": australia
+    },
+    {
+        "id": "2019_ROANOKE",
+    "name": "Roanoke Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 23, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2019_LILLE",
+    "name": "Lille Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 3, 2018",
+    "flag": france
+    },
+    {
+        "id": "2019_PORTLAND",
+    "name": "Portland Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 26, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2019_CHILE",
+    "name": "Chile Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Oct 21, 2018",
+    "flag": chile
+    },
 ];
 
 const parseDate = (dateStr) => {
