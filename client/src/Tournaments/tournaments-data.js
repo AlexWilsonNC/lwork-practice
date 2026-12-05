@@ -3524,6 +3524,38 @@ const tournamentList = [
     "date": "Oct 5, 2018",
     "flag": usa
     },
+    {
+        "id": "2019_OFFENBACH",
+    "name": "Offenbach Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 29, 2018",
+    "flag": germany
+    },
+    {
+        "id": "2019_PHILADELPHIA",
+    "name": "Philadelphia Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 14, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2019_CATARINA",
+    "name": "Catarina Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 8, 2018",
+    "flag": brazil
+    },
+    {
+        "id": "2019_MELBOURNE",
+    "name": "Melbourne Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Sep 1, 2018",
+    "flag": australia
+    },
 ];
 
 const parseDate = (dateStr) => {
