@@ -3780,6 +3780,46 @@ const tournamentList = [
     "date": "Mar 2, 2018",
     "flag": usa
     },
+    {
+        "id": "2018_SALVADOR",
+    "name": "Salvador Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 3, 2018",
+    "flag": brazil
+    },
+    {
+        "id": "2018_SANTIAGO1",
+    "name": "Santiago Special Event #1",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 24, 2018",
+    "flag": chile
+    },
+    {
+        "id": "2018_COLLINSVILLE",
+    "name": "Collinsville Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 16, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_LIMA",
+    "name": "Lima Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Feb 17, 2018",
+    "flag": peru
+    },
+    {
+        "id": "2018_MALMO",
+    "name": "Malmö Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 17, 2018",
+    "flag": sweden
+    },
 ];
 
 const parseDate = (dateStr) => {
