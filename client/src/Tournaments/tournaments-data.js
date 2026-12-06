@@ -3740,6 +3740,46 @@ const tournamentList = [
     "date": "Mar 16, 2018",
     "flag": usa
     },
+    {
+        "id": "2018_BUENOS_AIRES1",
+    "name": "Buenos Aires Special Event #1",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 17, 2018",
+    "flag": argentina
+    },
+    {
+        "id": "2018_MANILA",
+    "name": "Manila Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 17, 2018",
+    "flag": philippines
+    },
+    {
+        "id": "2018_PRAGUE",
+    "name": "Prague Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 17, 2018",
+    "flag": czechia
+    },
+    {
+        "id": "2018_SANTIAGO2",
+    "name": "Santiago Special Event #2",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 17, 2018",
+    "flag": chile
+    },
+    {
+        "id": "2018_COSTA_MESA",
+    "name": "Costa Mesa Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 2, 2018",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {

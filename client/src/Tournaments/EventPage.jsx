@@ -1393,34 +1393,74 @@ const EventPage = () => {
 
         filteredDecks.forEach(({ decklist }) => {
             if (!decklist) return;
+
             ['pokemon', 'trainer', 'energy'].forEach(category => {
+                // Track each unique card once per decklist
+                const seenInDeck = new Set();
+
                 (decklist[category] || []).forEach(card => {
+                    const cardKey = `${card.set}-${card.number}`;
+                    const fullCard = cardData?.[cardKey];
+
                     const existingKey = Array
                         .from(cardSets[category].keys())
                         .find(k => {
                             const info = cardSets[category].get(k).cardInfo;
+
                             if (category === 'pokemon') {
-                                return normalizeString(info.name) === normalizeString(card.name)
-                                    && comparePokemonCards(info, card);
+                                if (
+                                    normalizeString(info.name) !==
+                                    normalizeString(card.name)
+                                ) {
+                                    return false;
+                                }
+
+                                const infoKey = `${info.set}-${info.number}`;
+
+                                // Identical printing
+                                if (infoKey === cardKey) {
+                                    return true;
+                                }
+
+                                const fullInfo = cardData?.[infoKey];
+
+                                // Do not merge different printings if
+                                // their full card data is unavailable
+                                if (!fullInfo || !fullCard) {
+                                    return false;
+                                }
+
+                                // Merge only functionally identical Pokémon
+                                return comparePokemonCards(fullInfo, fullCard);
                             }
+
                             if (category === 'energy') {
                                 return compareEnergyCards(info, card);
                             }
-                            return normalizeString(info.name) === normalizeString(card.name);
+
+                            return normalizeString(info.name) ===
+                                normalizeString(card.name);
                         });
 
-                    if (existingKey) {
-                        const cd = cardSets[category].get(existingKey);
-                        cd.count += Number(card.count);
-                        cd.occurrences += 1;
-                        cardSets[category].set(existingKey, cd);
-                    } else {
-                        const newKey = `${card.set}-${card.number}`;
-                        cardSets[category].set(newKey, {
+                    const key = existingKey || cardKey;
+
+                    if (!cardSets[category].has(key)) {
+                        cardSets[category].set(key, {
                             cardInfo: card,
-                            count: Number(card.count),
-                            occurrences: 1
+                            count: 0,
+                            occurrences: 0
                         });
+                    }
+
+                    const cd = cardSets[category].get(key);
+
+                    cd.count += Number(card.count);
+
+                    // Count decklists containing the card,
+                    // not the number of separate printings
+                    if (!seenInDeck.has(key)) {
+                        cd.occurrences += 1;
+                        seenInDeck.add(key);
                     }
                 });
             });
@@ -1459,7 +1499,7 @@ const EventPage = () => {
         ];
         setAverageCardCounts(allCommon);
 
-    }, [selectedArchetype, showTop30, dataDay, eliminatedDecks, eventId, results]);
+    }, [selectedArchetype, showTop30, dataDay, eliminatedDecks, eventId, results, cardData]);
 
     const cardImageUrl = (card) => {
         const cardImageUrl = card => {
