@@ -3556,6 +3556,190 @@ const tournamentList = [
     "date": "Sep 1, 2018",
     "flag": australia
     },
+    {
+        "id": "2018_NASHVILLE_OPEN",
+    "name": "Nashville Open",
+    "eventType": "worldsOpen",
+    "eventLogo": worldsOpen,
+    "date": "Aug 25, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_VALENCIA",
+    "name": "Valencia Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jul 13, 2018",
+    "flag": spain
+    },
+    {
+        "id": "2018_MEXICO_CITY",
+    "name": "Mexico City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 23, 2018",
+    "flag": mexico
+    },
+    {
+        "id": "2018_SHEFFIELD",
+    "name": "Sheffield Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 16, 2018",
+    "flag": uk
+    },
+    {
+        "id": "2018_MEXICO_CITY2",
+    "name": "Mexico City Special Event #2",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jun 16, 2018",
+    "flag": mexico
+    },
+    {
+        "id": "2018_RIO",
+    "name": "Rio de Janeiro Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jun 9, 2018",
+    "flag": brazil
+    },
+    {
+        "id": "2018_SANTIAGO",
+    "name": "Santiago Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 2, 2018",
+    "flag": chile
+    },
+    {
+        "id": "2018_MADISON",
+    "name": "Madison Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 1, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_ROANOKE",
+    "name": "Roanoke Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 25, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_MELBOURNE",
+    "name": "Melbourne Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 26, 2018",
+    "flag": australia
+    },
+    {
+        "id": "2018_CANCUN",
+    "name": "Cancun Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 26, 2018",
+    "flag": mexico
+    },
+    {
+        "id": "2018_TOURS",
+    "name": "Tours Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 19, 2018",
+    "flag": france
+    },
+    {
+        "id": "2018_MEXICO_CITY1",
+    "name": "Mexico City Special Event #1",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 19, 2018",
+    "flag": mexico
+    },
+    {
+        "id": "2018_TORONTO",
+    "name": "Toronto Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 11, 2018",
+    "flag": canada
+    },
+    {
+        "id": "2018_SLC",
+    "name": "Salt Lake City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 4, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_JAKARTA",
+    "name": "Jakarta Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Apr 21, 2018",
+    "flag": indonesia
+    },
+    {
+        "id": "2018_SANTIAGO3",
+    "name": "Santiago Special Event #3",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Apr 15, 2018",
+    "flag": chile
+    },
+    {
+        "id": "2018_SINDELFINGEN",
+    "name": "Sindelfingen Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Apr 14, 2018",
+    "flag": germany
+    },
+    {
+        "id": "2018_BOGOTA",
+    "name": "Bogotá Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 31, 2018",
+    "flag": colombia
+    },
+    {
+        "id": "2018_BUENOS_AIRES2",
+    "name": "Buenos Aires Special Event #2",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Mar 31, 2018",
+    "flag": argentina
+    },
+    {
+        "id": "2018_PERTH",
+    "name": "Perth Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 24, 2018",
+    "flag": australia
+    },
+    {
+        "id": "2018_PORTLAND",
+    "name": "Portland Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 23, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_CHARLOTTE",
+    "name": "Charlotte Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 16, 2018",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {

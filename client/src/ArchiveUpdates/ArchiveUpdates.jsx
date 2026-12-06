@@ -177,7 +177,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 5, 2026</p>
+          <p>Last Updated: Dec 6, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -368,6 +368,14 @@ const ArchiveUpdates = () => {
             <p>Kian Amini (Masters) - 47<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
+          <a href='/tournaments/2018_WORLDS/masters/Benjamin%20Pham-NL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={zoroark} alt="sprite" />
+              <img className="sprite second-sprite" src={golisopod} alt="sprite" />
+            </div>
+            <p>Benjamin Pham (Masters) - 48<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
           <a href='/tournaments/2018_WORLDS/masters/Bryan%20de%20Vries-NL' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={buzzwole} alt="sprite" />
@@ -382,6 +390,14 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
             </div>
             <p>Bert Wolters (Masters) - 70<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Stéphane%20Ivanoff-FR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={zoroark} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Stéphane Ivanoff (Masters) - 87<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2018_WORLDS/masters/Haruki%20Satoyama-JP' className='new-div-fix-wrap'>
