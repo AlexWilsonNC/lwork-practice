@@ -189,6 +189,23 @@ const ArchiveUpdates = () => {
 
           {/* <hr className='archive-updates-mini-hr'></hr> */}
 
+          {/* <hr className='title-hr' />
+          <br />
+          <h3 className='boxxed'>January 2026</h3>
+          <br />
+          <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_ORIGINS/masters'>Origins Game Fair SPE</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_ORIGINS/masters/Zach%20Lesage-CA' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={decidueye} alt="sprite" />
+              <img className="sprite second-sprite" src={vileplume} alt="sprite" />
+            </div>
+            <p>Zach Lesage (Masters) - 12<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a> */}
+
           <hr className='title-hr' />
           <br />
           <h3 className='boxxed'>December 2026</h3>

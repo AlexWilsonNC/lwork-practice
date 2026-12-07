@@ -4149,14 +4149,30 @@ const tournamentList = [
     "date": "Mar 24, 2017",
     "flag": usa
     },
-    // {
-    //    "id": "2017_AGUADILLA",
-    // "name": "Aguadilla Special Event",
-    // "eventType": "speSeries",
-    // "eventLogo": speSeries,
-    // "date": "Apr 1, 2017",
-    // "flag": puertoRico
-    // },
+    {
+       "id": "2017_BUENOS_AIRES",
+    "name": "Buenos Aires Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 25, 2017",
+    "flag": argentina
+    },
+    {
+       "id": "2017_MALMO",
+    "name": "Malmö Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 18, 2017",
+    "flag": sweden
+    },
+    {
+       "id": "2017_SHEFFIELD",
+    "name": "Sheffield Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 4, 2017",
+    "flag": uk
+    },
 ];
 
 const parseDate = (dateStr) => {
