@@ -3941,6 +3941,22 @@ const tournamentList = [
     "date": "Sep 1, 2017",
     "flag": usa
     },
+    {
+        "id": "2017_LIVERPOOL",
+    "name": "Liverpool Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jul 29, 2017",
+    "flag": uk
+    },
+    {
+        "id": "2017_ANAHEIM_OPEN",
+    "name": "Anaheim Open",
+    "eventType": "worldsOpen",
+    "eventLogo": worldsOpen,
+    "date": "Aug 19, 2017",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {
