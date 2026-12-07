@@ -83,6 +83,7 @@ import thailand from '../assets/flags/thailand.png';
 import usa from '../assets/flags/usa.png';
 import uk from '../assets/flags/uk.png';
 import uae from '../assets/flags/united-arab-emirates.png';
+import paraguay from '../assets/flags/paraguay.png';
 import unknown from '../assets/flags/unknown.png';
 import online from '../assets/flags/wifi.png';
 
@@ -3835,6 +3836,110 @@ const tournamentList = [
     "eventLogo": regionals,
     "date": "Jan 27, 2018",
     "flag": germany
+    },
+    {
+        "id": "2018_DALLAS",
+    "name": "Dallas Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 26, 2018",
+    "flag": usa
+    },
+    {
+        "id": "2018_ASUNCION",
+    "name": "Asuncion Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jan 20, 2018",
+    "flag": paraguay
+    },
+    {
+        "id": "2018_BRISBANE",
+    "name": "Brisbane Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 17, 2017",
+    "flag": australia
+    },
+    {
+        "id": "2018_MEMPHIS",
+    "name": "Memphis Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 15, 2017",
+    "flag": usa
+    },
+    {
+        "id": "2018_TURIN",
+    "name": "Turin Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Dec 16, 2017",
+    "flag": italy
+    },
+    {
+        "id": "2018_SAN_JOSE",
+    "name": "San Jose Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 24, 2017",
+    "flag": usa
+    },
+    {
+        "id": "2018_BELO_HORIZONTE",
+    "name": "Belo Horizonte Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 14, 2017",
+    "flag": brazil
+    },
+    {
+        "id": "2018_VANCOUVER",
+    "name": "Vancouver Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 13, 2017",
+    "flag": canada
+    },
+    {
+        "id": "2018_DAYTONA_BEACH",
+    "name": "Daytona Beach Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 6, 2017",
+    "flag": usa
+    },
+    {
+        "id": "2018_BILBAO",
+    "name": "Bilbao Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Sep 30, 2017",
+    "flag": spain
+    },
+    {
+        "id": "2018_HARTFORD",
+    "name": "Hartford Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 29, 2017",
+    "flag": usa
+    },
+    {
+        "id": "2018_BREMEN",
+    "name": "Bremen Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 16, 2017",
+    "flag": germany
+    },
+    {
+        "id": "2018_FORT_WAYNE",
+    "name": "Fort Wayne Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 1, 2017",
+    "flag": usa
     },
 ];
 

@@ -80,6 +80,7 @@ import hungary from '../assets/flags/hungary.png';
 import iceland from '../assets/flags/iceland.png';
 import indonesia from '../assets/flags/indonesia.png';
 import ireland from '../assets/flags/ireland.png';
+import paraguay from '../assets/flags/paraguay.png';
 import israel from '../assets/flags/isreal.png';
 import isleOfMan from '../assets/flags/im.png';
 import italy from '../assets/flags/italy.png';
@@ -131,6 +132,7 @@ const flagForDiffPurpose = {
     panama: panama,
     mexico: mexico,
     costaRica: costaRica,
+    paraguay: paraguay,
     peru: peru,
     philippines: philippines,
     chile: chile,
