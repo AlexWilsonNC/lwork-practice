@@ -1367,6 +1367,13 @@ const EventPage = () => {
         // 3) pick Day 2 vs Day 1 decks
         const sourceDecks = dataDay === 'day2' ? results : eliminatedDecks;
         const filteredDecks = sourceDecks.filter(player => {
+            // Exclude players without available decklist data
+            const hasDecklist = ['pokemon', 'trainer', 'energy'].some(
+                category =>
+                    Array.isArray(player.decklist?.[category]) &&
+                    player.decklist[category].some(card => Number(card.count) > 0)
+            );
+            if (!hasDecklist) return false;
             let s1 = player.sprite1 || '';
             let s2 = player.sprite2 || '';
             if (!s1 && !s2 && player.decklist) {
@@ -1383,6 +1390,12 @@ const EventPage = () => {
 
             return key === selectedArchetype;
         });
+
+        // No available decklists for this archetype
+        if (filteredDecks.length === 0) {
+            setAverageCardCounts([]);
+            return;
+        }
 
         // 4) aggregate counts exactly as before
         const cardSets = {

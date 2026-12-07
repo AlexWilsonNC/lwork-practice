@@ -3820,6 +3820,22 @@ const tournamentList = [
     "date": "Feb 17, 2018",
     "flag": sweden
     },
+    {
+        "id": "2018_SAO_PAULO",
+    "name": "Sao Paulo Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 27, 2018",
+    "flag": brazil
+    },
+    {
+        "id": "2018_LEIPZIG",
+    "name": "Leipzig Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 27, 2018",
+    "flag": germany
+    },
 ];
 
 const parseDate = (dateStr) => {

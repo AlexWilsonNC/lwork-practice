@@ -123,6 +123,7 @@ import pyroar from '../../public/assets/sprites/pyroar.png'
 import infernape from '../../public/assets/sprites/infernape.png'
 import kingdra from '../../public/assets/sprites/kingdra.png'
 import dialga from '../../public/assets/sprites/dialga.png'
+import sceptilemega from '../../public/assets/sprites/sceptile-mega.png'
 import drampa from '../../public/assets/sprites/drampa.png'
 import mewtwoMewtagteam from '../../public/assets/sprites/mewtwo-mew-tagteam.png'
 import inteleon from '../../public/assets/sprites/inteleon.png'
@@ -518,6 +519,14 @@ const ArchiveUpdates = () => {
                 </span>
               </p>
             </div>
+          </a>
+
+          <a href='/tournaments/2016_WORLDS/masters/Mehdi%20Hafi-FR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={sceptilemega} alt="sprite" />
+            </div>
+            <p>Mehdi Hafi (Masters) - 65<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2016_WORLDS/masters/Carter%20Copeland-US' className='new-div-fix-wrap'>
