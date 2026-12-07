@@ -4125,6 +4125,38 @@ const tournamentList = [
     "date": "Apr 22, 2017",
     "flag": france
     },
+    {
+       "id": "2017_SLC",
+    "name": "Salt Lake City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Apr 7, 2017",
+    "flag": usa
+    },
+    {
+       "id": "2017_AGUADILLA",
+    "name": "Aguadilla Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Apr 1, 2017",
+    "flag": puertoRico
+    },
+    {
+       "id": "2017_PORTLAND",
+    "name": "Portland Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 24, 2017",
+    "flag": usa
+    },
+    // {
+    //    "id": "2017_AGUADILLA",
+    // "name": "Aguadilla Special Event",
+    // "eventType": "speSeries",
+    // "eventLogo": speSeries,
+    // "date": "Apr 1, 2017",
+    // "flag": puertoRico
+    // },
 ];
 
 const parseDate = (dateStr) => {
