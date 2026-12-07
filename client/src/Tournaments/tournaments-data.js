@@ -2125,7 +2125,7 @@ const tournamentList = [
     },
     {
         "id": "2027_BUENOS-AIRES",
-        "name": "Buenos Aires Special Event",
+        "name": "Buenos Aires Special Championships",
         "eventType": "speSeries",
         "eventLogo": championshipSeries27,
         "date": "Nov 14, 2026",
@@ -3956,6 +3956,174 @@ const tournamentList = [
     "eventLogo": worldsOpen,
     "date": "Aug 19, 2017",
     "flag": usa
+    },
+    {
+        "id": "2017_PERTH",
+    "name": "Perth Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 24, 2017",
+    "flag": australia
+    },
+    {
+        "id": "2017_MADRID",
+    "name": "Madrid Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jun 24, 2017",
+    "flag": spain
+    },
+    {
+        "id": "2017_CURITIBA",
+    "name": "Curitiba Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 17, 2017",
+    "flag": brazil
+    },
+    {
+        "id": "2017_ORIGINS",
+    "name": "Origins Game Fair SPE",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jun 17, 2017",
+    "flag": usa
+    },
+    {
+        "id": "2017_AUCKLAND",
+    "name": "Auckland Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 17, 2017",
+    "flag": newZealand
+    },
+    {
+        "id": "2017_SYDNEY",
+    "name": "Sydney Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 10, 2017",
+    "flag": australia
+    },
+    {
+        "id": "2017_MEXICO_CITY",
+    "name": "Mexico City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 10, 2017",
+    "flag": mexico
+    },
+    {
+        "id": "2017_SANTIAGO",
+    "name": "Santiago Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 4, 2017",
+    "flag": chile
+    },
+    {
+         "id": "2017_MADISON",
+    "name": "Madison Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 2, 2017",
+    "flag": usa
+    },
+    {
+         "id": "2017_BIRMINGHAM",
+    "name": "Birbingham Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jun 3, 2017",
+    "flag": uk
+    },
+    {
+         "id": "2017_AUSTRIAN_OPEN",
+    "name": "Austrian Open",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 27, 2017",
+    "flag": austria
+    },
+    {
+         "id": "2017_JAKARTA",
+    "name": "Jakarta Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 27, 2017",
+    "flag": indonesia
+    },
+    {
+         "id": "2017_SEATTLE",
+    "name": "Seattle Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 26, 2017",
+    "flag": usa
+    },
+    {
+         "id": "2017_CCG",
+    "name": "CCG Grand Open",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 20, 2017",
+    "flag": italy
+    },
+    {
+         "id": "2017_TORONTO",
+    "name": "Toronto Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 12, 2017",
+    "flag": canada
+    },
+    {
+        "id": "2017_KUALA_LUMPUR",
+    "name": "Kuala Lumpur Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 6, 2017",
+    "flag": malaysia
+    },
+    {
+        "id": "2017_TREVISO",
+    "name": "Treviso Open",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "May 6, 2017",
+    "flag": italy
+    },
+    {
+        "id": "2017_SAO_PAULO",
+    "name": "São Paulo Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 6, 2017",
+    "flag": brazil
+    },
+    {
+        "id": "2017_ROANOKE",
+    "name": "Roanoke Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 5, 2017",
+    "flag": usa
+    },
+    {
+       "id": "2017_DANISH",
+    "name": "Danish Open",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Apr 29, 2017",
+    "flag": denmark
+    },
+    {
+       "id": "2017_LYON",
+    "name": "Lyon Special Event",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Apr 22, 2017",
+    "flag": france
     },
 ];
 
