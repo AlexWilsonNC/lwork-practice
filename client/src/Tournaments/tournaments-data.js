@@ -2156,10 +2156,7 @@ const tournamentList = [
         "eventType": "regionals",
         "eventLogo": regional25,
         "date": "Dec 4, 2026",
-        "flag": usa,
-        "location": "Las Vegas, Nevada",
-        "eventSite": "https://www.trainerchampionships.com/event/las-vegas-2027/",
-        "results": false
+        "flag": usa
     },
     {
         "id": "2027_SYDNEY",
@@ -4172,6 +4169,14 @@ const tournamentList = [
     "eventLogo": regionals,
     "date": "Mar 4, 2017",
     "flag": uk
+    },
+    {
+       "id": "2017_COLLINSVILLE",
+    "name": "Collinsville Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Mar 3, 2017",
+    "flag": usa
     },
 ];
 

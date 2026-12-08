@@ -1142,6 +1142,7 @@ const customLabelsConfig = {
         'blank-houndoom': 'Houndoom Mill',
         'blank-umbreon': 'Umbreon',
         'vileplume-jolteon': 'Vileplume Toolbox',
+        'wobbuffet-jolteon': 'Quad Wobb',
         // expanded
         'seismitoad-giratina-origin': 'Tina Toad',
         'groudon-primal-wobbuffet': 'Primal Groudon',
@@ -1156,6 +1157,10 @@ const customLabelsConfig = {
         'seismitoad-garbodor': 'Seismitoad Garbodor',
         'accelgor-wobbuffet': 'Accelgor',
         'blank-zoroark': 'Zoroark',
+        'aerodactyl-talonflame': 'Aerodactyl',
+        'seismitoad-decidueye': 'Seismitoad Decidueye',
+        'raikou-eelektrik': 'Raikou Eels',
+        'vespiquen-vileplume': 'Vespiquen Vileplume',
     },
     '2016': {
         'seismitoad-crawdaunt': 'Seismitoad Crawdaunt',
