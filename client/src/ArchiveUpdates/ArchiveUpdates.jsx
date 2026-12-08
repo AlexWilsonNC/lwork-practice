@@ -120,6 +120,7 @@ import honchkrow from '../../public/assets/sprites/honchkrow.png'
 import palkia from '../../public/assets/sprites/palkia.png'
 import nidoqueen from '../../public/assets/sprites/nidoqueen.png'
 import pyroar from '../../public/assets/sprites/pyroar.png'
+import raikou from '../../public/assets/sprites/raikou.png'
 import infernape from '../../public/assets/sprites/infernape.png'
 import kingdra from '../../public/assets/sprites/kingdra.png'
 import dialga from '../../public/assets/sprites/dialga.png'
@@ -195,7 +196,7 @@ const ArchiveUpdates = () => {
           <br />
           <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
 
-          <h4 className='archive-update-h4'><a href='/tournaments/2017_ORIGINS/masters'>Origins Game Fair SPE</a></h4>
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_ORIGINS/masters'>2017 Origins Game Fair SPE</a></h4>
           <br></br>
 
           <a href='/tournaments/2017_ORIGINS/masters/Zach%20Lesage-CA' className='new-div-fix-wrap'>
@@ -204,6 +205,27 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={vileplume} alt="sprite" />
             </div>
             <p>Zach Lesage (Masters) - 12<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_COLLINSVILLE/masters'>2017 Collinsville Regionals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_COLLINSVILLE/masters/Andrew%20Mahone-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={raikou} alt="sprite" />
+              <img className="sprite second-sprite" src={eelektrik} alt="sprite" />
+            </div>
+            <p>Andrew Mahone (Masters) - 18<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2017_COLLINSVILLE/masters/Jay%20Young-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={trevenant} alt="sprite" />
+            </div>
+            <p>Jay Young (Masters) - 20<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a> */}
 
           <hr className='title-hr' />

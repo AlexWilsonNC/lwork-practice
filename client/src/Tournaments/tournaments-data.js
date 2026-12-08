@@ -4178,6 +4178,14 @@ const tournamentList = [
     "date": "Mar 3, 2017",
     "flag": usa
     },
+    {
+       "id": "2017_ANAHEIM",
+    "name": "Anaheim Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 17, 2017",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {

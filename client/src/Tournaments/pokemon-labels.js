@@ -1146,6 +1146,7 @@ const customLabelsConfig = {
         'blank-umbreon': 'Umbreon',
         'vileplume-jolteon': 'Vileplume Toolbox',
         'wobbuffet-jolteon': 'Quad Wobb',
+        'solgaleo-lurantis': 'Solgaleo Lurantis',
         // expanded
         'seismitoad-giratina-origin': 'Tina Toad',
         'groudon-primal-wobbuffet': 'Primal Groudon',
