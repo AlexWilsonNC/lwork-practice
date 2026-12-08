@@ -1,5 +1,8 @@
 const customLabelsConfig = {
     '2027': {
+        'toxtricity-absol-mega': 'Toxtricity Box',
+        'blank-cinccino': 'Cinccino',
+        'dragapult-froslass': 'Dragapult Froslass',
         'blank-dragonite-mega': 'Mega Dragonite',
         'blank-alakazam': 'Alakazam',
         'blank-camerupt-mega': 'Mega Camerupt',
