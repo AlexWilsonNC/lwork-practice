@@ -4186,6 +4186,70 @@ const tournamentList = [
     "date": "Feb 17, 2017",
     "flag": usa
     },
+    {
+       "id": "2017_FORTALEZA",
+    "name": "Fortaleza Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 4, 2017",
+    "flag": brazil
+    },
+    {
+       "id": "2017_ATHENS",
+    "name": "Athens Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 13, 2017",
+    "flag": usa
+    },
+    {
+       "id": "2017_LEIPZIG",
+    "name": "Leipzig Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Jan 14, 2017",
+    "flag": germany
+    },
+    {
+       "id": "2017_DUTCH",
+    "name": "Dutch Open",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Jan 8, 2017",
+    "flag": netherlands
+    },
+    {
+       "id": "2017_DALLAS",
+    "name": "Dallas Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 30, 2016",
+    "flag": usa
+    },
+    {
+       "id": "2017_SAN_JOSE",
+    "name": "San Jose Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Dec 16, 2016",
+    "flag": usa
+    },
+    {
+       "id": "2017_FORT_WAYNE",
+    "name": "Fort Wayne Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 25, 2016",
+    "flag": usa
+    },
+    {
+       "id": "2017_DORTMUND",
+    "name": "Dortmund Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 19, 2016",
+    "flag": germany
+    },
 ];
 
 const parseDate = (dateStr) => {
