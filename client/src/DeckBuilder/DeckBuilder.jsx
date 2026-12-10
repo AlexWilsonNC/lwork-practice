@@ -198,6 +198,31 @@ function sortDeck(deck) {
   const vTier = c => (isVMAX(c) ? 0 : isVSTAR(c) ? 1 : isV(c) ? 2 : 99);
   const isMega = c => Array.isArray(c.subtypes) && c.subtypes.includes('MEGA');
 
+  const isLevelUp = c =>
+    c.subtypes?.includes('Level-Up') ||
+    /\s*LV\.?X\s*$/i.test(c.name);
+
+  const getStagePriority = card => {
+    const subtypes = Array.isArray(card.subtypes)
+      ? card.subtypes
+      : [];
+
+    const stage = subtypes.find(subtype =>
+      Object.prototype.hasOwnProperty.call(stageOrder, subtype)
+    );
+
+    return stageOrder[stage] ?? stageOrder.Basic;
+  };
+
+  const getFamilyStagePriority = card => {
+    if (isLevelUp(card)) return -5;
+    if (isVMAX(card)) return -4;
+    if (isVSTAR(card)) return -3;
+    if (isMega(card)) return -2;
+
+    return getStagePriority(card);
+  };
+
   const sortedTrainers = [...trainers].sort((a, b) => {
     const subA = a.subtypes?.[0] ?? "";
     const subB = b.subtypes?.[0] ?? "";
@@ -209,47 +234,47 @@ function sortDeck(deck) {
   });
 
   const sortedEnergies = [...energies].sort((a, b) => {
-  const getBasicEnergyType = card => {
-    const match = (card.name || '').match(
-      /^Basic\s+(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy)\s+Energy$/i
-    );
+    const getBasicEnergyType = card => {
+      const match = (card.name || '').match(
+        /^Basic\s+(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy)\s+Energy$/i
+      );
 
-    if (!match) return null;
+      if (!match) return null;
 
-    return basicEnergyTypes.find(
-      type => type.toLowerCase() === match[1].toLowerCase()
-    ) || null;
-  };
+      return basicEnergyTypes.find(
+        type => type.toLowerCase() === match[1].toLowerCase()
+      ) || null;
+    };
 
-  const typeA = getBasicEnergyType(a);
-  const typeB = getBasicEnergyType(b);
+    const typeA = getBasicEnergyType(a);
+    const typeB = getBasicEnergyType(b);
 
-  const isBasicA = typeA !== null;
-  const isBasicB = typeB !== null;
+    const isBasicA = typeA !== null;
+    const isBasicB = typeB !== null;
 
-  // Basic Energy always before Special Energy
-  if (isBasicA !== isBasicB) {
-    return isBasicA ? -1 : 1;
-  }
+    // Basic Energy always before Special Energy
+    if (isBasicA !== isBasicB) {
+      return isBasicA ? -1 : 1;
+    }
 
-  // Higher counts first within each group
-  if (b.count !== a.count) {
-    return b.count - a.count;
-  }
+    // Higher counts first within each group
+    if (b.count !== a.count) {
+      return b.count - a.count;
+    }
 
-  // Basic Energy with equal counts:
-  // use your established elemental order
-  if (isBasicA && isBasicB) {
-    return (
-      basicEnergyTypes.indexOf(typeA) -
-      basicEnergyTypes.indexOf(typeB)
-    );
-  }
+    // Basic Energy with equal counts:
+    // use your established elemental order
+    if (isBasicA && isBasicB) {
+      return (
+        basicEnergyTypes.indexOf(typeA) -
+        basicEnergyTypes.indexOf(typeB)
+      );
+    }
 
-  // Special Energy with equal counts:
-  // alphabetical by name
-  return (a.name || '').localeCompare(b.name || '');
-});
+    // Special Energy with equal counts:
+    // alphabetical by name
+    return (a.name || '').localeCompare(b.name || '');
+  });
 
   const evoGraph = {};
   pokemons.forEach(card => {
@@ -324,31 +349,67 @@ function sortDeck(deck) {
   });
 
   families.forEach(fam => {
-    fam.highestStage = fam.reduce((minSt, c) => {
-      const st = c.subtypes?.[0] || "Basic";
-      return Math.min(minSt, stageOrder[st] ?? stageOrder.Basic);
-    }, stageOrder.Basic);
 
-    fam.highestCount = fam.reduce((maxC, c) => Math.max(maxC, c.count), 0);
+    // Identify the highest evolution present in the family.
+    fam.highestStage = Math.min(
+      ...fam.map(card => getFamilyStagePriority(card))
+    );
 
+    // Only consider cards at the family's highest evolution.
+    const highestEvolutionCards = fam.filter(card =>
+      getFamilyStagePriority(card) === fam.highestStage
+    );
+
+    // Combine counts of different printings of the same Pokémon.
+    const countsByName = new Map();
+
+    highestEvolutionCards.forEach(card => {
+      const name = card.name;
+
+      countsByName.set(
+        name,
+        (countsByName.get(name) || 0) + Number(card.count)
+      );
+    });
+
+    // Prioritize the family by its highest evolution's count.
+    fam.highestCount = Math.max(
+      0,
+      ...countsByName.values()
+    );
+
+    // Sort Pokémon within each evolution family.
     fam.sort((a, b) => {
-      const aLU = Array.isArray(a.subtypes) && a.subtypes.includes('Level-Up');
-      const bLU = Array.isArray(b.subtypes) && b.subtypes.includes('Level-Up');
+
+      // 1. Level-Up Pokémon first.
+      const aLU = isLevelUp(a);
+      const bLU = isLevelUp(b);
+
       if (aLU !== bLU) return aLU ? -1 : 1;
 
+      // 2. VMAX > VSTAR > V within the same species.
       const sameSpecies = speciesKey(a.name) === speciesKey(b.name);
+
       if (sameSpecies && (isVLine(a) || isVLine(b))) {
-        const ta = vTier(a), tb = vTier(b);
+        const ta = vTier(a);
+        const tb = vTier(b);
+
         if (ta !== tb) return ta - tb;
       }
 
-      if (isMega(a) !== isMega(b)) return isMega(a) ? -1 : 1;
+      // 3. Mega Pokémon first.
+      if (isMega(a) !== isMega(b)) {
+        return isMega(a) ? -1 : 1;
+      }
 
-      const pa = stageOrder[a.subtypes?.[0] ?? "Basic"];
-      const pb = stageOrder[b.subtypes?.[0] ?? "Basic"];
+      // 4. BREAK > Stage 2 > Stage 1 > Basic.
+      const pa = getStagePriority(a);
+      const pb = getStagePriority(b);
+
       if (pa !== pb) return pa - pb;
 
-      return b.count - a.count;
+      // 5. Higher card counts first.
+      return Number(b.count) - Number(a.count);
     });
   });
 
@@ -359,15 +420,20 @@ function sortDeck(deck) {
     return a.highestStage - b.highestStage;
   });
 
+  // edited out for line 374 on Dec 10, 2026 - update back if test fails
+  // const sortedPokemons = [];
+  // families.forEach(fam => {
+  //   fam.sort((a, b) => {
+  //     if (isMega(a) !== isMega(b)) return isMega(a) ? -1 : 1;
+  //     const pa = stageOrder[a.subtypes?.[0] ?? "Basic"];
+  //     const pb = stageOrder[b.subtypes?.[0] ?? "Basic"];
+  //     if (pa !== pb) return pa - pb;
+  //     return b.count - a.count;
+  //   });
+  //   sortedPokemons.push(...fam);
+  // });
   const sortedPokemons = [];
   families.forEach(fam => {
-    fam.sort((a, b) => {
-      if (isMega(a) !== isMega(b)) return isMega(a) ? -1 : 1;
-      const pa = stageOrder[a.subtypes?.[0] ?? "Basic"];
-      const pb = stageOrder[b.subtypes?.[0] ?? "Basic"];
-      if (pa !== pb) return pa - pb;
-      return b.count - a.count;
-    });
     sortedPokemons.push(...fam);
   });
 

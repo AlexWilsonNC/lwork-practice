@@ -1556,12 +1556,16 @@ const Deck = decksConnection.model('Deck', deckSchema);
 app.get('/events/:id', async (req, res) => {
   try {
     const event = await Event.findOne({ id: req.params.id });
+
     if (event) {
+      res.set('Cache-Control', 'public, max-age=0, s-maxage=300');
       res.json(event);
     } else {
+      res.set('Cache-Control', 'no-store');
       res.status(404).send('Event not found');
     }
   } catch (error) {
+    res.set('Cache-Control', 'no-store');
     res.status(500).send(error.message);
   }
 });
