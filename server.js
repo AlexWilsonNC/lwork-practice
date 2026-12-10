@@ -15,6 +15,66 @@ const { v2: cloudinary } = require('cloudinary');
 const app = express();
 const port = process.env.PORT || 5000;
 
+// Bulk card request protection
+const MAX_ACTIVE_CARD_LOADS = 2;
+const MAX_QUEUED_CARD_LOADS = 6;
+const MAX_CARD_REQUESTS = 50;
+const CARD_QUEUE_TIMEOUT = 5000;
+
+let activeCardLoads = 0;
+let pendingCardRequests = 0;
+
+const cardLoadQueue = [];
+const inFlightCardRequests = new Map();
+
+function cardServerBusyError() {
+  const error = new Error('Card server is temporarily busy');
+  error.status = 503;
+  return error;
+}
+
+function processCardLoadQueue() {
+  while (
+    activeCardLoads < MAX_ACTIVE_CARD_LOADS &&
+    cardLoadQueue.length > 0
+  ) {
+    const job = cardLoadQueue.shift();
+
+    clearTimeout(job.timer);
+    activeCardLoads++;
+
+    Promise.resolve()
+      .then(job.task)
+      .then(job.resolve, job.reject)
+      .finally(() => {
+        activeCardLoads--;
+        processCardLoadQueue();
+      });
+  }
+}
+
+function queueCardLoad(task) {
+  if (cardLoadQueue.length >= MAX_QUEUED_CARD_LOADS) {
+    return Promise.reject(cardServerBusyError());
+  }
+
+  return new Promise((resolve, reject) => {
+    const job = { task, resolve, reject };
+
+    job.timer = setTimeout(() => {
+      const index = cardLoadQueue.indexOf(job);
+
+      if (index !== -1) {
+        cardLoadQueue.splice(index, 1);
+        reject(cardServerBusyError());
+      }
+    }, CARD_QUEUE_TIMEOUT);
+
+    cardLoadQueue.push(job);
+    processCardLoadQueue();
+  });
+}
+
 app.use(cors());
 app.use(express.json());
 
@@ -2662,30 +2722,95 @@ app.get('/api/cards/:collectionName', async (req, res) => {
 app.get('/api/cards', async (req, res) => {
   const format = req.query.format;
 
-  if (!format) {
-    console.error('Format is missing');
-    return res.status(400).json({ message: 'Format is required' });
+  if (typeof format !== 'string' || !format.trim()) {
+    return res.status(400).json({
+      message: 'Format is required'
+    });
   }
 
-  try {
-    const setsToQuery = format.split(',');
+  const setsToQuery = [
+    ...new Set(
+      format.split(',')
+        .map(set => set.trim())
+        .filter(Boolean)
+    )
+  ];
 
-    const cardPromises = setsToQuery.map(async set => {
-      const collection = cardConnection.collection(set);
-      if (!collection) {
-        console.error(`Collection ${set} not found`);
-        return [];
-      }
-      const cards = await collection.find({}).toArray();
-      return cards;
+  if (!setsToQuery.length) {
+    return res.status(400).json({
+      message: 'Invalid format'
     });
+  }
 
-    const allCards = await Promise.all(cardPromises);
-    const flattenedCards = allCards.flat();
+  if (pendingCardRequests >= MAX_CARD_REQUESTS) {
+    res.set('Cache-Control', 'no-store');
+    res.set('Retry-After', '5');
 
-    res.json(flattenedCards);
+    return res.status(503).json({
+      message: 'Card server is temporarily busy'
+    });
+  }
+
+  const requestKey = setsToQuery.join(',');
+
+  pendingCardRequests++;
+
+  let released = false;
+
+  const releaseRequest = () => {
+    if (!released) {
+      released = true;
+      pendingCardRequests--;
+    }
+  };
+
+  res.once('finish', releaseRequest);
+  res.once('close', releaseRequest);
+
+  try {
+    let request = inFlightCardRequests.get(requestKey);
+
+    if (!request) {
+      request = queueCardLoad(async () => {
+        const cardPromises = setsToQuery.map(async set => {
+          const collection = cardConnection.collection(set);
+          return await collection.find({}).toArray();
+        });
+
+        const allCards = await Promise.all(cardPromises);
+
+        return JSON.stringify(allCards.flat());
+      }).finally(() => {
+        inFlightCardRequests.delete(requestKey);
+      });
+
+      inFlightCardRequests.set(requestKey, request);
+    }
+
+    const cardsJson = await request;
+
+    if (!res.destroyed) {
+      res.type('application/json').send(cardsJson);
+    }
+
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch cards' });
+    if (res.destroyed) return;
+
+    res.set('Cache-Control', 'no-store');
+
+    if (err.status === 503) {
+      res.set('Retry-After', '5');
+
+      return res.status(503).json({
+        message: 'Card server is temporarily busy'
+      });
+    }
+
+    console.error('Error fetching format cards:', err);
+
+    res.status(500).json({
+      message: 'Failed to fetch cards'
+    });
   }
 });
 
