@@ -3939,7 +3939,7 @@ const tournamentList = [
     "flag": usa
     },
     {
-        "id": "2017_LIVERPOOL",
+        "id": "2018_LIVERPOOL",
     "name": "Liverpool Regionals",
     "eventType": "regionals",
     "eventLogo": regionals,
@@ -4249,6 +4249,46 @@ const tournamentList = [
     "eventLogo": regionals,
     "date": "Nov 19, 2016",
     "flag": germany
+    },
+    {
+      "id": "2017_PHILADELPHIA",
+    "name": "Philadelphia Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 4, 2016",
+    "flag": usa
+    },
+    {
+      "id": "2017_LIVERPOOL",
+    "name": "Liverpool Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 5, 2016",
+    "flag": uk
+    },
+    {
+      "id": "2017_ORLANDO",
+    "name": "Orlando Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 14, 2016",
+    "flag": usa
+    },
+    {
+      "id": "2017_SPIEL",
+    "name": "The SPIEL Special",
+    "eventType": "speSeries",
+    "eventLogo": speSeries,
+    "date": "Oct 15, 2016",
+    "flag": germany
+    },
+    {
+      "id": "2017_PHOENIX",
+    "name": "Phoenix Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Sep 30, 2016",
+    "flag": usa
     },
 ];
 

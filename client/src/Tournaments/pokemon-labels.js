@@ -1155,8 +1155,10 @@ const customLabelsConfig = {
         'scizor-mega-raticate': 'Mega Scizor',
         'jolteon-pidgeot': 'Jolteon Pidgeot',
         'giratina-origin-garbodor': 'Giratina Garbodor',
+        'raichu-crobat': 'Raichu Crobat',
         'blank-raikou': 'Raikou',
         'blank-giratina-origin': 'Giratina',
+        'seismitoad-manectric': 'Seismitoad Manectric Bats',
         // expanded
         'seismitoad-giratina-origin': 'Tina Toad',
         'groudon-primal-wobbuffet': 'Primal Groudon',
@@ -1177,6 +1179,7 @@ const customLabelsConfig = {
         'vespiquen-vileplume': 'Vespiquen Vileplume',
         'blastoise-keldeo-resolute': 'ArchieStoise',
         'blank-manectric-mega': 'Mega Manectric',
+        'manectric-mega-garbodor': 'Mega Manectric Garbodor',
     },
     '2016': {
         'seismitoad-crawdaunt': 'Seismitoad Crawdaunt',

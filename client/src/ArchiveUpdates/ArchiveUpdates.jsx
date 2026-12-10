@@ -207,6 +207,8 @@ const ArchiveUpdates = () => {
             <p>Zach Lesage (Masters) - 12<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
+          grant athens http://localhost:3000/tournaments/2017_ATHENS/masters/Grant%20Manley-US
+
           <hr className='archive-updates-mini-hr'></hr>
 
           <h4 className='archive-update-h4'><a href='/tournaments/2017_COLLINSVILLE/masters'>2017 Collinsville Regionals</a></h4>
