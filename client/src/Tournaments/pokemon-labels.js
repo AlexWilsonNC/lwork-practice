@@ -1158,7 +1158,9 @@ const customLabelsConfig = {
         'raichu-crobat': 'Raichu Crobat',
         'blank-raikou': 'Raikou',
         'blank-giratina-origin': 'Giratina',
+        'darkrai-yveltal': 'Darkrai Yveltal BREAK',
         'seismitoad-manectric': 'Seismitoad Manectric Bats',
+        'gardevoir-mega-giratina-origin': 'Mega Gardevoir Dragons',
         // expanded
         'seismitoad-giratina-origin': 'Tina Toad',
         'groudon-primal-wobbuffet': 'Primal Groudon',
