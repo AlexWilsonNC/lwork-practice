@@ -1161,7 +1161,9 @@ const customLabelsConfig = {
         'darkrai-yveltal': 'Darkrai Yveltal BREAK',
         'seismitoad-manectric': 'Seismitoad Manectric Bats',
         'gardevoir-mega-giratina-origin': 'Mega Gardevoir Dragons',
+        'mewtwo-garbodor': 'Mewtwo Garbodor',
         // expanded
+        'blank-donphan': 'Donphan',
         'seismitoad-giratina-origin': 'Tina Toad',
         'groudon-primal-wobbuffet': 'Primal Groudon',
         'seismitoad-crobat': 'Toad Bats',
