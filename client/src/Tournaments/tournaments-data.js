@@ -4028,7 +4028,7 @@ const tournamentList = [
     },
     {
          "id": "2017_BIRMINGHAM",
-    "name": "Birbingham Regionals",
+    "name": "Birmingham Regionals",
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Jun 3, 2017",
