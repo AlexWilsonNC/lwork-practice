@@ -939,6 +939,7 @@ const customLabelsConfig = {
         'joltik-zoroark': 'Night March',
     },
     '2018': {
+        'zoroark-oranguru': 'Zoroark Control',
         'gardevoir-zoroark': 'Gardevoir Zoroark',
         'zygarde-complete-buzzwole': 'Zygarde Buzzwole',
         'zoroark-exeggutor-alola': 'Zoroark Alolan Exeggutor',
@@ -1554,6 +1555,7 @@ const customLabelsConfig = {
         'eevee-pidgeot': 'Eeveelutions',
     },
     '2005': {
+        'manectric-zapdos': 'Manectric Zapdos',
         'camerupt-slowking': 'Camerupt Slowking',
         'hariyama-lanturn': 'Hariyama Lanturn Gorebyss',
         'blastoise-articuno': 'Blastoise Articuno',

@@ -132,6 +132,7 @@ import inteleon from '../../public/assets/sprites/inteleon.png'
 import palkiaOrigin from '../../public/assets/sprites/palkia-origin.png'
 import pikarom from '../../public/assets/sprites/pikachu-zekrom-tagteam.png'
 import giratina from '../../public/assets/sprites/giratina.png'
+import zapdos from '../../public/assets/sprites/zapdos.png'
 import pidgeotto from '../../public/assets/sprites/pidgeotto.png'
 import naganadel from '../../public/assets/sprites/naganadel.png'
 import blacephalon from '../../public/assets/sprites/blacephalon.png'
@@ -140,6 +141,7 @@ import frosmoth from '../../public/assets/sprites/frosmoth.png'
 import charizardShiny from '../../public/assets/sprites/charizard-shiny.png'
 import mew from '../../public/assets/sprites/mew.png'
 import duraludon from '../../public/assets/sprites/duraludon-gmax.png'
+import jolteon from '../../public/assets/sprites/jolteon.png'
 
 const ArticleContainer = styled.div`
     width: 100%;
@@ -208,8 +210,6 @@ const ArchiveUpdates = () => {
             <p>Zach Lesage (Masters) - 12<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
-          grant athens http://localhost:3000/tournaments/2017_ATHENS/masters/Grant%20Manley-US
-
           <hr className='archive-updates-mini-hr'></hr>
 
           <h4 className='archive-update-h4'><a href='/tournaments/2017_COLLINSVILLE/masters'>2017 Collinsville Regionals</a></h4>
@@ -229,6 +229,40 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={trevenant} alt="sprite" />
             </div>
             <p>Jay Young (Masters) - 20<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+          
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_ATHENS/masters'>2017 Athens Regionals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_ATHENS/masters/Grant%20Manley-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={jolteon} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Grant Manley (Masters) - 10<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+           <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2005_WORLDS/seniors/'>2005 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2005_WORLDS/masters/YASUNORI%20ONDA-JP' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={manectric} alt="sprite" />
+              <img className="sprite second-sprite" src={zapdos} alt="sprite" />
+            </div>
+            <p>Yasunori Onda (Masters) - 50<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2005_WORLDS/seniors/Mike%20Fouchet-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={zapdos} alt="sprite" />
+              <img className="sprite second-sprite" src={rayquaza} alt="sprite" />
+            </div>
+            <p>Mike Fouchet (Seniors) - 17<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a> */}
 
           <hr className='title-hr' />
@@ -433,6 +467,14 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={lycanroc} alt="sprite" />
             </div>
             <p>Bert Wolters (Masters) - 70<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2018_WORLDS/masters/Daniel%20Altavilla-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={zoroark} alt="sprite" />
+              <img className="sprite second-sprite" src={oranguru} alt="sprite" />
+            </div>
+            <p>Daniel Altavilla (Masters) - 71<sup>st</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2018_WORLDS/masters/Stéphane%20Ivanoff-FR' className='new-div-fix-wrap'>
