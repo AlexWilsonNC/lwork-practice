@@ -725,7 +725,7 @@ const customLabelsConfig = {
     },
     '2019': {
         'oranguru-swampert': 'Swampert Control',
-        'blank-sceptile': 'Lapras Quagsire',
+        'blank-sceptile': 'Sceptile',
         'lapras-quagsire': 'Lapras Quagsire',
         'blank-sylveon': 'Sylveon',
         'hoopa-unbound-shuckle': 'Hoppa',
@@ -934,6 +934,8 @@ const customLabelsConfig = {
         'blank-rayquaza': 'Rayquaza GX',
         'seismitoad-garbodor': 'Seismitoad Garbodor',
         'blank-buzzwole': 'Buzzwole',
+        'blank-donphan': 'Donphan',
+        'joltik-zoroark': 'Night March',
     },
     '2018': {
         'gardevoir-zoroark': 'Gardevoir Zoroark',
