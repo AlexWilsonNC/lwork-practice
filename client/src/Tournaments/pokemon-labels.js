@@ -820,6 +820,7 @@ const customLabelsConfig = {
         'jumpluff-weavile': 'Lost March',
         'buzzwole-lycanroc-midnight': 'Buzzwole Lycanroc',
         'blank-granbull': 'Granbull',
+        'granbull-magcargo': 'Granbull',
         'malamar-tapu-koko': 'Malamar',
         'zoroark-decidueye': 'Zoroark Decidueye',
         'zoroark-ninetales-alola': 'Zoroark Ninetales',

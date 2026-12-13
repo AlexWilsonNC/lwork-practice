@@ -83,24 +83,47 @@ const normalizeString = (str) => {
 };
 
 const parseEventDate = (dateStr) => {
-    // Try the built-in parser first
-    const d = new Date(dateStr);
-    if (!isNaN(d)) return d;
+    if (!dateStr || typeof dateStr !== 'string') return NaN;
 
-    // Try "StartMonth Day - EndMonth Day, Year"
-    let m = dateStr.match(/(\w+ \d+)\s*-\s*(?:\w+ \d+),\s*(\d{4})/);
-    if (m) {
-        return new Date(`${m[1]}, ${m[2]}`);
+    const monthMap = {
+        jan: 0,
+        feb: 1,
+        mar: 2,
+        apr: 3,
+        may: 4,
+        jun: 5,
+        jul: 6,
+        aug: 7,
+        sep: 8,
+        oct: 9,
+        nov: 10,
+        dec: 11
+    };
+
+    const match = dateStr.trim().match(
+        /^([a-z]+)\s+(\d{1,2})(?:\s*[-–—]\s*(?:([a-z]+)\s+)?(\d{1,2}))?,\s*(\d{4})$/i
+    );
+
+    if (match) {
+        const [, startMonthName, startDay, endMonthName, endDay, yearStr] = match;
+
+        const startMonth = monthMap[startMonthName.slice(0, 3).toLowerCase()];
+        const endMonth = endMonthName
+            ? monthMap[endMonthName.slice(0, 3).toLowerCase()]
+            : startMonth;
+
+        let year = Number(yearStr);
+
+        // Account for events spanning two calendar years
+        if (endMonth < startMonth) {
+            year -= 1;
+        }
+
+        return new Date(year, startMonth, Number(startDay)).getTime();
     }
 
-    // Try single "Month Day, Year"
-    m = dateStr.match(/(\w+ \d+),\s*(\d{4})/);
-    if (m) {
-        return new Date(`${m[1]}, ${m[2]}`);
-    }
-
-    // Fallback to Invalid Date
-    return d;
+    // Fallback for other date formats
+    return new Date(dateStr).getTime();
 };
 
 const formatDate = (dateString) => {
@@ -395,8 +418,10 @@ const CardView = () => {
                     return true
                 })
                 uniqueOcc.sort(
-                    (a, b) => parseEventDate(b.eventDate) - parseEventDate(a.eventDate)
-                )
+                    (a, b) =>
+                        (parseEventDate(b.eventDate) || 0) -
+                        (parseEventDate(a.eventDate) || 0)
+                );
                 setEventResults(uniqueOcc)
             })
             .catch(err => console.error("Error fetching card decklists:", err))
@@ -473,37 +498,6 @@ const CardView = () => {
         return `/tournaments/${eventId}`;
     };
 
-    const monthMap = {
-        Jan: 0, January: 0,
-        Feb: 1, February: 1,
-        Mar: 2, March: 2,
-        Apr: 3, April: 3,
-        May: 4,
-        Jun: 5, June: 5,
-        Jul: 6, July: 6,
-        Aug: 7, August: 7,
-        Sep: 8, September: 8,
-        Oct: 9, October: 9,
-        Nov: 10, November: 10,
-        Dec: 11, December: 11
-    };
-    function parseEventDate(dateStr) {
-        // split off the year
-        const [left, yearPart] = dateStr.split(',').map(s => s.trim());
-        const year = parseInt(yearPart, 10);
-
-        // left might be "Aug 11" or "Aug 11 - 13" or "Aug 11–13"
-        // so take everything before the dash if present
-        const firstDate = left.split(/[-–]/)[0].trim();  // "Aug 11"
-
-        // then split into monthName + day
-        const [monthName, dayStr] = firstDate.split(/\s+/);
-        const month = monthMap[monthName.slice(0, 3)];
-        const day = parseInt(dayStr, 10);
-
-        return new Date(year, month, day).getTime();
-    }
-
     const isBasicEnergyCard =
         cardInfo.supertype === 'Energy' &&
         Array.isArray(cardInfo.subtypes) &&
@@ -519,7 +513,8 @@ const CardView = () => {
     )
         // 2) sort clusters by date
         .sort((a, b) =>
-            new Date(b[1][0].eventDate).getTime() - new Date(a[1][0].eventDate).getTime()
+            (parseEventDate(b[1][0].eventDate) || 0) -
+            (parseEventDate(a[1][0].eventDate) || 0)
         );
     // 3) pick how many clusters to show
     const displayedClusters = eventClusters
@@ -1012,7 +1007,17 @@ const CardView = () => {
                                                             : ''
                                                         }`}
                                                 >
-                                                    <strong>{eventName}</strong><span style={{ opacity: 0.5 }}>&nbsp;-&nbsp;{eventDate.replace(/ - [^,]*/, '')}&nbsp;({eventFormat})</span>
+                                                    <strong>
+                                                        {eventName}</strong><span style={{ opacity: 0.5 }}>
+                                                        &nbsp;-&nbsp;
+                                                        {new Date(parseEventDate(eventDate)).toLocaleDateString('en-US', {
+                                                            month: 'short',
+                                                            day: 'numeric',
+                                                            year: 'numeric'
+                                                        })}
+                                                        &nbsp;
+                                                        ({eventFormat})
+                                                    </span>
                                                 </Link>
                                             </td>
                                         </tr>

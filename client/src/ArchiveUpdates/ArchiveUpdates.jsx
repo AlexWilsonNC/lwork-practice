@@ -257,6 +257,14 @@ const ArchiveUpdates = () => {
             <p>Yasunori Onda (Masters) - 50<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
+          <a href='/tournaments/2005_WORLDS/masters/Jimmy%20Ballard-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={hariyama} alt="sprite" />
+              <img className="sprite second-sprite" src={lanturn} alt="sprite" />
+            </div>
+            <p>Jimmy Ballard (Masters) - 55<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
           <a href='/tournaments/2005_WORLDS/seniors/Mike%20Fouchet-US' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={zapdos} alt="sprite" />
