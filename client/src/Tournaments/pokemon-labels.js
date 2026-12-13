@@ -928,6 +928,7 @@ const customLabelsConfig = {
         'darkrai-greninja-zoroark-tagteam': 'Turbo Dark',
         'regirock-honchkrow': 'Regirock Walls',
         'blank-blastoise': 'Archie\'s Blastoise',
+        'blastoise-keldeo-resolute': 'ArchieStoise',
         'zoroark-golisopod': 'Zoroark Golisopod',
         'drampa-garbodor': 'Drampa Garbodor',
         'seismitoad-zoroark': 'Seismitoad Zoroark',
@@ -1553,6 +1554,10 @@ const customLabelsConfig = {
         'eevee-pidgeot': 'Eeveelutions',
     },
     '2005': {
+        'camerupt-slowking': 'Camerupt Slowking',
+        'hariyama-lanturn': 'Hariyama Lanturn Gorebyss',
+        'blastoise-articuno': 'Blastoise Articuno',
+        'victreebel-weezing': 'Victreebel Weezing',
         'lanturn-hypno': 'Four Corners',
         'medicham-hariyama': 'Medicham',
         'blank-hariyama': 'Hariyama ex',

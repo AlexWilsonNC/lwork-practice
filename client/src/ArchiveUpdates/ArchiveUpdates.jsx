@@ -101,6 +101,7 @@ import espeon from '../../public/assets/sprites/espeon.png'
 import megascizor from '../../public/assets/sprites/scizor-mega.png'
 import metagross from '../../public/assets/sprites/metagross.png'
 import xerneas from '../../public/assets/sprites/xerneas-active.png'
+import gardevoirMegaShiny from '../../public/assets/sprites/gardevoir-mega-shiny.png'
 import magcargo from '../../public/assets/sprites/magcargo.png'
 import lurantis from '../../public/assets/sprites/lurantis.png'
 import tapubulu from '../../public/assets/sprites/tapu-bulu.png'
@@ -179,7 +180,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 6, 2026</p>
+          <p>Last Updated: Dec 13, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -536,6 +537,27 @@ const ArchiveUpdates = () => {
 
           <hr className='archive-updates-mini-hr'></hr>
 
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_OCIC/'>2017 OCIC</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_OCIC/masters/Connor%20Finton-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={gardevoirMegaShiny} alt="sprite" />
+            </div>
+            <p>Connor Finton (Masters) - 48<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2017_OCIC/masters/' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={yveltal} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Angus Johnson (Masters) - 63<sup>rd</sup> Place</p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
           <h4 className='archive-update-h4'><a href='/tournaments/2016_WORLDS/seniors'>2016 Worlds</a></h4>
           <br></br>
 
@@ -570,12 +592,28 @@ const ArchiveUpdates = () => {
             <p>Mehdi Hafi (Masters) - 65<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
+          <a href='/tournaments/2016_WORLDS/masters/Connor%20Finton-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={joltik} alt="sprite" />
+              <img className="sprite second-sprite" src={pumpkaboo} alt="sprite" />
+            </div>
+            <p>Connor Finton (Masters) - 90<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
           <a href='/tournaments/2016_WORLDS/masters/Carter%20Copeland-US' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={seismitoad} alt="sprite" />
               <img className="sprite second-sprite" src={crawdaunt} alt="sprite" />
             </div>
             <p>Carter Copeland (Masters) - 105<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <a href='/tournaments/2016_WORLDS/masters/Ahmed%20Ali-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={joltik} alt="sprite" />
+              <img className="sprite second-sprite" src={pumpkaboo} alt="sprite" />
+            </div>
+            <p>Ahmed Ali (Masters) - 106<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
           <a href='/tournaments/2016_WORLDS/seniors/Jackson%20Ford-CA' className='new-div-fix-wrap'>
@@ -610,6 +648,15 @@ const ArchiveUpdates = () => {
           <hr className='archive-updates-mini-hr'></hr>
 
           <p style={{ fontWeight: 600 }}>Corrections:</p>
+
+          <a href='/tournaments/2019_WORLDS/masters/Bert%20Wolters-NL' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={mewtwoMewtagteam} alt="sprite" />
+            </div>
+            <p>Bert Wolters (Masters) - 11<sup>th</sup> Place <span>2019 World Championships</span> <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+          <p className='shortcircuited'><strong>Correction:</strong> Played Bill's Analysis, not Steve's Resolve.</p>
 
           <a href='/tournaments/2010_NATS_US/juniors' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
