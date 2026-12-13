@@ -4290,6 +4290,7 @@ const tournamentList = [
     "date": "Sep 30, 2016",
     "flag": usa
     },
+    
 ];
 
 const parseDate = (dateStr) => {

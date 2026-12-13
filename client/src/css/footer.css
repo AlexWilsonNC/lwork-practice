@@ -1,310 +1,498 @@
 .site-footer {
     background-color: rgb(27, 27, 29);
     color: #fff;
-    bottom: 0;
     width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+
+    --footer-accent: #1290eb;
+    --footer-text: rgb(200, 200, 200);
+    --footer-muted: rgb(165, 165, 170);
+    --footer-blue: rgb(0, 47, 89);
 }
+
+.site-footer,
+.site-footer * {
+    box-sizing: border-box;
+}
+
 .site-footer p,
-.site-footer a {
+.site-footer a,
+.site-footer span {
     font-family: 'Segoe UI', sans-serif;
 }
-.footer-content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
-    padding: 25px 0;
-    width: 90%;
-    margin-left: 100px;
-}
-.footer-content div {
-    width: 350px;
+
+.site-footer p {
+    margin: 0;
 }
 
-.footer-content div:nth-child(1) p {
-    color:rgb(200, 200, 200);
-    font-size: 12px;
+.site-footer a {
+    text-decoration: none;
 }
+
+/* =========================================
+   MAIN FOOTER GRID
+========================================= */
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 0.9fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "brand links socials"
+        "disclaimer links socials";
+
+    align-items: start;
+    column-gap: clamp(30px, 5vw, 85px);
+    row-gap: 20px;
+
+    width: 100%;
+    max-width: 1440px;
+    padding: 40px 50px 35px;
+    margin: 0 auto;
+}
+
+.footer-brand-column {
+    grid-area: brand;
+    min-width: 0;
+    margin-top: -13px;
+}
+
+.footer-links-column {
+    grid-area: links;
+    min-width: 0;
+}
+
+.footer-social-column {
+    grid-area: socials;
+    min-width: 0;
+}
+
+.footer-disclaimer {
+    grid-area: disclaimer;
+    min-width: 0;
+    margin-top: -15px;
+}
+
+/* =========================================
+   BRANDING
+========================================= */
+
 .legends-brand {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    margin: 0 0 25px -25px;
-}
-.legends-brand h1 {
-    color: white;
-    font-size: 36px;
-}
-.legends-font-footer {
-    color: #1290eb;
-    font-size: 46px;
-    font-family: 'Permanent Marker', cursive;
-    text-shadow: 1.5px 1.5px 0px rgb(0, 0, 0);
-}
-.nav-logo-footer {
-    width: 65px;
-    height:auto;
-    pointer-events: none;
-    content: url('../assets/logos/logo-darkmode.png');
+    justify-content: flex-start;
+    gap: 8px;
+    width: fit-content;
+    margin: 0;
 }
 
-.footer-content div:nth-child(2) {
-    margin-left: 15px;
+.legends-brand h1 {
+    color: white;
+    font-size: clamp(24px, 2.4vw, 36px);
+    line-height: 1.1;
+    white-space: nowrap;
+    margin: 0;
 }
-.useful-links {
-    font-size: 24px;
+
+.site-footer .legends-font-footer {
+    color: var(--footer-accent);
+    font-size: 1.28em;
+    font-family: 'Permanent Marker', cursive;
+    text-shadow: 1.5px 1.5px 0 #000;
+}
+
+.nav-logo-footer {
+    width: clamp(40px, 4.2vw, 65px);
+    height: auto;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.footer-disclaimer {
+    color: var(--footer-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.footer-disclaimer p+p {
+    margin-top: 15px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.site-footer .useful-links {
+    font-size: 23px;
     font-weight: 600;
+    line-height: 1.3;
+    color: white;
+    margin: 0;
 }
+
 .footer-hr {
-    border-bottom: 2px solid #1290eb;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    width: 60%;
-    margin-top: 5px;
+    border: none;
+    height: 2px;
+    width: 55%;
+    background-color: var(--footer-accent);
+    margin: 10px 0 22px;
 }
+
+/* =========================================
+   USEFUL LINKS
+========================================= */
+
 .usefuls {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
- }
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
 .useful-row1,
 .useful-row2 {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: flex-start;
-    margin-top: 10px;
+    gap: 18px;
+    min-width: 0;
 }
+
 .useful-row1 a,
 .useful-row2 a {
-    margin-top: 20px;
-    color:rgb(200, 200, 200);
-    font-size: 16px;
+    color: var(--footer-text);
+    font-size: 15px;
+    line-height: 1.4;
+    transition: color 0.2s ease;
 }
+
 .useful-row1 a:hover,
 .useful-row2 a:hover,
 .footer-socials a:hover {
-    color: #1290eb
-}
-.useful-row1 a span {
-    font-size: 8px;
-    display: block;
-    margin-top: -10px;
+    color: var(--footer-accent);
 }
 
-/* .footer-content div:nth-child(3) {
+/* =========================================
+   SOCIAL LINKS
+========================================= */
 
-} */
 .footer-socials {
     display: flex;
     flex-direction: column;
-    position: relative;
-    margin-top: 15px;
+    gap: 18px;
 }
-.socials-pushed-down {
-    padding-top: 20px;
-}
-.footer-socials img {
-    width: 25px;
-    height: auto;
-    border-radius: 5px;
-    border: 1px solid white;
-    margin-right: 10px;
-}
+
 .footer-socials a {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    color:rgb(200, 200, 200);
-    margin-bottom: 25px;
-    font-size: 16px;
+    gap: 11px;
+
+    color: var(--footer-text);
+    font-size: 15px;
+    line-height: 1.4;
+    transition: color 0.2s ease;
 }
-.invisible {
-    opacity: 0 !important;
+
+.footer-socials img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
 }
-.tcgplayer-affiliate-advert {
-    width: 30%;
-    height: 50px;
-    padding: 25px;
+
+.footer-affiliate-wrapper {
+    width: calc(100% - 100px);
+    max-width: 1340px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     display: flex;
-    flex-direction: row;
-    align-items: flex-end;
     justify-content: center;
-    color: white;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
+    padding: 15px 0;
+}
 
-    color: inherit;
-    background-image: linear-gradient(rgb(0, 47, 89), rgb(0, 47, 89));
-    background-repeat: no-repeat;
-    background-position: bottom;
-    background-size: 100% 0%;
-    transition: background-size 0.3s ease, color 0.3s ease;
-
-}
-.tcgplayer-affiliate-advert img {
-    margin-right: 15px;
-}
-.tcgplayer-affiliate-advert:hover {
-    background-size: 100% 100%;
-    color: #1290eb;
-}
-.bottom-footer {
-    width: 100%;
-    height: 75px;
-    background-color: rgb(0, 47, 89);
+.tcgplayer-affiliate-advert {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
-    color: rgb(209, 209, 209);
+    gap: 18px;
+
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: white;
+
+    transition: background-color 0.2s ease;
 }
+
+.tcgplayer-affiliate-advert img {
+    width: 100px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.tcgplayer-affiliate-advert strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    transition: color 0.2s ease;
+}
+
+.tcgplayer-affiliate-advert p {
+    font-size: 13px;
+    color: var(--footer-muted);
+    line-height: 1.4;
+}
+
+.tcgplayer-affiliate-advert:hover {
+    background-color: rgba(18, 144, 235, 0.08);
+}
+
+.tcgplayer-affiliate-advert:hover strong {
+    color: var(--footer-accent);
+}
+
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.bottom-footer {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 20px;
+
+    background-color: var(--footer-blue);
+    color: rgb(209, 209, 209);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.bottom-footer-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .bottom-footer a {
     color: #60bdff;
     font-style: italic;
 }
+
+.bottom-footer a:hover {
+    color: white;
+}
+
 .bottom-footer img {
-    margin: -4px 5px 0 5px;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
-.bottom-footer p {
-    line-height: 18px;
+
+.footer-separator {
+    opacity: 0.5;
 }
-.unhide-footer {
-    display: none;
-}
+
 .invert-parallel {
     transform: scaleX(-1);
 }
-@media screen and (max-width: 1338px) {
-    .tcgplayer-affiliate-advert {
-        width: 37.5%;
-    }
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--footer-accent);
+    outline-offset: 4px;
+    border-radius: 3px;
 }
-@media screen and (max-width: 1300px) {
-    .useful-row2 a {
-        margin-left: -20px;
-    }
-}
-@media screen and (max-width: 1200px) {
-    .footer-content {
-        width: 100%;
-    }
-}
+
+/* =========================================
+   SMALL DESKTOP / TABLET
+========================================= */
+
 @media screen and (max-width: 1100px) {
     .footer-content {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 25px 0;
-        width: 100%;
-        margin-left: 100px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "brand brand"
+            "links socials"
+            "disclaimer disclaimer";
+
+        padding: 0px 30px 40px;
+        column-gap: 50px;
+        row-gap: 30px;
     }
-    .tcgplayer-affiliate-advert {
-        width: 90%;
-        padding-left: 50px;
-        justify-content: flex-start;
+
+    .legends-brand h1 {
+        font-size: 30px;
     }
-    .footer-content div {
-        margin-bottom: 5px;
+
+    .nav-logo-footer {
+        width: 50px;
     }
+
+    .footer-disclaimer {
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        padding-top: 20px;
+    }
+
+    .footer-affiliate-wrapper {
+        order: -1;
+        width: calc(100% - 80px);
+        border-top: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 20px 0;
+    }
+
+    .footer-brand-column {
+        display: none;
+    }
+
+    .usefuls {
+        gap: 0px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 700px) {
+    .usefuls {
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .footer-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "brand"
+            "links"
+            "socials"
+            "disclaimer";
+
+        padding: 0px 24px 25px;
+        gap: 28px;
+    }
+
     .legends-brand {
-        margin: 0 0 15px -100px;
+        gap: 6px;
     }
+
     .legends-brand h1 {
         font-size: 26px;
     }
-    .legends-font-footer {
-        font-size: 34px;
-    }
+
     .nav-logo-footer {
-        width: 45px;
+        width: 40px;
     }
-    .hide-footer {
-        display: none;
+
+    .site-footer .useful-links {
+        font-size: 20px;
     }
-    .unhide-footer {
-        display: flex;
-        flex-direction: column;
+
+    .footer-hr {
+        margin: 8px 0 16px;
+        width: 40%;
     }
-    .footer-content div:nth-child(2) {
-        margin-left: 0px;
+
+    .usefuls {
+        gap: 0px;
     }
+
+    .useful-row1,
+    .useful-row2,
+    .footer-socials {
+        gap: 12px;
+    }
+
     .useful-row1 a,
-    .useful-row2 a {
-        margin: 10px 0;
-    }
-    .useful-row2 a {
-        margin-left: -50px;
-    }
-  }
-  @media screen and (max-width: 800px) {
-    .bottom-footer {
+    .useful-row2 a,
+    .footer-socials a {
         font-size: 14px;
     }
-}
-@media screen and (max-width: 670px) {
-    .bottom-footer {
-        font-size: 12px;
-        text-align: center;
+
+    .footer-socials img {
+        width: 25px;
+        height: 25px;
     }
-}
-@media screen and (max-width: 500px) {
-    .bottom-footer {
-        font-size: 10px;
+
+    .footer-disclaimer {
+        font-size: 11px;
+        line-height: 1.6;
     }
-}
-@media screen and (max-width: 450px) {
-    .unhide-footer p {
-        font-size: 8px;
-        width: 80%;
+
+    .footer-affiliate-wrapper {
+        width: calc(100% - 48px);
+        padding: 15px 0;
     }
-    .footer-content {
-        margin-left: 50px;
-    }
-    .nav-logo-footer {
-        width: 30px;
-        margin-right: 3px;
-    }
-    .legends-brand {
-        margin: 0 0 5px -155px;
-    }
-    .legends-brand h1 {
-        font-size: 20px;
-    }
-    .legends-font-footer {
-        font-size: 28px;
-    }
-    .useful-links {
-        font-size: 20px;
-    }
-    .useful-row1,
-    .useful-row2 {
-        margin-top: 5px;
-    }
-    .useful-row1 a,
-    .useful-row2 a {
-        margin-top: 5px;
-        font-size: 12px;
-    }
-    .socials-pushed-down {
-        padding-top: 0px;
-    }
+
     .tcgplayer-affiliate-advert {
-        padding-left: 30px;
-        padding-top: 0;
-        font-size: 12px;
-        margin-top: -15px;
+        gap: 12px;
+        padding: 10px 0;
     }
+
     .tcgplayer-affiliate-advert img {
         width: 75px;
+    }
+
+    .tcgplayer-affiliate-advert strong {
+        font-size: 13px;
+    }
+
+    .tcgplayer-affiliate-advert p {
+        font-size: 11px;
+    }
+
+    .bottom-footer {
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .bottom-footer-text {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .footer-separator {
+        display: none;
+    }
+
+    .bottom-footer img {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .footer-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .legends-brand h1 {
+        font-size: 23px;
+    }
+
+    .nav-logo-footer {
+        width: 35px;
+    }
+
+    .useful-row1 a,
+    .useful-row2 a {
+        font-size: 13px;
     }
 }
