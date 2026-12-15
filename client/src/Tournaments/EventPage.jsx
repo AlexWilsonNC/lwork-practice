@@ -585,13 +585,56 @@ const EventPageContent = styled.div`
     .player-search-wrapper input {background: ${({ theme }) => theme.searchwrapperinputbg};}
     .country-filter-toggle {background: ${({ theme }) => theme.searchwrapperbtn};}
     .matrix-info-modal {background: ${({ theme }) => theme.matrixmodalbg};}
+
+    .country-filter-toggle-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.flight-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 15px;
+    overflow: hidden;
+    background: ${({ theme }) => theme.searchwrapperbtn};
+}
+
+.flight-filter-toggle button {
+    border: none;
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.flight-filter-toggle button:hover {
+    background-color: rgba(18, 144, 235, 0.15);
+}
+
+.flight-filter-toggle button.active {
+    background-color: #1290eb;
+    color: #fff;
+}
+
+@media screen and (max-width: 600px) {
+    .flight-filter-toggle button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
 `;
 
 const cleanSpriteName = url => {
     if (!url) return '';
-    let fn = url.split('/').pop();            // "-assets-sprites-foo-png.png"
-    fn = fn.replace(/^-?assets-sprites-/, ''); // "foo-png.png"
-    return fn.replace(/\.png$/, '');           // "foo-png"
+    let fn = url.split('/').pop();
+    fn = fn.replace(/^-?assets-sprites-/, '');
+    return fn.replace(/\.png$/, '');
 };
 
 // runs cleanSpriteName on sprite1/2, falls back to getPokemonSprites if needed
@@ -885,6 +928,10 @@ const EventPage = () => {
     const [playerSearch, setPlayerSearch] = useState('');
     const [selectedCountry, setSelectedCountry] = useState('');
     const [selectedRegion, setSelectedRegion] = useState('');
+    const [selectedFlight, setSelectedFlight] = useState('all');
+    useEffect(() => {
+        setSelectedFlight('all');
+    }, [eventId, division]);
     const [showCountryFilter, setShowCountryFilter] = useState(false);
     const doughnutSpriteCache = useRef({});
     const didFetchCounts = useRef({});
@@ -926,6 +973,31 @@ const EventPage = () => {
         ...player,
         placing: player.placing ?? idx + 1
     }));
+
+    const getPlayerFlight = (player) => {
+        const pod = String(player.pod ?? '').trim().toLowerCase();
+
+        if (pod === 'yellow' || pod === 'flight 1') return '1';
+        if (pod === 'blue' || pod === 'flight 2') return '2';
+
+        return null;
+    };
+
+    const availableFlights = [...new Set(
+        results
+            .map(getPlayerFlight)
+            .filter(flight => flight !== null)
+    )].sort((a, b) => Number(a) - Number(b));
+
+    const hasFlights = availableFlights.length > 1;
+
+    const filterPlayersByFlight = (players) => {
+        if (!hasFlights || selectedFlight === 'all') return players;
+
+        return players.filter(player =>
+            getPlayerFlight(player) === selectedFlight
+        );
+    };
 
     const regionCountArray = Object.entries(regions).map(([region, codes]) => ({
         region,
@@ -2636,9 +2708,15 @@ const EventPage = () => {
         return players;
     };
 
-    const filteredDay2Results = filterPlayersByLocation(searchedDay2Results);
-    const filteredEliminatedDecks = filterPlayersByLocation(searchedEliminatedDecks);
-    const filteredEliminatedRecords = filterPlayersByLocation(searchedEliminatedRecords);
+    const filteredDay2Results = filterPlayersByFlight(
+        filterPlayersByLocation(searchedDay2Results)
+    );
+    const filteredEliminatedDecks = filterPlayersByFlight(
+        filterPlayersByLocation(searchedEliminatedDecks)
+    );
+    const filteredEliminatedRecords = filterPlayersByFlight(
+        filterPlayersByLocation(searchedEliminatedRecords)
+    );
 
     const getDayOneMetaSprites = (meta) => {
         return {
@@ -3006,6 +3084,31 @@ const EventPage = () => {
                                                 {showCountryFilter ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
                                             </span>
                                         </button>
+
+                                        {hasFlights && (
+                                            <div className="flight-filter-toggle">
+                                                <button
+                                                    type="button"
+                                                    className={selectedFlight === 'all' ? 'active' : ''}
+                                                    onClick={() => setSelectedFlight('all')}
+                                                    aria-pressed={selectedFlight === 'all'}
+                                                >
+                                                    All Flights
+                                                </button>
+
+                                                {availableFlights.map(flight => (
+                                                    <button
+                                                        key={flight}
+                                                        type="button"
+                                                        className={selectedFlight === flight ? 'active' : ''}
+                                                        onClick={() => setSelectedFlight(flight)}
+                                                        aria-pressed={selectedFlight === flight}
+                                                    >
+                                                        Flight {flight}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
 
                                         {(selectedCountry || selectedRegion) && (
                                             <div className="active-location-filter">

@@ -507,6 +507,7 @@ const customLabelsConfig = {
         'gengar-gmax-houndoom': 'Gengar VMAX',
     },
     '2022': {
+        'calyrex-ice-rider-palkia-origin': 'Palkia Ice Rider',
         'gyarados-vmax-jolteon': 'Gyarados VMAX',
         'blank-inteleon': 'Inteleon Box',
         'inteleon-frosmoth': 'Inteleon Frosmoth',
@@ -722,8 +723,13 @@ const customLabelsConfig = {
         'darkrai-weavile': 'Turbo Dark Box',
         'darkrai-greninja-zoroark-tagteam': 'Turbo Dark',
         'regirock-honchkrow': 'Regirock Walls',
+        'blacephalon-reshiram-charizard-tagteam': 'Green\'s Blacephalon ReshiZard',
     },
     '2019': {
+        'keldeo-resolute-victini': 'Keldeo Victini',
+        'blank-slowpoke-psyduck-tagteam': 'Slowpoke & Psyduck',
+        'naganadel-malamar': 'Naganadel Malamar',
+        'blank-naganadel': 'Naganadel',
         'oranguru-swampert': 'Swampert Control',
         'blank-sceptile': 'Sceptile',
         'lapras-quagsire': 'Lapras Quagsire',
