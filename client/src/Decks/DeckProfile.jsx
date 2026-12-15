@@ -134,7 +134,7 @@ const promoSets = {
   "UNM": "PR-SM",
   "UNB": "PR-SM",
   "DET": "PR-SM",
-  "TEU": "PR-SM",
+  "TEU": ["PR-SM", "DET"],
   "LOT": "PR-SM",
   "DRM": "PR-SM",
   "CES": ["PR-SM", "DRM"],

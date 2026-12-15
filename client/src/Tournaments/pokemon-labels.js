@@ -869,6 +869,7 @@ const customLabelsConfig = {
         'zoroark-magnezone': 'Zoroark Magnezone',
         'buzzwole-silvally': 'Buzzwole Silvally',
         'blank-zygarde-complete': 'Zygarde',
+        'blastoise-articuno': 'Blastoise Articuno',
         // expanded
         'zygarde-complete-lycanroc-midnight': 'Zygarde Lycanroc',
         'garbodor-necrozma': 'Garbodor Necrozma',
@@ -938,6 +939,8 @@ const customLabelsConfig = {
         'blank-buzzwole': 'Buzzwole',
         'blank-donphan': 'Donphan',
         'joltik-zoroark': 'Night March',
+        'magikarp-wailord-tagteam-wobbuffet': 'Wall Stall',
+        'trubbish-garbodor': 'Tool Drop Garbodor',
     },
     '2018': {
         'zoroark-oranguru': 'Zoroark Control',
