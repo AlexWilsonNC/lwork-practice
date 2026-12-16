@@ -606,6 +606,7 @@ const customLabelsConfig = {
         'blank-centiskorch-gmax': 'Centiskorch VMAX',
     },
     '2020': {
+        'mewtwo-mew-tagteam-magnezone': 'Metal Mewtwo & Mew',
         'keldeo-resolute-victini': 'Keldeo Victini',
         'blacephalon-persian': 'Blacephalon',
         'blank-slowpoke-psyduck-tagteam': 'Slowpoke & Psyduck',
@@ -674,7 +675,15 @@ const customLabelsConfig = {
         'aerodactyl-froslass': 'Aerodactyl Froslass',
         'blank-naganadel': 'Naganadel Box',
         'spiritomb-gengar': 'Spiritomb Gengar',
+        'blank-chandelure': 'Chandelure',
         // expanded
+        'adp-darkrai': 'ADP Darkrai',
+        'gardevoir-sylveon-tagteam-aromatisse': 'Gardevoir Sylveon Aromatisse',
+        'blank-rayquaza': 'Rayquaza GX',
+        'blank-pyroar': 'Pyroar',
+        'blank-weezing': 'Weezing',
+        'seismitoad-garbodor': 'Seismitoad Garbodor',
+        'blank-beheeyem': 'Beheeyem',
         'necrozma-ultra-garbodor': 'Ultra Necrozma Garbodor',
         'blank-necrozma-ultra': 'Ultra Necrozma',
         'blank-mew': 'Mew Box',
