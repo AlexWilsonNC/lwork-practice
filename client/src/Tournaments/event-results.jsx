@@ -74,6 +74,9 @@ const OlResults = styled.ol`
         visibility: visible;
         opacity: 1;
     }
+.final-boss-result {
+    margin-bottom: 35px;
+}
 `;
 
 const getCountryName = (code) => {
@@ -144,8 +147,16 @@ export const displayResults = (players, eventId, division, customPlacement, even
         '2020_PLAYERS_CUP_INVITATIONAL'
     ];
     const usesExplicitPlacement = explicitPlacementEvents.includes(eventId);
+    const finalBossPlayers = players.filter(
+        player => player.finalBoss === true
+    );
+
+    const regularPlayers = players.filter(
+        player => player.finalBoss !== true
+    );
+
     const sortedPlayers = usesExplicitPlacement
-        ? [...players].sort((a, b) => {
+        ? [...regularPlayers].sort((a, b) => {
             const aPlacement = a.placement ?? a.placing ?? 9999;
             const bPlacement = b.placement ?? b.placing ?? 9999;
 
@@ -163,161 +174,175 @@ export const displayResults = (players, eventId, division, customPlacement, even
                 (podOrder[b.pod?.toLowerCase()] ?? 99)
             );
         })
-        : players;
+        : regularPlayers;
+
+    const displayPlayers = [
+        ...finalBossPlayers,
+        ...sortedPlayers
+    ];
 
     return (
-        <OlResults className='result-list-ol'>
-            {sortedPlayers.map((player, index) => {
+        <>
+            {finalBossPlayers.length > 0 && (
+                <h3 className="final-boss-heading">
+                    Final Boss
+                </h3>
+            )}
 
-                const placement = usesExplicitPlacement
-                    ? (player.placement ?? player.placing ?? index + 1)
-                    : (
-                        Number.isInteger(customPlacement)
-                            ? customPlacement + index
-                            : (
-                                player.placing != null
-                                    ? player.placing
-                                    : index + 1
-                            )
+            <OlResults className='result-list-ol'>
+                {displayPlayers.map((player, displayIndex) => {
+                    const isFinalBoss = player.finalBoss === true;
+                    const index = displayIndex - finalBossPlayers.length;
+
+                    const placement = usesExplicitPlacement
+                        ? (player.placement ?? player.placing ?? index + 1)
+                        : (
+                            Number.isInteger(customPlacement)
+                                ? customPlacement + index
+                                : (
+                                    player.placing != null
+                                        ? player.placing
+                                        : index + 1
+                                )
+                        );
+
+                    const displayPlacement =
+                        isFinalBoss || placement === 9999
+                            ? ''
+                            : placement;
+
+                    let code = player.flag;
+
+                    if (code && !flags[code]) {
+                        console.warn(
+                            `Unknown flag code "${code}" for player "${player.name}" (placing ${player.placing ?? player.placement})`
+                        );
+                    }
+
+                    const imgSrc = code
+                        ? (flags[code] || '')
+                        : flags.unknown;
+
+                    const deckLabel = getCustomLabel(
+                        eventId,
+                        player.sprite1,
+                        player.sprite2,
+                        player.decklist
                     );
 
-                const displayPlacement = placement === 9999 ? '' : placement;
+                    const isUnknownDeck =
+                        deckLabel === 'blank-hyphen' ||
+                        deckLabel === 'Unknown';
 
-                let code = player.flag;
+                    const deckUrl =
+                        deckLabel && eventFormat && !isUnknownDeck
+                            ? `/deck/${encodeURIComponent(deckLabel)}?format=${encodeURIComponent(eventFormat)}`
+                            : null;
 
-                if (code && !flags[code]) {
-                    console.warn(
-                        `Unknown flag code "${code}" for player "${player.name}" (placing ${player.placing ?? player.placement})`
-                    );
-                }
+                    const pod = player.pod?.toLowerCase();
 
-                const imgSrc = code
-                    ? (flags[code] || '')
-                    : flags.unknown;
+                    const podColor =
+                        pod === 'yellow' || pod === 'flight 1'
+                            ? 'yellow'
+                            : pod === 'blue' || pod === 'flight 2'
+                                ? 'blue'
+                                : '';
 
-                const deckLabel = getCustomLabel(
-                    eventId,
-                    player.sprite1,
-                    player.sprite2,
-                    player.decklist
-                );
-
-                const isUnknownDeck =
-    deckLabel === 'blank-hyphen' ||
-    deckLabel === 'Unknown';
-
-const deckUrl =
-    deckLabel && eventFormat && !isUnknownDeck
-        ? `/deck/${encodeURIComponent(deckLabel)}?format=${encodeURIComponent(eventFormat)}`
-        : null;
-
-                const pod = player.pod?.toLowerCase();
-
-                const podColor =
-                    pod === 'yellow' || pod === 'flight 1'
-                        ? 'yellow'
-                        : pod === 'blue' || pod === 'flight 2'
-                            ? 'blue'
-                            : '';
-
-                return (
-                    <li
-                        key={`${player.name}-${player.flag}-${pod || index}`}
-                        className={`
-                            player-list-hover
-                            ${podColor ? `pod-${podColor}` : ''}
-                        `}
-                    >
-                        <div className='results-list-item'>
-
-                            <div className='name-n-flag'>
-
-                                <div className='player-placement'>
-                                    {displayPlacement !== '' && `${displayPlacement}.`}
-                                </div>
-
-                                <div className="flag-container">
-                                    <img
-                                        className='flag-size'
-                                        src={imgSrc}
-                                        alt="flag"
-                                    />
-
-                                    <div className="flag-tooltip">
-                                        {getCountryName(player.flag)}
+                    return (
+                        <li
+                            key={`${player.name}-${player.flag}-${pod || index}`}
+                            className={`
+                                player-list-hover
+                                ${podColor ? `pod-${podColor}` : ''}
+                                ${isFinalBoss ? 'final-boss-result' : ''}
+                            `}
+                        >
+                            <div className='results-list-item'>
+                                <div className='name-n-flag'>
+                                    <div className='player-placement'>
+                                        {displayPlacement !== '' && `${displayPlacement}.`}
                                     </div>
-                                </div>
-
-                                <Link
-                                    className={`link-to-playerprofile ${player.dq ? 'dq-player' : ''}`}
-                                    to={`/player/${normalizeName(player.name)}-${player.flag}`}
-                                >
-                                    {formatName(player.name)}
-                                </Link>
-
-                                {pod && (
-                                    <span className={`pod-badge ${podColor}`}>
-                                        {player.pod}
-                                    </span>
-                                )}
-
-                            </div>
-
-                            <div className="player-deck-icons">
-
-                                {deckUrl ? (
+                                    <div className="flag-container">
+                                        <img
+                                            className='flag-size'
+                                            src={imgSrc}
+                                            alt="flag"
+                                        />
+                                        <div className="flag-tooltip">
+                                            {getCountryName(player.flag)}
+                                        </div>
+                                    </div>
                                     <Link
-                                        to={deckUrl}
-                                        className="deck-tooltip-container"
+                                        className={`link-to-playerprofile ${player.dq ? 'dq-player' : ''}`}
+                                        to={`/player/${normalizeName(player.name)}-${player.flag}`}
                                     >
-                                        <DisplayPokemonSprites
-                                            decklist={player.decklist}
-                                            sprite1={player.sprite1}
-                                            sprite2={player.sprite2}
-                                        />
-
-                                        {deckLabel && !isUnknownDeck && (
-                                                <div className="deck-tooltip">
-                                                    {deckLabel}
-                                                </div>
-                                            )}
+                                        {formatName(player.name)}
                                     </Link>
-                                ) : (
-                                    <div className="deck-tooltip-container">
 
-                                        <DisplayPokemonSprites
-                                            decklist={player.decklist}
-                                            sprite1={player.sprite1}
-                                            sprite2={player.sprite2}
-                                        />
+                                    {pod && (
+                                        <span className={`pod-badge ${podColor}`}>
+                                            {player.pod}
+                                        </span>
+                                    )}
 
-                                        {deckLabel && !isUnknownDeck && (
+                                </div>
+
+                                <div className="player-deck-icons">
+
+                                    {deckUrl ? (
+                                        <Link
+                                            to={deckUrl}
+                                            className="deck-tooltip-container"
+                                        >
+                                            <DisplayPokemonSprites
+                                                decklist={player.decklist}
+                                                sprite1={player.sprite1}
+                                                sprite2={player.sprite2}
+                                            />
+
+                                            {deckLabel && !isUnknownDeck && (
                                                 <div className="deck-tooltip">
                                                     {deckLabel}
                                                 </div>
                                             )}
-                                    </div>
-                                )}
+                                        </Link>
+                                    ) : (
+                                        <div className="deck-tooltip-container">
 
-                                <a
-                                    href={`/tournaments/${eventId}/${division}/${encodeURIComponent(player.name)}-${encodeURIComponent(player.flag)}`}
-                                    style={{
-                                        opacity: player.decklist ? 1 : 0,
-                                        pointerEvents: player.decklist
-                                            ? 'auto'
-                                            : 'none'
-                                    }}
-                                >
-                                    <span className="material-symbols-outlined">
-                                        format_list_bulleted
-                                    </span>
-                                </a>
+                                            <DisplayPokemonSprites
+                                                decklist={player.decklist}
+                                                sprite1={player.sprite1}
+                                                sprite2={player.sprite2}
+                                            />
 
+                                            {deckLabel && !isUnknownDeck && (
+                                                <div className="deck-tooltip">
+                                                    {deckLabel}
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    <a
+                                        href={`/tournaments/${eventId}/${division}/${encodeURIComponent(player.name)}-${encodeURIComponent(player.flag)}`}
+                                        style={{
+                                            opacity: player.decklist ? 1 : 0,
+                                            pointerEvents: player.decklist
+                                                ? 'auto'
+                                                : 'none'
+                                        }}
+                                    >
+                                        <span className="material-symbols-outlined">
+                                            format_list_bulleted
+                                        </span>
+                                    </a>
+
+                                </div>
                             </div>
-                        </div>
-                    </li>
-                );
-            })}
-        </OlResults>
+                        </li>
+                    );
+                })}
+            </OlResults>
+        </>
     );
 };

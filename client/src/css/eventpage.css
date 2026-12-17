@@ -12,6 +12,14 @@
     padding: 12px 15px;
     margin: 15px 0;
 }
+.final-boss-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 20px 0 5px;
+}
+.final-boss-heading + .result-list-ol {
+    margin-top: 0;
+}
 .results-country-filter button {
     border: none;
     background: transparent;

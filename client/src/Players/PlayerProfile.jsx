@@ -318,42 +318,42 @@ const PlayerProfile = () => {
         .join(' ');
 
     useEffect(() => {
-    setError(null);
-    setPlayer(null);
+        setError(null);
+        setPlayer(null);
 
-    // Redirect players who have changed countries
-    const redirectedId = playerRedirects[id];
+        // Redirect players who have changed countries
+        const redirectedId = playerRedirects[id];
 
-    if (redirectedId) {
-        navigate(`/player/${redirectedId}`, { replace: true });
-        return;
-    }
-
-    const controller = new AbortController();
-
-    const fetchPlayerData = async () => {
-        try {
-            const response = await fetch(`/api/players/${id}`, {
-                signal: controller.signal,
-            });
-
-            if (!response.ok) {
-                throw new Error('Player not found');
-            }
-
-            const data = await response.json();
-            setPlayer(data);
-        } catch (error) {
-            if (error.name !== 'AbortError') {
-                setError(error.message);
-            }
+        if (redirectedId) {
+            navigate(`/player/${redirectedId}`, { replace: true });
+            return;
         }
-    };
 
-    fetchPlayerData();
+        const controller = new AbortController();
 
-    return () => controller.abort();
-}, [id, navigate]);
+        const fetchPlayerData = async () => {
+            try {
+                const response = await fetch(`/api/players/${id}`, {
+                    signal: controller.signal,
+                });
+
+                if (!response.ok) {
+                    throw new Error('Player not found');
+                }
+
+                const data = await response.json();
+                setPlayer(data);
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    setError(error.message);
+                }
+            }
+        };
+
+        fetchPlayerData();
+
+        return () => controller.abort();
+    }, [id, navigate]);
 
     if (error) {
         return (
@@ -644,7 +644,24 @@ const PlayerProfile = () => {
                                         {result.eventName}
                                     </Link>
                                 </td>
-                                <td>{getPlacementSuffix(result.placement)} <span className='divisionplacementopaque'>{getDivisionAbbreviation(result.division)}</span></td>
+                                <td>
+                                    {result.finalBoss ? (
+                                        <span
+                                            style={{
+                                                color: theme.themeName === 'dark'
+                                                    ? '#f2ce70'
+                                                    : '#957018',
+                                                fontWeight: 700,
+                                                fontSize: '11px'
+                                            }}
+                                            title="Final Boss — 2004 World Champion"
+                                        >
+                                            Final Boss
+                                        </span>
+                                    ) : (
+                                        getPlacementSuffix(result.placement)
+                                    )}
+                                    <span className='divisionplacementopaque'>{getDivisionAbbreviation(result.division)}</span></td>
                                 <td className='player-deck-icons center-content player-profile-sprites'>
                                     {(() => {
                                         const sprite1 = result.sprite1 === 'blank' ? '' : result.sprite1;
