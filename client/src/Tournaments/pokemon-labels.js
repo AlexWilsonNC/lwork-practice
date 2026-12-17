@@ -604,6 +604,8 @@ const customLabelsConfig = {
         'zacian-crowned-lucario-melmetal-tagteam': 'LucMetal Zacian',
         'blank-blacephalon': 'Baby Blowns',
         'blank-centiskorch-gmax': 'Centiskorch VMAX',
+        'blank-victini-vmax': 'Victini VMAX',
+        'mewtwo-mew-tagteam-weavile': 'Mewtwo & Mew Dark Box',
     },
     '2020': {
         'mewtwo-mew-tagteam-magnezone': 'Metal Mewtwo & Mew',
@@ -733,8 +735,11 @@ const customLabelsConfig = {
         'darkrai-greninja-zoroark-tagteam': 'Turbo Dark',
         'regirock-honchkrow': 'Regirock Walls',
         'blacephalon-reshiram-charizard-tagteam': 'Green\'s Blacephalon ReshiZard',
+        'sableye-regirock': 'Sableye Regirock',
+        'blank-excadrill': 'Excadrill',
     },
     '2019': {
+        'umbreon-ninetales-alola': 'Umbreon Ninetales',
         'keldeo-resolute-victini': 'Keldeo Victini',
         'blank-slowpoke-psyduck-tagteam': 'Slowpoke & Psyduck',
         'naganadel-malamar': 'Naganadel Malamar',

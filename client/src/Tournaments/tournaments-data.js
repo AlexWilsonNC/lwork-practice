@@ -4290,7 +4290,14 @@ const tournamentList = [
     "date": "Sep 30, 2016",
     "flag": usa
     },
-    
+    {
+      "id": "2021_PLAYERS_CUP_25th-anniversary-invitational",
+  "name": "Players Cup 25th Anniversary Invitational",
+  "eventType": "ptcgo",
+  "eventLogo": ptcgo,
+  "date": "Aug 14, 2021",
+  "flag": online
+    },
 ];
 
 const parseDate = (dateStr) => {
