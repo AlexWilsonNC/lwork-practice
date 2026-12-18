@@ -84,8 +84,9 @@
 .sort-buttons {
     display: flex;
     justify-content: flex-start;
-    width: 70%;
+    width: 100%;
     margin-top: 15px;
+    box-sizing: border-box;
 }
 .playermayhavemore {
     margin: -10px 0 15px 0;
@@ -507,5 +508,15 @@
     }
     .show-results-btn {
         width: 97.25%;
+    }
+    .player-sort-events-by-btns button {
+        font-size: 10px;
+        margin-left: -10px;
+        padding: 5px 7px;
+    }
+    .player-event-filter {
+        font-size: 10px !important;
+        padding: 4px 7px !important;
+        margin-left: -10px;
     }
 }

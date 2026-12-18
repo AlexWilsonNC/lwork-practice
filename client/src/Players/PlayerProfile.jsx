@@ -218,6 +218,140 @@ const PlayerProfileContainer = styled.div`
         background: ${({ theme }) => theme.themeName === 'dark' ? '#22252b' : '#fff'};
         color: ${({ theme }) => theme.text};
     }
+.accomplishment-clickable {
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease,
+                box-shadow 0.15s ease,
+                transform 0.15s ease;
+}
+
+.accomplishment-clickable:hover {
+    background-color: rgb(177, 18, 235);
+    transform: scale(1.1);
+    border-radius: 50%;
+}
+
+.accomplishment-clickable.selected-accomplishment {
+    box-shadow: 0 0 0 2px ${({ theme }) => theme.text};
+    background-color: rgb(177, 18, 235);
+}
+
+.accomplishment-clickable:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.text};
+    outline-offset: 3px;
+}
+
+.active-accomplishment-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    background: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#30353b' : '#e6eaf0'};
+}
+
+.accomplishment-filter-description {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.accomplishment-filter-description > span {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.clear-accomplishment-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+    border: 1px solid ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.2)'
+            : 'rgba(0,0,0,0.2)'};
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.clear-accomplishment-filter:hover {
+    background-color: #1290eb;
+    border-color: #1290eb;
+    color: white;
+}
+
+.clear-accomplishment-filter .material-symbols-outlined {
+    font-size: 16px;
+}
+
+@media screen and (max-width: 700px) {
+    .active-accomplishment-filter {
+        padding: 10px;
+    }
+
+    .accomplishment-filter-description {
+        font-size: 11px;
+    }
+
+    .clear-accomplishment-filter {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+} 
+.player-event-filter {
+    background: ${({ theme }) => theme.day1btn};
+    color: ${({ theme }) => theme.text};
+    border: none;
+    border-radius: 2px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    box-sizing: border-box;
+    align-self: stretch;
+}
+
+@media screen and (max-width: 1115px) {
+    .player-event-filter {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .player-event-filter {
+        font-size: 11px;
+    }
+}
+
+.player-event-filter:focus {
+    outline: 1px solid #1290eb;
+}
+
+.player-event-filter option {
+    background: ${({ theme }) => theme.body};
+    color: ${({ theme }) => theme.text};
+}
+
+.sort-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
 `;
 const getCountryName = (code) => {
     return countryNames[code] || 'Unknown';
@@ -227,6 +361,70 @@ const parseDate = (dateString) => {
     const year = dateString.split(', ')[1];
     const monthDay = dateString.split(', ')[0].split(' - ')[0];
     return new Date(`${monthDay}, ${year}`);
+};
+
+const getEventPriority = (result) => {
+    const name = (result.eventName || '').toLowerCase();
+    const logo = (result.eventLogo || '').toLowerCase();
+    const id = (result.eventId || '').toLowerCase();
+
+    // Retro events and Worlds side events
+    if (
+        name.includes('retro') ||
+        logo.includes('retro') ||
+        logo === 'worldsopen' ||
+        name.includes('worlds open')
+    ) {
+        return 6;
+    }
+
+    // World Championships
+    if (
+        name.includes('world championship') ||
+        logo.includes('worlds') ||
+        id.endsWith('_worlds')
+    ) {
+        return 1;
+    }
+
+    // International Championships
+    if (
+        name.includes('international') ||
+        logo.includes('internats') ||
+        /_(naic|laic|euic|ocic)(_|$)/.test(id)
+    ) {
+        return 2;
+    }
+
+    // National Championships
+    if (
+        name.includes('national') ||
+        logo.includes('nationals') ||
+        logo === 'japanchampionships'
+    ) {
+        return 3;
+    }
+
+    // Regional Championships
+    if (
+        name.includes('regional') ||
+        logo.includes('regional')
+    ) {
+        return 4;
+    }
+
+    // Special Events / Special Championships
+    if (
+        name.includes('special event') ||
+        name.includes('special championship') ||
+        /\bspe\b/.test(name) ||
+        logo === 'speseries'
+    ) {
+        return 5;
+    }
+
+    // Everything else
+    return 6;
 };
 
 const formatName = (name) => {
@@ -312,6 +510,8 @@ const PlayerProfile = () => {
     const playerFlag = decodedId.substring(splitAt + 1);
     const [showAllResults, setShowAllResults] = useState(false);
     const [accomplishmentDivision, setAccomplishmentDivision] = useState('all');
+    const [eventTypeFilter, setEventTypeFilter] = useState('all');
+    const [accomplishmentFilter, setAccomplishmentFilter] = useState(null);
     const formattedName = rawName
         .split(/[-\s]+/)
         .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
@@ -320,6 +520,8 @@ const PlayerProfile = () => {
     useEffect(() => {
         setError(null);
         setPlayer(null);
+        setAccomplishmentFilter(null);
+        setEventTypeFilter('all');
 
         // Redirect players who have changed countries
         const redirectedId = playerRedirects[id];
@@ -375,22 +577,32 @@ const PlayerProfile = () => {
         return;
     }
 
-    const sortedResults = player.results.sort((a, b) => {
+    const sortedResults = [...player.results].sort((a, b) => {
         if (sortCriteria === 'date') {
             return parseDate(b.eventDate) - parseDate(a.eventDate);
-        } else if (sortCriteria === 'placement') {
-            return a.placement - b.placement;
         }
+
+        if (sortCriteria === 'placement') {
+            // Primary: Best placement first
+            const placementDiff = a.placement - b.placement;
+
+            if (placementDiff !== 0) {
+                return placementDiff;
+            }
+
+            // Secondary: Most prestigious event first
+            const priorityDiff = getEventPriority(a) - getEventPriority(b);
+
+            if (priorityDiff !== 0) {
+                return priorityDiff;
+            }
+
+            // Tertiary: Most recent event first
+            return parseDate(b.eventDate) - parseDate(a.eventDate);
+        }
+
         return 0;
     });
-
-    const filteredResults = sortedResults.filter(result =>
-        result.eventId.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    const visibleResults = showAllResults
-        ? filteredResults
-        : filteredResults.slice(0, 10);
 
     const getEventCategory = (result) => {
         const name = result.eventName?.toLowerCase() || '';
@@ -457,6 +669,60 @@ const PlayerProfile = () => {
 
     const getEventLink = (eventId) => {
         return `/tournaments/${eventId}`;
+    };
+
+    const filteredResults = sortedResults.filter(result => {
+        if (
+            eventTypeFilter !== 'all' &&
+            getEventPriority(result) !== Number(eventTypeFilter)
+        ) {
+            return false;
+        }
+
+        if (accomplishmentFilter) {
+            const selectedRow = accomplishmentRows.find(
+                row => row.label === accomplishmentFilter.finish
+            );
+
+            const matchesDivision =
+                accomplishmentDivision === 'all' ||
+                result.division?.toLowerCase() === accomplishmentDivision;
+
+            return (
+                matchesDivision &&
+                selectedRow?.filter(result) &&
+                getEventCategory(result) === accomplishmentFilter.category
+            );
+        }
+
+        return result.eventId.toLowerCase().includes(searchTerm.toLowerCase());
+    });
+
+    const visibleResults = showAllResults || accomplishmentFilter || eventTypeFilter !== 'all'
+        ? filteredResults
+        : filteredResults.slice(0, 10);
+
+    const handleAccomplishmentClick = (row, col) => {
+        setEventTypeFilter('all');
+        setAccomplishmentFilter(prev => {
+            if (
+                prev?.finish === row.label &&
+                prev?.category === col.key
+            ) {
+                return null;
+            }
+
+            return {
+                finish: row.label,
+                category: col.key,
+                categoryLabel: col.label
+            };
+        });
+    };
+
+    const clearAccomplishmentFilter = () => {
+        setAccomplishmentFilter(null);
+        setSearchTerm('');
     };
 
     const getDivisionAbbreviation = (division) => {
@@ -578,7 +844,10 @@ const PlayerProfile = () => {
                                     <button
                                         key={option.key}
                                         className={accomplishmentDivision === option.key ? 'active' : ''}
-                                        onClick={() => setAccomplishmentDivision(option.key)}
+                                        onClick={() => {
+                                            setAccomplishmentDivision(option.key);
+                                            setAccomplishmentFilter(null);
+                                        }}
                                     >
                                         {option.label}
                                     </button>
@@ -599,19 +868,40 @@ const PlayerProfile = () => {
                             {accomplishmentSummary.map(row => (
                                 <tr key={row.label}>
                                     <td>{row.label}</td>
-                                    {accomplishmentColumns.map(col => (
-                                        <td key={col.key}>
-                                            <span className={row.counts[col.key] > 0 ? 'accomplishment-count has-count' : 'accomplishment-count'}>
-                                                {row.counts[col.key]}
-                                            </span>
-                                        </td>
-                                    ))}
+                                    {accomplishmentColumns.map(col => {
+                                        const count = row.counts[col.key];
+
+                                        const isSelected =
+                                            accomplishmentFilter?.finish === row.label &&
+                                            accomplishmentFilter?.category === col.key;
+
+                                        return (
+                                            <td key={col.key}>
+                                                {count > 0 ? (
+                                                    <button
+                                                        type="button"
+                                                        className={`accomplishment-count has-count accomplishment-clickable ${isSelected ? 'selected-accomplishment' : ''
+                                                            }`}
+                                                        onClick={() => handleAccomplishmentClick(row, col)}
+                                                        aria-pressed={isSelected}
+                                                        title={`View ${row.label} ${col.label} results`}
+                                                    >
+                                                        {count}
+                                                    </button>
+                                                ) : (
+                                                    <span className="accomplishment-count">
+                                                        {count}
+                                                    </span>
+                                                )}
+                                            </td>
+                                        );
+                                    })}
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <div className='sort-buttons'>
+                <div className='sort-buttons player-sort-events-by-btns'>
                     <button
                         className={`chart-button day2btn ${sortCriteria === 'date' ? 'active' : ''}`}
                         onClick={() => setSortCriteria('date')}
@@ -624,7 +914,48 @@ const PlayerProfile = () => {
                     >
                         Sort by Placement
                     </button>
+                    <select
+                        className="player-event-filter"
+                        value={eventTypeFilter}
+                        onChange={e => {
+                            setEventTypeFilter(e.target.value);
+                            setAccomplishmentFilter(null);
+                        }}
+                        aria-label="Filter by Event"
+                    >
+                        <option value="all">All Events</option>
+                        <option value="1">Worlds</option>
+                        <option value="2">Internationals</option>
+                        <option value="3">Nationals</option>
+                        <option value="4">Regionals</option>
+                        <option value="5">Special Events</option>
+                        <option value="6">Other Events</option>
+                    </select>
                 </div>
+                {accomplishmentFilter && (
+                    <div className="active-accomplishment-filter">
+                        <div className="accomplishment-filter-description">
+                            <strong>
+                                {accomplishmentFilter.finish} — {accomplishmentFilter.categoryLabel}
+                            </strong>
+
+                            <span>
+                                Showing {filteredResults.length} {filteredResults.length === 1 ? 'result' : 'results'}
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="clear-accomplishment-filter"
+                            onClick={clearAccomplishmentFilter}
+                        >
+                            <span className="material-symbols-outlined">
+                                close
+                            </span>
+                            Reset
+                        </button>
+                    </div>
+                )}
                 <table className='results-table'>
                     <thead>
                         <tr>
@@ -736,14 +1067,16 @@ const PlayerProfile = () => {
                         ))}
                     </tbody>
                 </table>
-                {filteredResults.length > 10 && (
-                    <button
-                        className="show-results-btn"
-                        onClick={() => setShowAllResults(prev => !prev)}
-                    >
-                        {showAllResults ? 'Show Less Results' : 'Show All Results'}
-                    </button>
-                )}
+                {!accomplishmentFilter &&
+                    eventTypeFilter === 'all' &&
+                    filteredResults.length > 10 && (
+                        <button
+                            className="show-results-btn"
+                            onClick={() => setShowAllResults(prev => !prev)}
+                        >
+                            {showAllResults ? 'Show Less Results' : 'Show All Results'}
+                        </button>
+                    )}
             </div>
             <p className='center-me italic playermayhavemore'>~ Player may have additional results not yet documented on PTCG Legends yet.</p>
         </PlayerProfileContainer>
