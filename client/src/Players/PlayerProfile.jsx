@@ -314,7 +314,7 @@ const PlayerProfileContainer = styled.div`
 } 
 .player-event-filter {
     background: ${({ theme }) => theme.day1btn};
-    color: ${({ theme }) => theme.text};
+    color: #FFF;
     border: none;
     border-radius: 2px;
     padding: 6.5px 10px;

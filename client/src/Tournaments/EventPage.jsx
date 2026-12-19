@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import '../css/eventpage.css';
+import './eventpage.css';
 import { displayResults } from './event-results';
 import styled from 'styled-components';
 import { useTheme } from '../contexts/ThemeContext';
@@ -12,7 +12,6 @@ import { getCustomLabel } from './pokemon-labels';
 // import LiveStandings from '../Live/LiveStandings';
 import { flags, countryNames, regions } from '../Tools/flags';
 import blueUltraBallSpinner from '../assets/logos/blue-ultra-ball.png';
-
 
 ChartJS.register(BarElement, ArcElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -628,6 +627,678 @@ const EventPageContent = styled.div`
         font-size: 11px;
     }
 }
+
+.tournament-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding-top: 5px;
+    color: ${({ theme }) => theme.text};
+}
+
+.tournament-results-heading {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.tournament-results-heading .results-heading-icon {
+    font-size: 30px;
+    color: #1290eb;
+    font-variation-settings: 'FILL' 1;
+    margin-top: 1px;
+}
+
+.tournament-results-heading h2 {
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin: 0 0 4px;
+    color: ${({ theme }) => theme.text};
+}
+
+.tournament-results-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+
+.results-subtitle-dot {
+    font-size: 10px;
+}
+
+.tournament-results-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.results-toolbar-search,
+.results-toolbar-select,
+.results-toolbar-icon {
+    height: 34px;
+    box-sizing: border-box;
+    border: 1px solid ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.15)'
+            : '#d5dfe8'};
+    border-radius: 6px;
+    background: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.04)'
+            : '#f8fafc'};
+    color: ${({ theme }) => theme.text};
+    transition: border-color 0.15s, background 0.15s;
+}
+
+/* Player search */
+
+.results-toolbar-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 195px;
+    padding: 0 9px;
+}
+
+.results-toolbar-search > .material-symbols-outlined {
+    font-size: 19px;
+    opacity: 0.65;
+}
+
+.results-toolbar-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+    font-size: 12px;
+    padding: 0;
+}
+
+.results-toolbar-search input::placeholder {
+    color: ${({ theme }) => theme.text};
+    opacity: 0.55;
+}
+
+.results-toolbar-search:focus-within {
+    border-color: #1290eb;
+}
+
+.results-toolbar-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.results-toolbar-search button .material-symbols-outlined {
+    font-size: 17px;
+}
+
+/* Dropdown filters */
+
+.results-toolbar-select {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 7px;
+    max-width: 155px;
+    cursor: pointer;
+    outline: none;
+}
+
+.results-toolbar-select option {
+    background: ${({ theme }) => theme.body};
+    color: ${({ theme }) => theme.text};
+}
+
+.results-toolbar-select:hover,
+.results-toolbar-select:focus {
+    border-color: #1290eb;
+}
+
+.results-deck-select {
+    max-width: 155px;
+}
+
+/* Icon buttons */
+
+.results-toolbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.results-toolbar-icon .material-symbols-outlined {
+    font-size: 21px;
+}
+
+.results-toolbar-icon:hover {
+    background: rgba(18, 144, 235, 0.1);
+    border-color: #1290eb;
+    color: #1290eb;
+}
+
+.results-toolbar-icon.active {
+    background: rgba(18, 144, 235, 0.12);
+    border-color: rgba(18, 144, 235, 0.35);
+    color: #1290eb;
+}
+
+/* Flight selection */
+
+.results-secondary-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 1100px) {
+    .tournament-results-controls {
+        width: 100%;
+    }
+
+    .results-toolbar-search {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .tournament-results-toolbar {
+        gap: 12px;
+    }
+
+    .tournament-results-heading h2 {
+        font-size: 20px;
+    }
+
+    .tournament-results-heading .results-heading-icon {
+        font-size: 27px;
+    }
+
+    .tournament-results-subtitle {
+        font-size: 12px;
+    }
+
+    .tournament-results-controls {
+        gap: 6px;
+    }
+
+    .results-toolbar-search {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 36px;
+    }
+
+    .results-toolbar-select {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+        font-size: 11px;
+    }
+
+    .results-toolbar-icon {
+        flex-shrink: 0;
+        width: 32px;
+    }
+}
+    .results-toolbar-country {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 1px solid ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.15)'
+            : '#d5dfe8'};
+    border-radius: 6px;
+    background: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.04)'
+            : '#f8fafc'};
+    color: ${({ theme }) => theme.text};
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.results-toolbar-country:hover,
+.results-toolbar-country.active {
+    border-color: #1290eb;
+    background: rgba(18, 144, 235, 0.08);
+    color: #1290eb;
+}
+
+.results-toolbar-country img {
+    width: 21px;
+    height: auto;
+    object-fit: contain;
+}
+
+.results-toolbar-country .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.results-toolbar-country .country-dropdown-arrow {
+    font-size: 18px;
+    margin-left: 2px;
+}
+
+@media screen and (max-width: 600px) {
+    .results-toolbar-country {
+        flex: 1;
+        min-width: 0;
+        font-size: 11px;
+        padding: 0 6px;
+    }
+}
+
+/* ==============================
+   Deck Data Redesign
+================================= */
+
+.deck-data-toolbar {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.deck-data-select {
+    min-width: 210px;
+    max-width: 300px;
+    padding: 0 12px;
+}
+
+.average-card-counts {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 10px;
+
+    background: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#27292c' : '#ffffff'};
+
+    border: 1px solid ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.1)'
+            : '#dce5ed'};
+}
+
+.deck-data-average-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-bottom: 16px;
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+}
+
+.deck-data-average-heading h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin: 0 0 5px;
+}
+
+.deck-data-average-heading p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+.deck-data-average-heading strong {
+    color: #1290eb;
+}
+
+/* Segmented buttons */
+
+.deck-data-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 7px;
+
+    background: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.07)'
+            : '#e8eef4'};
+}
+
+.deck-data-segmented button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 13px;
+    margin: 0;
+    border: none;
+    border-radius: 5px;
+
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.deck-data-segmented button:hover {
+    background: rgba(18,144,235,0.1);
+}
+
+.deck-data-segmented button.active {
+    background: #1290eb;
+    color: white;
+}
+
+/* Expand cards button */
+
+.average-card-counts .expand-average-cards-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    padding: 10px 15px;
+    margin: 10px 0 0;
+
+    border: 1px solid rgba(18,144,235,0.35);
+    border-radius: 6px;
+
+    background: #1290eb;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.average-card-counts .expand-average-cards-btn:hover {
+    background: #52b2f7;
+}
+
+.expand-average-cards-btn .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Filtered tournament results */
+
+.deck-data-results {
+    margin-top: 28px;
+}
+
+.deck-data-results .result-list-ol {
+    margin-top: 0;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+    .deck-data-toolbar {
+        gap: 12px;
+    }
+
+    .deck-data-toolbar .tournament-results-controls {
+        width: 100%;
+    }
+
+    .deck-data-select {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .average-card-counts {
+        padding: 12px;
+    }
+
+    .deck-data-average-heading h3 {
+        font-size: 16px;
+    }
+
+    .deck-data-average-heading p {
+        font-size: 12px;
+    }
+
+    .deck-data-segmented button {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .deck-data-results {
+        margin-top: 22px;
+    }
+}
+
+/* ==============================
+   Meta Share Redesign
+================================= */
+
+.meta-toolbar {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.meta-controls {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.meta-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.meta-control-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.text};
+    opacity: 0.65;
+}
+
+/* Segmented controls */
+
+.meta-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    height: 44px;
+    box-sizing: border-box;
+    border-radius: 7px;
+
+    background: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.07)'
+            : '#e8eef4'};
+
+    border: 1px solid rgba(128,128,128,0.12);
+}
+
+.meta-segmented button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    height: 100%;
+    padding: 0 13px;
+    margin: 0;
+
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+
+    color: ${({ theme }) => theme.text};
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.meta-segmented button .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.meta-segmented button:hover:not(.active) {
+    background: rgba(18,144,235,0.1);
+}
+
+.meta-segmented button.active {
+    background: #1290eb;
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(18,144,235,0.2);
+}
+
+/* Chart panel */
+
+.meta-chart-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 10px;
+
+    background: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? '#27292c'
+            : '#ffffff'};
+
+    border: 1px solid ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(255,255,255,0.1)'
+            : '#dce5ed'};
+
+    color: ${({ theme }) => theme.text};
+}
+
+.meta-chart-header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+}
+
+.meta-chart-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin: 0 0 5px;
+}
+
+.meta-chart-header p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+.meta-chart-panel .chart-container-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.meta-chart-panel .chart-container {
+    width: 100%;
+}
+
+.meta-chart-panel .meta-share-table {
+    width: 100%;
+}
+
+@media screen and (max-width: 850px) {
+    .meta-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .meta-chart-panel {
+        padding: 15px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .meta-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .meta-control-group {
+        width: 100%;
+    }
+
+    .meta-segmented {
+        width: 100%;
+        height: 40px;
+    }
+
+    .meta-segmented button {
+        flex: 1;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .meta-chart-panel {
+        padding: 12px;
+    }
+
+    .meta-chart-header h3 {
+        font-size: 16px;
+    }
+
+    .meta-chart-header p {
+        font-size: 12px;
+    }
+}
 `;
 
 const cleanSpriteName = url => {
@@ -926,6 +1597,7 @@ const EventPage = () => {
     const [infoStats, setInfoStats] = useState({ wins: 0, losses: 0, ties: 0 });
     const [infoOpponentArchetype, setInfoOpponentArchetype] = useState(null);
     const [playerSearch, setPlayerSearch] = useState('');
+    const [selectedResultsDeck, setSelectedResultsDeck] = useState('');
     const [selectedCountry, setSelectedCountry] = useState('');
     const [selectedRegion, setSelectedRegion] = useState('');
     const [selectedFlight, setSelectedFlight] = useState('all');
@@ -1043,7 +1715,7 @@ const EventPage = () => {
         eventId !== '2025_BALTIMORE' &&
         eventId !== '2025_TOKYO_CL';
 
-    const showMatchupsTab = is2026Event && usesPhaseData;
+    const showMatchupsTab = isModernEvent && usesPhaseData;
     const hasResultsForDivision = results.length > 0;
     const hasStoredPhaseCounts =
         eventData?.dayOneMasters ||
@@ -1263,7 +1935,8 @@ const EventPage = () => {
         setShowCountryFilter(false);
         setSelectedCountry('');
         setSelectedRegion('');
-    }, [division]);
+        setSelectedResultsDeck('');
+    }, [division, eventId]);
     useEffect(() => {
         setShowAllAverageCards(false);
     }, [selectedArchetype, dataDay, showTop30]);
@@ -1944,12 +2617,12 @@ const EventPage = () => {
                 return (
                     <>
                         <p>
-                            <strong>{label(1, true)}</strong> {day1Count}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(1, true)}</strong>
+                            <span>{Number(day1Count).toLocaleString('en-US')}</span>
                         </p>
                         <p>
-                            <strong>{label(2, true)}</strong> {day2Count}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(2, true)}</strong>
+                            <span>{Number(day2Count).toLocaleString('en-US')}</span>
                         </p>
                     </>
                 );
@@ -1999,12 +2672,12 @@ const EventPage = () => {
                 return (
                     <>
                         <p>
-                            <strong>{label(1, true)}</strong> {day1CountSrs}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(1, true)}</strong>
+                            <span>{Number(day1CountSrs).toLocaleString('en-US')}</span>
                         </p>
                         <p>
-                            <strong>{label(2, true)}</strong> {day2CountSrs}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(2, true)}</strong>
+                            <span>{Number(day2CountSrs).toLocaleString('en-US')}</span>
                         </p>
                     </>
                 );
@@ -2019,12 +2692,12 @@ const EventPage = () => {
                 return (
                     <>
                         <p>
-                            <strong>{label(1, true)}</strong> {day1CountJrs}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(1, true)}</strong>
+                            <span>{Number(day1CountJrs).toLocaleString('en-US')}</span>
                         </p>
                         <p>
-                            <strong>{label(2, true)}</strong> {day2CountJrs}{' '}
-                            {division.charAt(0).toUpperCase() + division.slice(1)}
+                            <strong>{label(2, true)}</strong>
+                            <span>{Number(day2CountJrs).toLocaleString('en-US')}</span>
                         </p>
                     </>
                 );
@@ -2708,14 +3381,73 @@ const EventPage = () => {
         return players;
     };
 
-    const filteredDay2Results = filterPlayersByFlight(
-        filterPlayersByLocation(searchedDay2Results)
+    const getResultsDeckLabel = (player) => {
+        let s1 = cleanSpriteName(player.sprite1 || '');
+        let s2 = cleanSpriteName(player.sprite2 || '');
+
+        if (s2 === 'hyphen') return '';
+
+        // Generate sprites from the decklist if missing
+        if ((!s1 || s1 === 'blank') &&
+            (!s2 || s2 === 'blank') &&
+            player.decklist) {
+
+            const { firstSprite, secondSprite } =
+                getPokemonSprites(player.decklist, '', '');
+
+            s1 = cleanSpriteName(firstSprite);
+            s2 = cleanSpriteName(secondSprite);
+        }
+
+        if (s1 === 'blank') s1 = '';
+        if (s2 === 'blank') s2 = '';
+
+        // Exclude players without identifiable decks
+        if (!s1 && !s2) return '';
+        if (s2 === 'hyphen') return '';
+
+        return getCustomLabel(
+            eventId,
+            s1,
+            s2,
+            player.decklist
+        ) || '';
+    };
+
+    const resultsDeckOptions = [...new Set(
+        [
+            ...day2Results,
+            ...eliminatedDecks,
+            ...eliminatedRecords
+        ]
+            .map(getResultsDeckLabel)
+            .filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b));
+
+    const filterPlayersByDeck = (players) => {
+        if (!selectedResultsDeck) return players;
+
+        return players.filter(player =>
+            getResultsDeckLabel(player) === selectedResultsDeck
+        );
+    };
+
+    const filteredDay2Results = filterPlayersByDeck(
+        filterPlayersByFlight(
+            filterPlayersByLocation(searchedDay2Results)
+        )
     );
-    const filteredEliminatedDecks = filterPlayersByFlight(
-        filterPlayersByLocation(searchedEliminatedDecks)
+
+    const filteredEliminatedDecks = filterPlayersByDeck(
+        filterPlayersByFlight(
+            filterPlayersByLocation(searchedEliminatedDecks)
+        )
     );
-    const filteredEliminatedRecords = filterPlayersByFlight(
-        filterPlayersByLocation(searchedEliminatedRecords)
+
+    const filteredEliminatedRecords = filterPlayersByDeck(
+        filterPlayersByFlight(
+            filterPlayersByLocation(searchedEliminatedRecords)
+        )
     );
 
     const getDayOneMetaSprites = (meta) => {
@@ -2796,7 +3528,7 @@ const EventPage = () => {
     const is2024Event = eventId.includes('2024') || isModernEvent && !eventId.toLowerCase().includes('retro');
 
     return (
-        <EventPageContent className='center' theme={theme}>
+        <EventPageContent className={`center event-redesign ${theme.themeName === 'dark' ? 'event-dark' : 'event-light'}`} theme={theme}>
             <Helmet>
                 <title>{pageTitle}</title>
 
@@ -2840,6 +3572,98 @@ const EventPage = () => {
                 </script>
             </Helmet>
             <div className='regional-container'>
+                <div className={`event-hero ${eventData.bannerImage ? 'has-banner' : ''}`} style={eventData.bannerImage ? {
+                    '--event-banner': `url("/event-banners/${eventData.bannerImage}")`
+                } : undefined}
+                >
+                    <div className="regional-info">
+                        {logos[eventData.eventLogo] && <img className="regional-info-bg-logo" src={logos[eventData.eventLogo]} alt="Event logo" />}
+                        <div className="left-regional-info">
+                            <div className="event-eyebrow">
+                                {eventId.match(/^\d{4}/)?.[0] &&
+                                    `${eventId.match(/^\d{4}/)[0]} SEASON · `}
+                                {eventData.eventType?.toLowerCase() === 'regionals'
+                                    ? 'Regional Championship'
+                                    : eventData.eventType?.toLowerCase() === 'internationals'
+                                        ? 'International Championship'
+                                        : eventData.eventType?.toLowerCase() === 'worlds'
+                                            ? 'Worlds'
+                                            : eventData.eventType || (
+                                                /regional/i.test(eventData.eventLogo || '')
+                                                    ? 'Regional Championship'
+                                                    : /internat/i.test(eventData.eventLogo || '')
+                                                        ? 'International Championship'
+                                                        : /worlds/i.test(eventData.eventLogo || '')
+                                                            ? 'World Championships'
+                                                            : 'Pokémon TCG Tournament'
+                                            )}
+                            </div>
+                            <h2>{eventData.name}</h2>
+                            <div className="event-hero-meta">
+                                <span><span className="material-symbols-outlined" aria-hidden="true">calendar_month</span>{eventData.date}</span>
+                                <span>{eventData.flag && <img src={flagForDiffPurpose[eventData.flag] || unknown} alt="" />}{eventData.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="bottom-options">
+                        <button
+                            type="button"
+                            className={`event-option ${activeTab === 'Results' ? 'active-option' : ''
+                                }`}
+                            onClick={() => {
+                                setActiveTab('Results');
+                                setShowAllDecks(false);
+                            }}
+                        >
+                            Results
+                        </button>
+
+                        {[
+                            {
+                                label: 'Deck Data',
+                                value: 'decklists',
+                                disabled: !resultsAvailable
+                            },
+                            {
+                                label: 'Meta',
+                                value: 'meta',
+                                disabled: !resultsAvailable
+                            },
+                            {
+                                label: 'Records',
+                                value: 'records',
+                                disabled: !resultsAvailable || !showMatchupsTab
+                            },
+                            {
+                                label: 'Matchups',
+                                value: 'matchups',
+                                disabled: !resultsAvailable || !showMatchupsTab
+                            },
+                            {
+                                label: 'More',
+                                value: 'more',
+                                disabled: true
+                            }
+                        ].map(tab => (
+                            <button
+                                key={tab.value}
+                                type="button"
+                                disabled={tab.disabled}
+                                className={`event-option ${activeTab === 'Statistics' &&
+                                    statView === tab.value
+                                    ? 'active-option'
+                                    : ''
+                                    }`}
+                                onClick={() => {
+                                    setActiveTab('Statistics');
+                                    setStatView(tab.value);
+                                }}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
                 {division !== 'all' && (
                     <div className='top-divisions'>
                         {eventData.masters ? (
@@ -2922,168 +3746,241 @@ const EventPage = () => {
                         </Link>
                     </div>
                 )}
-                <div className='regional-info'>
-                    <div className='left-regional-info'>
-                        <h2>{eventData.name}</h2>
-                        <p>{eventData.date}</p>
-                        <div className='place-n-flag'>
-                            <img
-                                src={flagForDiffPurpose[eventData.flag]}
-                                alt={`Flag of ${eventData.flag.toUpperCase()}`}
-                            />
-                            <p>{eventData.location}</p>
-                        </div>
-                        {eventData.address && (
-                            <p>
-                                Venue Address:{' '}
-                                <a href={eventData.address} target='_blank'>
-                                    Map
+                <div className="event-detail-strip">
+                    <div className="event-summary-bar">
+                        <div className="event-resource-links">
+                            {eventData.address && (
+                                <a
+                                    href={eventData.address}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <span className="material-symbols-outlined">
+                                        location_on
+                                    </span>
+                                    Venue
                                 </a>
-                            </p>
-                        )}
-                        {eventData.eventSite && (
-                            <p>
-                                Event{' '}
-                                <a href={eventData.eventSite} target='_blank'>
+                            )}
+
+                            {eventData.eventSite && (
+                                <a
+                                    href={eventData.eventSite}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <span className="material-symbols-outlined">
+                                        language
+                                    </span>
                                     Website
                                 </a>
-                            </p>
-                        )}
-                        {(eventData.streamsDay1 ||
-                            eventData.streamsDay2 ||
-                            eventData.streamsDay3) && (
-                                <p>
-                                    Streams:&nbsp;
-                                    {eventData.streamsDay1 && (
-                                        <a href={eventData.streamsDay1} target='_blank'>
-                                            Day 1
-                                        </a>
-                                    )}
-                                    {eventData.streamsDay1 && eventData.streamsDay2 && ' | '}
-                                    {eventData.streamsDay2 && (
-                                        <a href={eventData.streamsDay2} target='_blank'>
-                                            Day 2
-                                        </a>
-                                    )}
-                                    {eventData.streamsDay2 && eventData.streamsDay3 && ' | '}
-                                    {eventData.streamsDay3 && (
-                                        <a href={eventData.streamsDay3} target='_blank' rel='noopener noreferrer'>
-                                            Day 3
-                                        </a>
-                                    )}
-                                    {eventData.streamsDay4 && (
-                                        <>
-                                            {eventData.streamsDay3 && " | "}
-                                            <a href={eventData.streamsDay4} target='_blank' rel='noopener noreferrer'>
-                                                Finals
-                                            </a>
-                                        </>
-                                    )}
+                            )}
+
+                            {eventData.organizer && (
+                                eventData.organizerLink ? (
+                                    <a
+                                        href={eventData.organizerLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <span className="material-symbols-outlined">
+                                            groups
+                                        </span>
+                                        Organizer:&nbsp;{eventData.organizer}
+                                    </a>
+                                ) : (
+                                    <span>{eventData.organizer}</span>
+                                )
+                            )}
+
+                            {[
+                                { url: eventData.streamsDay1, name: 'Day 1' },
+                                { url: eventData.streamsDay2, name: 'Day 2' },
+                                { url: eventData.streamsDay3, name: 'Day 3' },
+                                { url: eventData.streamsDay4, name: 'Finals' }
+                            ].filter(stream => stream.url).map(stream => (
+                                <a
+                                    key={stream.name}
+                                    href={stream.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="event-stream-link"
+                                >
+                                    <span className="material-symbols-outlined">
+                                        play_circle
+                                    </span>
+                                    {stream.name}
+                                </a>
+                            ))}
+                        </div>
+                        <div className="event-summary-stats">
+                            {eventData.format &&
+                                eventData.format.toUpperCase() !== 'TBA' && (
+                                    <p>
+                                        <strong>Format:</strong>
+                                        <Link
+                                            to={`/decks?format=${encodeURIComponent(eventData.format)}`}
+                                        >
+                                            {getEventFormat(division)}
+                                        </Link>
+                                        {eventData.formatAdd && (
+                                            <span>{eventData.formatAdd}</span>
+                                        )}
+                                    </p>
+                                )}
+
+                            {getPlayerCount(division)}
+
+                            {eventData.expanded && (
+                                <p className="event-format-extra">
+                                    {eventData.expanded}
                                 </p>
                             )}
+                        </div>
                     </div>
-                    <img
-                        className={`regional-info-bg-logo ${[
-                            'worldsOfour',
-                            'oFourNationals',
-                            'oldNationals',
-                            'stadiumChallenge',
-                            'stadiumChallenge',
-                        ].includes(eventData.eventLogo)
-                            ? 'pushed-logo'
-                            : ''
-                            } ${eventData.eventLogo === 'superTrainerShowdown' || 'megaTropicalBattle' ? 'sts-logo' : ''}`}
-                        src={logos[eventData.eventLogo]}
-                        alt='event logo'
-                    />
-                    <hr className='reg-hr'></hr>
-                    <div className='outer-links'>
-                        {eventData.organizer && (
-                            <p>
-                                <strong>Organizer:</strong>{' '}
-                                <a href={eventData.organizerLink} target='_blank'>
-                                    {eventData.organizer}
-                                </a>
-                            </p>
-                        )}
-                        {eventData.format && eventData.format.toUpperCase() !== 'TBA' && (
-                            <p>
-                                <strong>Format:</strong>{' '}
-                                <Link to={`/decks?format=${encodeURIComponent(eventData.format)}`}>
-                                    {getEventFormat(division)}
-                                </Link>
-                                {eventData.formatAdd && (
-                                    <span>
-                                        &nbsp;{eventData.formatAdd}
-                                    </span>
-                                )}
-                            </p>
-                        )}
-                        {eventData.expanded && (
-                            <p style={{ fontStyle: 'italic' }}>{eventData.expanded}</p>
-                        )}
-                        {getPlayerCount(division)}
-                    </div>
-                </div>
-                <div className='bottom-options'>
-                    <a
-                        className={`event-option ${activeTab === 'Results' ? 'active-option' : ''}`}
-                        onClick={() => {
-                            setActiveTab('Results');
-                            setShowAllDecks(false);
-                        }}
-                    >
-                        Results
-                    </a>
-                    <a
-                        className={`event-option ${activeTab === 'Statistics'
-                            ? 'active-option'
-                            : ''
-                            }`}
-                        onClick={() => {
-                            if (resultsAvailable) {
-                                setActiveTab('Statistics');
-                            }
-                        }}
-                    >
-                        Statistics
-                    </a>
-                    <a className='event-option' style={{ opacity: 0.1, pointerEvents: 'none' }}>More</a>
                 </div>
                 <div className='contain-event'>
                     <div className='event-content'>
                         {activeTab === 'Results' ? (
                             <div className='event-results' onClickCapture={handleEventResultsClickCapture}>
-                                {usesPhaseData && (
-                                    <div className="decks-records-btns">
-                                        <button
-                                            onClick={() => handleTabChange('Decks')}
-                                            className={viewTab === 'Decks' ? 'active' : ''}
-                                            style={{ backgroundColor: viewTab === 'Decks' ? '#1290eb' : 'grey' }}
-                                        >
-                                            Decklists
-                                        </button>
-                                        <button
-                                            onClick={() => handleTabChange('Records')}
-                                            className={viewTab === 'Records' ? 'active' : ''}
-                                            style={{ backgroundColor: viewTab === 'Records' ? '#1290eb' : 'grey' }}
-                                        >
-                                            Records
-                                        </button>
+                                <div className="tournament-results-toolbar">
+
+                                    <div className="tournament-results-heading">
+                                        <span className="material-symbols-outlined results-heading-icon">
+                                            trophy
+                                        </span>
+
+                                        <div>
+                                            <h2>Tournament Results</h2>
+
+                                            <div className="tournament-results-subtitle">
+                                                {divisionLabel}
+                                                {division !== 'all' && ' Division'}
+                                                <span className="results-subtitle-dot">•</span>
+                                                {allResultsPlayers.length.toLocaleString('en-US')} Players
+                                            </div>
+                                        </div>
                                     </div>
-                                )}
-                                {results.length > 0 && (
-                                    <div className="country-filter-toggle-wrap">
-                                        <button
-                                            type="button"
-                                            className="country-filter-toggle"
-                                            onClick={() => setShowCountryFilter(prev => !prev)}
-                                        >
-                                            Country Filter
-                                            <span className="material-symbols-outlined">
-                                                {showCountryFilter ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-                                            </span>
-                                        </button>
+
+                                    {results.length > 0 && (
+                                        <div className="tournament-results-controls">
+
+                                            {/* Player search */}
+                                            <div className="results-toolbar-search">
+                                                <span className="material-symbols-outlined">
+                                                    search
+                                                </span>
+
+                                                <input
+                                                    type="text"
+                                                    value={playerSearch}
+                                                    onChange={(e) => setPlayerSearch(e.target.value)}
+                                                    placeholder="Search player name..."
+                                                    aria-label="Search player name"
+                                                />
+
+                                                {playerSearch && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setPlayerSearch('')}
+                                                        aria-label="Clear search"
+                                                    >
+                                                        <span className="material-symbols-outlined">
+                                                            close
+                                                        </span>
+                                                    </button>
+                                                )}
+                                            </div>
+
+                                            {/* Country filter */}
+                                            {/* Country filter */}
+                                            <button
+                                                type="button"
+                                                className={`results-toolbar-country ${showCountryFilter || selectedCountry || selectedRegion
+                                                    ? 'active'
+                                                    : ''
+                                                    }`}
+                                                onClick={() => setShowCountryFilter(prev => !prev)}
+                                                aria-expanded={showCountryFilter}
+                                            >
+                                                {selectedCountry && flags[selectedCountry] ? (
+                                                    <img
+                                                        src={flags[selectedCountry]}
+                                                        alt=""
+                                                    />
+                                                ) : (
+                                                    <span className="material-symbols-outlined">
+                                                        public
+                                                    </span>
+                                                )}
+
+                                                <span>
+                                                    {selectedCountry
+                                                        ? getCountryName(selectedCountry)
+                                                        : selectedRegion
+                                                            ? regionLabelMap[selectedRegion] || selectedRegion
+                                                            : 'All Countries'}
+                                                </span>
+
+                                                <span className="material-symbols-outlined country-dropdown-arrow">
+                                                    {showCountryFilter ? 'expand_less' : 'expand_more'}
+                                                </span>
+                                            </button>
+
+                                            {/* Deck filter */}
+                                            <select
+                                                className="results-toolbar-select results-deck-select"
+                                                aria-label="Filter by deck"
+                                                value={selectedResultsDeck}
+                                                onChange={(e) => setSelectedResultsDeck(e.target.value)}
+                                            >
+                                                <option value="">All Decks</option>
+
+                                                {resultsDeckOptions.map(deck => (
+                                                    <option key={deck} value={deck}>
+                                                        {deck}
+                                                    </option>
+                                                ))}
+                                            </select>
+
+                                            {/* Decklists / Records */}
+                                            {usesPhaseData && (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        className={`results-toolbar-icon ${viewTab === 'Decks' ? 'active' : ''
+                                                            }`}
+                                                        onClick={() => handleTabChange('Decks')}
+                                                        title="Decklists"
+                                                        aria-label="View decklists"
+                                                        aria-pressed={viewTab === 'Decks'}
+                                                    >
+                                                        <span className="material-symbols-outlined">
+                                                            format_list_bulleted
+                                                        </span>
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className={`results-toolbar-icon ${viewTab === 'Records' ? 'active' : ''
+                                                            }`}
+                                                        onClick={() => handleTabChange('Records')}
+                                                        title="Player records"
+                                                        aria-label="View player records"
+                                                        aria-pressed={viewTab === 'Records'}
+                                                    >
+                                                        <span className="material-symbols-outlined">
+                                                            scoreboard
+                                                        </span>
+                                                    </button>
+                                                </>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Flight selection and active region */}
+                                {(hasFlights || selectedRegion) && (
+                                    <div className="results-secondary-controls">
 
                                         {hasFlights && (
                                             <div className="flight-filter-toggle">
@@ -3110,39 +4007,23 @@ const EventPage = () => {
                                             </div>
                                         )}
 
-                                        {(selectedCountry || selectedRegion) && (
+                                        {selectedRegion && (
                                             <div className="active-location-filter">
-                                                {selectedCountry ? (
-                                                    <>
-                                                        <img
-                                                            src={flags[selectedCountry] || flags.unknown}
-                                                            alt=""
-                                                        />
-
-                                                        <span>
-                                                            {getCountryName(selectedCountry)}
-                                                        </span>
-                                                    </>
-                                                ) : (
-                                                    <span>
-                                                        {regionLabelMap[selectedRegion] || selectedRegion}
-                                                    </span>
-                                                )}
+                                                <span>
+                                                    {regionLabelMap[selectedRegion] || selectedRegion}
+                                                </span>
 
                                                 <button
                                                     type="button"
                                                     className="active-location-filter-clear"
-                                                    onClick={() => {
-                                                        setSelectedCountry('');
-                                                        setSelectedRegion('');
-                                                    }}
-                                                    aria-label="Clear location filter"
-                                                    title="Clear filter"
+                                                    onClick={() => setSelectedRegion('')}
+                                                    aria-label="Clear region filter"
                                                 >
                                                     ×
                                                 </button>
                                             </div>
                                         )}
+
                                     </div>
                                 )}
                                 {showCountryFilter && (
@@ -3209,28 +4090,6 @@ const EventPage = () => {
                                                 <span>{count}</span>
                                             </button>
                                         ))}
-                                    </div>
-                                )}
-                                {results.length > 0 && (
-                                    <div className="results-player-search">
-                                        <div className="player-search-wrapper">
-                                            <input
-                                                type="text"
-                                                value={playerSearch}
-                                                onChange={(e) => setPlayerSearch(e.target.value)}
-                                                placeholder="Search player name..."
-                                            />
-                                            {playerSearch && (
-                                                <button
-                                                    type="button"
-                                                    className="clear-player-search"
-                                                    onClick={() => setPlayerSearch('')}
-                                                    aria-label="Clear search"
-                                                >
-                                                    ×
-                                                </button>
-                                            )}
-                                        </div>
                                     </div>
                                 )}
                                 {viewTab === 'Decks' ? (
@@ -3426,7 +4285,7 @@ const EventPage = () => {
                             </div>
                         ) : (
                             <div className='event-statistics'>
-                                <div className="stat-toggle-buttons" style={{ marginBottom: '1rem' }}>
+                                {/* <div className="stat-toggle-buttons" style={{ marginBottom: '1rem' }}>
                                     <button onClick={() => setStatView('meta')}
                                         className={statView === 'meta' ? 'active-button' : ''}>Meta
                                     </button>
@@ -3449,160 +4308,191 @@ const EventPage = () => {
                                             </button>
                                         </>
                                     )}
-                                </div>
+                                </div> */}
                                 {statView === 'meta' && (
                                     <>
-                                        <h3 className='stats-tab-h3-label'>Meta Share</h3>
-                                        <div className='chart-btns-container'>
-                                            <div className='alignrow'>
-                                                <button
-                                                    className={`chart-button day2btn ${!showDayOneMeta && !showConversionRate ? 'active' : ''}`}
-                                                    onClick={handleDayTwoClick}
-                                                >{label(2, true)}
-                                                </button>
-                                                {(
-                                                    usesPhaseData ||
-                                                    (!isModernEvent && eventData?.dayOneMeta?.length > 0 && division === 'masters')
-                                                ) && (
-                                                        <>
-                                                            <button
-                                                                className={`chart-button day1btn ${showDayOneMeta && !showConversionRate ? 'active' : ''}`}
-                                                                onClick={handleDayOneClick}
-                                                            >{label(1)}</button>
-                                                            <button
-                                                                className={`chart-button conversbtn ${showConversionRate ? 'active' : ''}`}
-                                                                onClick={handleConversionRateClick}
-                                                            >Conversion %
-                                                            </button>
-                                                        </>
-                                                    )}
-                                            </div>
-                                        </div>
-                                        {isModernEvent && chartResults.length > 16 && (
-                                            <div className='chart-description'>
-                                                {showDayOneMeta && !showConversionRate && <p>* Total count for each archetype from {label(1)}</p>}
-                                                {!showDayOneMeta && !showConversionRate && <p>* Total count for each archetype from {label(2)} only</p>}
-                                                {showConversionRate && (
-                                                    <p>* Conversion rate of each archetype, from {label(1)} into {label(2)}<br />
-                                                        &nbsp;&nbsp;&nbsp;&nbsp;(decimal values = percentage)
-                                                    </p>
-                                                )}
-                                            </div>
-                                        )}
-                                        <div className="meta-view-toggle">
-                                            <button className={metaView === 'bar' ? 'active-button' : ''} onClick={() => setMetaView('bar')}>Bar</button>
-                                            <button className={metaView === 'doughnut' ? 'active-button' : ''} onClick={() => setMetaView('doughnut')}>Pie</button>
-                                            <button className={metaView === 'list' ? 'active-button' : ''} onClick={() => setMetaView('list')}>List</button>
-                                        </div>
-                                        {!hasChartData && (
-                                            <div className='chart-description'><p>* No known decks available for this division</p></div>
-                                        )}
-                                        {metaView === 'bar' && (
-                                            <div className='chart-container-wrapper' style={{ overflowX: 'auto', paddingBottom: showDayOneMeta ? '1rem' : undefined }}>
-                                                <div className='chart-container' style={{ minWidth: `${Math.max(chartData.labels.length * 50, 600)}px`, height: '400px' }}>
-                                                    <Bar
-                                                        key={`bar-${eventId}-${division}-${showDayOneMeta}-${showConversionRate}`}
-                                                        ref={chartRef}
-                                                        data={chartData}
-                                                        options={chartOptions}
-                                                        plugins={[barSpritePlugin]}
-                                                    />
+                                        <div className="meta-toolbar tournament-results-toolbar">
+                                            <div className="tournament-results-heading">
+                                                <span className="material-symbols-outlined results-heading-icon">
+                                                    bar_chart
+                                                </span>
+
+                                                <div>
+                                                    <h2>Meta Share</h2>
+                                                    {/* <p>
+                                                        {division.charAt(0).toUpperCase() + division.slice(1)} Division
+                                                        {' · '}Archetype Distribution
+                                                    </p> */}
                                                 </div>
                                             </div>
-                                        )}
-                                        {metaView === 'doughnut' && (
-                                            <div className="pie-chart-container">
-                                                <div className="meta-doughnut-canvas">
-                                                    <Doughnut
-                                                        ref={doughnutChartRef}
-                                                        key={`doughnut-${eventId}-${division}-${doughnutRows.length}`}
-                                                        data={doughnutData}
-                                                        options={pieOptions}
-                                                        plugins={[spriteOnDoughnutPlugin]}
-                                                    />
+
+                                            <div className="tournament-results-controls meta-controls">
+                                                <div className="meta-control-group">
+                                                    <span className="meta-control-label">
+                                                        Tournament Phase
+                                                    </span>
+
+                                                    <div className="meta-segmented">
+                                                        <button
+                                                            className={!showDayOneMeta && !showConversionRate ? 'active' : ''}
+                                                            onClick={handleDayTwoClick}
+                                                        >
+                                                            {label(2, true)}
+                                                        </button>
+
+                                                        {(
+                                                            usesPhaseData ||
+                                                            (!isModernEvent && eventData?.dayOneMeta?.length > 0 && division === 'masters')
+                                                        ) && (
+                                                                <>
+                                                                    <button
+                                                                        className={showDayOneMeta && !showConversionRate ? 'active' : ''}
+                                                                        onClick={handleDayOneClick}
+                                                                    >
+                                                                        {label(1)}
+                                                                    </button>
+
+                                                                    <button
+                                                                        className={showConversionRate ? 'active' : ''}
+                                                                        onClick={handleConversionRateClick}
+                                                                    >
+                                                                        Conversion %
+                                                                    </button>
+                                                                </>
+                                                            )}
+                                                    </div>
                                                 </div>
-                                                <div className="meta-pie-legend">
-                                                    {metaShareRows.map(deck => (
-                                                        <div
-                                                            key={deck.key}
-                                                            className={`legend-row ${hoveredDoughnutIndex !== null && doughnutRows[hoveredDoughnutIndex]?.key === deck.key ? 'legend-row-highlighted' : ''}`}
-                                                            onMouseEnter={() => {
-                                                                const index = doughnutRows.findIndex(row => row.key === deck.key);
 
-                                                                if (index === -1) return;
+                                                <div className="meta-control-group">
+                                                    <span className="meta-control-label">
+                                                        Chart View
+                                                    </span>
 
-                                                                setHoveredDoughnutIndex(index);
+                                                    <div className="meta-segmented">
+                                                        <button
+                                                            className={metaView === 'bar' ? 'active' : ''}
+                                                            onClick={() => setMetaView('bar')}
+                                                        >
+                                                            <span className="material-symbols-outlined">
+                                                                bar_chart
+                                                            </span>
+                                                            Bar
+                                                        </button>
 
-                                                                const chart = doughnutChartRef.current;
-                                                                if (!chart) return;
+                                                        <button
+                                                            className={metaView === 'doughnut' ? 'active' : ''}
+                                                            onClick={() => setMetaView('doughnut')}
+                                                        >
+                                                            <span className="material-symbols-outlined">
+                                                                pie_chart
+                                                            </span>
+                                                            Pie
+                                                        </button>
 
-                                                                chart.setActiveElements([
-                                                                    {
-                                                                        datasetIndex: 0,
-                                                                        index
-                                                                    }
-                                                                ]);
+                                                        <button
+                                                            className={metaView === 'list' ? 'active' : ''}
+                                                            onClick={() => setMetaView('list')}
+                                                        >
+                                                            <span className="material-symbols-outlined">
+                                                                format_list_bulleted
+                                                            </span>
+                                                            List
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
 
-                                                                chart.tooltip.setActiveElements(
-                                                                    [
+                                        <div className="meta-chart-panel">
+                                            <div className="meta-chart-header">
+                                                <h3>
+                                                    {showConversionRate
+                                                        ? 'Archetype Conversion Rates'
+                                                        : 'Archetype Distribution'}
+                                                </h3>
+
+                                                <p>
+                                                    {showConversionRate
+                                                        ? `Conversion rate from ${label(1)} into ${label(2)}`
+                                                        : `Known decks from ${showDayOneMeta ? label(1) : label(2, true)}`}
+                                                </p>
+                                            </div>
+                                            {!hasChartData && (
+                                                <div className='chart-description'><p>* No known decks available for this division</p></div>
+                                            )}
+                                            {metaView === 'bar' && (
+                                                <div className='chart-container-wrapper' style={{ overflowX: 'auto', paddingBottom: showDayOneMeta ? '1rem' : undefined }}>
+                                                    <div className='chart-container' style={{ minWidth: `${Math.max(chartData.labels.length * 50, 600)}px`, height: '400px' }}>
+                                                        <Bar
+                                                            key={`bar-${eventId}-${division}-${showDayOneMeta}-${showConversionRate}`}
+                                                            ref={chartRef}
+                                                            data={chartData}
+                                                            options={chartOptions}
+                                                            plugins={[barSpritePlugin]}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {metaView === 'doughnut' && (
+                                                <div className="pie-chart-container">
+                                                    <div className="meta-doughnut-canvas">
+                                                        <Doughnut
+                                                            ref={doughnutChartRef}
+                                                            key={`doughnut-${eventId}-${division}-${doughnutRows.length}`}
+                                                            data={doughnutData}
+                                                            options={pieOptions}
+                                                            plugins={[spriteOnDoughnutPlugin]}
+                                                        />
+                                                    </div>
+                                                    <div className="meta-pie-legend">
+                                                        {metaShareRows.map(deck => (
+                                                            <div
+                                                                key={deck.key}
+                                                                className={`legend-row ${hoveredDoughnutIndex !== null && doughnutRows[hoveredDoughnutIndex]?.key === deck.key ? 'legend-row-highlighted' : ''}`}
+                                                                onMouseEnter={() => {
+                                                                    const index = doughnutRows.findIndex(row => row.key === deck.key);
+
+                                                                    if (index === -1) return;
+
+                                                                    setHoveredDoughnutIndex(index);
+
+                                                                    const chart = doughnutChartRef.current;
+                                                                    if (!chart) return;
+
+                                                                    chart.setActiveElements([
                                                                         {
                                                                             datasetIndex: 0,
                                                                             index
                                                                         }
-                                                                    ],
-                                                                    {
-                                                                        x: chart.chartArea.left + chart.chartArea.width / 2,
-                                                                        y: chart.chartArea.top + chart.chartArea.height / 2
-                                                                    }
-                                                                );
+                                                                    ]);
 
-                                                                chart.update();
-                                                            }}
-                                                            onMouseLeave={() => {
-                                                                setHoveredDoughnutIndex(null);
+                                                                    chart.tooltip.setActiveElements(
+                                                                        [
+                                                                            {
+                                                                                datasetIndex: 0,
+                                                                                index
+                                                                            }
+                                                                        ],
+                                                                        {
+                                                                            x: chart.chartArea.left + chart.chartArea.width / 2,
+                                                                            y: chart.chartArea.top + chart.chartArea.height / 2
+                                                                        }
+                                                                    );
 
-                                                                const chart = doughnutChartRef.current;
-                                                                if (!chart) return;
+                                                                    chart.update();
+                                                                }}
+                                                                onMouseLeave={() => {
+                                                                    setHoveredDoughnutIndex(null);
 
-                                                                chart.setActiveElements([]);
-                                                                chart.tooltip.setActiveElements([], { x: 0, y: 0 });
-                                                                chart.update();
-                                                            }}
-                                                        >
-                                                            <div className="legend-sprites">
-                                                                {(deck.sprites || []).map(sprite => (
-                                                                    <img
-                                                                        key={sprite}
-                                                                        src={`/assets/sprites/${sprite}.png`}
-                                                                        alt={sprite}
-                                                                    />
-                                                                ))}
-                                                            </div>
+                                                                    const chart = doughnutChartRef.current;
+                                                                    if (!chart) return;
 
-                                                            <span>{deck.key}</span>
-
-                                                            <strong>{deck.percent}%</strong>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-                                        {metaView === 'list' && (
-                                            <table className="meta-share-table">
-                                                <thead>
-                                                    <tr>
-                                                        <th style={{ padding: '0', textAlign: 'start' }}>Archetype</th>
-                                                        <th></th>
-                                                        <th style={{ textAlign: 'center' }}>Players</th>
-                                                        <th style={{ textAlign: 'center' }}>Meta %</th>
-                                                    </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                    {metaShareRows.map(deck => (
-                                                        <tr key={deck.key}>
-                                                            <td>
-                                                                <div className="meta-share-list-sprites">
+                                                                    chart.setActiveElements([]);
+                                                                    chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+                                                                    chart.update();
+                                                                }}
+                                                            >
+                                                                <div className="legend-sprites">
                                                                     {(deck.sprites || []).map(sprite => (
                                                                         <img
                                                                             key={sprite}
@@ -3611,61 +4501,169 @@ const EventPage = () => {
                                                                         />
                                                                     ))}
                                                                 </div>
-                                                            </td>
 
-                                                            <td>{deck.key}</td>
+                                                                <span>{deck.key}</span>
 
-                                                            <td style={{ textAlign: 'center' }}>
-                                                                {deck.count}
-                                                            </td>
-
-                                                            <td style={{ textAlign: 'center' }}>
-                                                                {deck.percent}%
-                                                            </td>
+                                                                <strong>{deck.percent}%</strong>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {metaView === 'list' && (
+                                                <table className="meta-share-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style={{ padding: '0', textAlign: 'start' }}>Archetype</th>
+                                                            <th></th>
+                                                            <th style={{ textAlign: 'center' }}>Players</th>
+                                                            <th style={{ textAlign: 'center' }}>Meta %</th>
                                                         </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        )}
+                                                    </thead>
+
+                                                    <tbody>
+                                                        {metaShareRows.map(deck => (
+                                                            <tr key={deck.key}>
+                                                                <td>
+                                                                    <div className="meta-share-list-sprites">
+                                                                        {(deck.sprites || []).map(sprite => (
+                                                                            <img
+                                                                                key={sprite}
+                                                                                src={`/assets/sprites/${sprite}.png`}
+                                                                                alt={sprite}
+                                                                            />
+                                                                        ))}
+                                                                    </div>
+                                                                </td>
+
+                                                                <td>{deck.key}</td>
+
+                                                                <td style={{ textAlign: 'center' }}>
+                                                                    {deck.count}
+                                                                </td>
+
+                                                                <td style={{ textAlign: 'center' }}>
+                                                                    {deck.percent}%
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            )}
+                                        </div>
                                     </>
                                 )}
                                 {statView === 'decklists' && (
                                     <>
-                                        <div className='deck-archetypes'>
-                                            <h3 className='stats-tab-h3-label'>Data per Archetype</h3>
-                                            {usesPhaseData && (
-                                                <div className="day-toggle-buttons" style={{ margin: '0.5rem 0' }}>
-                                                    <button onClick={() => handleDataDayChange('day2')} className={dataDay === 'day2' ? 'active-button' : ''}>{label(2)}</button>
-                                                    <button onClick={() => handleDataDayChange('day1')} className={dataDay === 'day1' ? 'active-button' : ''}>{label(1)}</button>
+                                        <div className="deck-data-toolbar tournament-results-toolbar">
+                                            <div className="tournament-results-heading">
+                                                <span className="material-symbols-outlined results-heading-icon">
+                                                    stacks
+                                                </span>
+                                                <div>
+                                                    <h2>Data per Archetype</h2>
+                                                    {/* <div className="tournament-results-subtitle">
+                                                        <span>
+                                                            {division.charAt(0).toUpperCase() + division.slice(1)} Division
+                                                        </span>
+
+                                                        <span className="results-subtitle-dot">•</span>
+
+                                                        <span>Deck Analysis</span>
+                                                    </div> */}
                                                 </div>
-                                            )}
-                                            <div className='filter-container'>
-                                                <select
-                                                    value={selectedArchetype}
-                                                    onChange={handleArchetypeChange}
-                                                    className="archetype-dropdown"
-                                                >
-                                                    {dropdownOptions.map((a, i) => (
-                                                        <option key={i} value={a.key}>
-                                                            {a.key === 'blank-' ? 'Unknown' : a.key} ({a.count})
-                                                        </option>
-                                                    ))}
-                                                </select>
+                                            </div>
+
+                                            <div className="tournament-results-controls deck-data-controls">
+                                                {usesPhaseData && (
+                                                    <div className="deck-data-phase-selector">
+                                                        <span className="deck-data-control-label">
+                                                            Tournament Phase
+                                                        </span>
+
+                                                        <div className="deck-data-segmented">
+                                                            <button
+                                                                onClick={() => handleDataDayChange('day2')}
+                                                                className={dataDay === 'day2' ? 'active' : ''}
+                                                            >
+                                                                {label(2)}
+                                                            </button>
+
+                                                            <button
+                                                                onClick={() => handleDataDayChange('day1')}
+                                                                className={dataDay === 'day1' ? 'active' : ''}
+                                                            >
+                                                                {label(1)}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                <div className="deck-data-selector">
+                                                    <label
+                                                        htmlFor="deck-archetype-select"
+                                                        className="deck-data-control-label"
+                                                    >
+                                                        Select Archetype
+                                                    </label>
+
+                                                    <div className="deck-data-select-wrapper">
+                                                        <select
+                                                            id="deck-archetype-select"
+                                                            value={selectedArchetype}
+                                                            onChange={handleArchetypeChange}
+                                                            className="results-toolbar-select deck-data-select"
+                                                        >
+                                                            {dropdownOptions.map((a, i) => (
+                                                                <option key={i} value={a.key}>
+                                                                    {a.key === 'blank-' ? 'Unknown' : a.key} ({a.count})
+                                                                </option>
+                                                            ))}
+                                                        </select>
+
+                                                        <span
+                                                            className="material-symbols-outlined deck-data-select-arrow"
+                                                            aria-hidden="true"
+                                                        >
+                                                            expand_more
+                                                        </span>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                         {selectedArchetype && (
                                             <div className='average-card-counts'>
-                                                <p>Average card count from all {dataDay === 'day2' ? label(2) : ''}{' '}
-                                                    <strong style={{ color: '#1290eb' }}>
-                                                        {selectedArchetype === 'blank-' ? 'Unknown' : selectedArchetype}
-                                                    </strong> lists
-                                                </p>
-                                                <hr style={{ marginTop: '5px', border: 'none', borderBottom: '2px solid #ccc', opacity: 0.5 }} />
-                                                <div className='button-container'>
-                                                    <button onClick={() => setShowTop30(true)} className={showTop30 ? 'active-button' : ''}>Show All Cards %</button>
-                                                    <button onClick={() => setShowTop30(false)} className={!showTop30 ? 'active-button' : ''}>
-                                                        Only Cards in All Lists
-                                                    </button>
+                                                <div className="deck-data-average-header">
+                                                    <div className="deck-data-average-heading">
+                                                        <h3>Average Card Counts</h3>
+
+                                                        <p>
+                                                            of available{' '}
+                                                            {dataDay === 'day2' ? label(2) : label(1)}{' '}
+                                                            <strong>
+                                                                {selectedArchetype === 'blank-'
+                                                                    ? 'Unknown'
+                                                                    : selectedArchetype}
+                                                            </strong>{' '}
+                                                            decklists
+                                                        </p>
+                                                    </div>
+
+                                                    <div className="deck-data-segmented">
+                                                        <button
+                                                            onClick={() => setShowTop30(true)}
+                                                            className={showTop30 ? 'active' : ''}
+                                                        >
+                                                            All Cards
+                                                        </button>
+
+                                                        <button
+                                                            onClick={() => setShowTop30(false)}
+                                                            className={!showTop30 ? 'active' : ''}
+                                                        >
+                                                            Only Cards in All Lists
+                                                        </button>
+                                                    </div>
                                                 </div>
                                                 {!cardData ? (
                                                     <div className="average-cards-loading">
@@ -3706,20 +4704,57 @@ const EventPage = () => {
                                                         {showAllAverageCards
                                                             ? 'Show Less Cards'
                                                             : `Show All ${averageCardCounts.length} Cards`}
+
+                                                        <span className="material-symbols-outlined">
+                                                            {showAllAverageCards ? 'expand_less' : 'expand_more'}
+                                                        </span>
                                                     </button>
                                                 )}
                                             </div>
                                         )}
-                                        <div className='filtered-results'>
-                                            <p>All {dataDay === 'day2' ? label(2) : label(1)} <strong>{selectedArchetype}</strong> results
-                                                <span style={{ opacity: 0.25 }}>
-                                                    &nbsp;• {eventData.name} ({division.charAt(0).toUpperCase() + division.slice(1)})
-                                                </span>
-                                            </p>
-                                            <hr style={{ marginTop: '5px', border: 'none', borderBottom: '2px solid #ccc', opacity: 0.35 }} />
-                                            <br />
-                                            <div className='results-table charted-decks'>
-                                                {displayResults(filteredResults, eventId, division, undefined, getEventFormat(division))}
+                                        <div className="filtered-results deck-data-results">
+                                            <div className="tournament-results-toolbar">
+                                                <div className="tournament-results-heading">
+                                                    <span className="material-symbols-outlined results-heading-icon">
+                                                        emoji_events
+                                                    </span>
+
+                                                    <div>
+                                                        <h2>
+                                                            {selectedArchetype === 'blank-'
+                                                                ? 'Unknown'
+                                                                : selectedArchetype} Results
+                                                        </h2>
+
+                                                        <div className="tournament-results-subtitle">
+                                                            <span>
+                                                                {division.charAt(0).toUpperCase() + division.slice(1)} Division
+                                                            </span>
+
+                                                            <span className="results-subtitle-dot">•</span>
+
+                                                            <span>
+                                                                {dataDay === 'day2' ? label(2) : label(1)}
+                                                            </span>
+
+                                                            <span className="results-subtitle-dot">•</span>
+
+                                                            <span>
+                                                                {filteredResults.length} Players
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div className="results-table charted-decks">
+                                                {displayResults(
+                                                    filteredResults,
+                                                    eventId,
+                                                    division,
+                                                    undefined,
+                                                    getEventFormat(division)
+                                                )}
                                             </div>
                                         </div>
                                     </>
