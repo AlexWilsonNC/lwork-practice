@@ -12,6 +12,7 @@ import { getCustomLabel } from './pokemon-labels';
 // import LiveStandings from '../Live/LiveStandings';
 import { flags, countryNames, regions } from '../Tools/flags';
 import blueUltraBallSpinner from '../assets/logos/blue-ultra-ball.png';
+import { availableSets } from '../Cards/CardsPage';
 
 ChartJS.register(BarElement, ArcElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -641,7 +642,7 @@ const EventPageContent = styled.div`
 
 .tournament-results-heading {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: 9px;
     flex-shrink: 0;
 }
@@ -919,6 +920,56 @@ const EventPageContent = styled.div`
         min-width: 0;
         font-size: 11px;
         padding: 0 6px;
+    }
+}
+
+@media screen and (max-width: 370px) {
+    .tournament-results-controls:has(> .results-toolbar-icon) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 32px
+                               minmax(0, 1fr) 32px;
+        gap: 6px;
+    }
+
+    .tournament-results-controls:has(> .results-toolbar-icon)
+    > .results-toolbar-search {
+        grid-column: 1 / 4;
+        grid-row: 1;
+        width: calc(100% - 38px);
+        min-width: 0;
+    }
+
+    .tournament-results-controls:has(> .results-toolbar-icon)
+    > .results-toolbar-icon {
+        grid-column: 3 / 4;
+        grid-row: 1;
+        justify-self: end;
+        width: 32px;
+        height: 36px;
+    }
+
+    .tournament-results-controls:has(> .results-toolbar-icon)
+    > .results-toolbar-icon:last-child {
+        grid-column: 4 / 5;
+    }
+
+    .tournament-results-controls:has(> .results-toolbar-icon)
+    > .results-toolbar-country {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .tournament-results-controls:has(> .results-toolbar-icon)
+    > .results-deck-select {
+        grid-column: 3 / 5;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        box-sizing: border-box;
     }
 }
 
@@ -1541,6 +1592,53 @@ const forcedArchetypeSprites = {
 
 const getForcedSprites = (key, fallback = []) => {
     return forcedArchetypeSprites[key] || fallback;
+};
+
+const setNameMap = Object.fromEntries(
+    availableSets
+        .filter(set => set.abbrev && set.name)
+        .map(set => [
+            set.abbrev,
+            set.name.replace(/\s*\*$/, '').trim()
+        ])
+);
+
+const getFormatDisplayName = (format) => {
+    if (!format) return null;
+
+    const codes = format.toUpperCase().split('-');
+
+    if (
+        codes.length !== 2 ||
+        !codes.every(code => setNameMap[code])
+    ) {
+        return format;
+    }
+
+    const [startSet, endSet] = codes;
+
+    return (
+        <>
+            <span className="event-format-set">
+                {setNameMap[startSet]}
+                <span className="event-format-abbrev">
+                    ({startSet})
+                </span>
+            </span>
+
+            {startSet !== endSet && (
+                <span className="event-format-set event-format-end">
+                    <span className="material-symbols-outlined event-format-arrow">
+                        subdirectory_arrow_right
+                    </span>
+                    {setNameMap[endSet]}
+                    <span className="event-format-abbrev">
+                        ({endSet})
+                    </span>
+                </span>
+            )}
+        </>
+    );
 };
 
 const EventPage = () => {
@@ -3750,85 +3848,113 @@ const EventPage = () => {
                     <div className="event-summary-bar">
                         <div className="event-resource-links">
                             {eventData.address && (
-                                <a
-                                    href={eventData.address}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <span className="material-symbols-outlined">
-                                        location_on
-                                    </span>
-                                    Venue
-                                </a>
+                                <div className="event-resource-group">
+                                    <strong>Location:</strong>
+                                    <div className="event-resource-buttons">
+                                        <a
+                                            href={eventData.address}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <span className="material-symbols-outlined">
+                                                location_on
+                                            </span>
+                                            Venue
+                                        </a>
+                                    </div>
+                                </div>
                             )}
 
                             {eventData.eventSite && (
-                                <a
-                                    href={eventData.eventSite}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <span className="material-symbols-outlined">
-                                        language
-                                    </span>
-                                    Website
-                                </a>
+                                <div className="event-resource-group">
+                                    <strong>Official URL:</strong>
+                                    <div className="event-resource-buttons">
+                                        <a
+                                            href={eventData.eventSite}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <span className="material-symbols-outlined">
+                                                language
+                                            </span>
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
                             )}
 
-                            {eventData.organizer && (
-                                eventData.organizerLink ? (
-                                    <a
-                                        href={eventData.organizerLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <span className="material-symbols-outlined">
-                                            groups
-                                        </span>
-                                        Organizer:&nbsp;{eventData.organizer}
-                                    </a>
-                                ) : (
-                                    <span>{eventData.organizer}</span>
-                                )
-                            )}
+                            {/* {eventData.organizer && (
+                                <div className="event-resource-group">
+                                    <strong>Organizer:</strong>
+                                    <div className="event-resource-buttons">
+                                        {eventData.organizerLink ? (
+                                            <a
+                                                href={eventData.organizerLink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                <span className="material-symbols-outlined">
+                                                    groups
+                                                </span>
+                                                {eventData.organizer}
+                                            </a>
+                                        ) : (
+                                            <span className="event-organizer-name">
+                                                {eventData.organizer}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            )} */}
 
-                            {[
-                                { url: eventData.streamsDay1, name: 'Day 1' },
-                                { url: eventData.streamsDay2, name: 'Day 2' },
-                                { url: eventData.streamsDay3, name: 'Day 3' },
-                                { url: eventData.streamsDay4, name: 'Finals' }
-                            ].filter(stream => stream.url).map(stream => (
-                                <a
-                                    key={stream.name}
-                                    href={stream.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="event-stream-link"
-                                >
-                                    <span className="material-symbols-outlined">
-                                        play_circle
-                                    </span>
-                                    {stream.name}
-                                </a>
-                            ))}
+                            {(eventData.streamsDay1 ||
+                                eventData.streamsDay2 ||
+                                eventData.streamsDay3 ||
+                                eventData.streamsDay4) && (
+                                    <div className="event-resource-group">
+                                        <strong>Livestreams:</strong>
+                                        <div className="event-resource-buttons">
+                                            {[
+                                                { url: eventData.streamsDay1, name: 'Day 1' },
+                                                { url: eventData.streamsDay2, name: 'Day 2' },
+                                                { url: eventData.streamsDay3, name: 'Day 3' },
+                                                { url: eventData.streamsDay4, name: 'Finals' }
+                                            ].filter(stream => stream.url).map(stream => (
+                                                <a
+                                                    key={stream.name}
+                                                    href={stream.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="event-stream-link"
+                                                >
+                                                    <span className="material-symbols-outlined">
+                                                        play_circle
+                                                    </span>
+                                                    {stream.name}
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                         </div>
                         <div className="event-summary-stats">
-                            {eventData.format &&
-                                eventData.format.toUpperCase() !== 'TBA' && (
-                                    <p>
+                            {getPlayerCount(division)}
+
+                            {getEventFormat(division) &&
+                                getEventFormat(division).toUpperCase() !== 'TBA' && (
+                                    <p className="event-summary-format">
                                         <strong>Format:</strong>
                                         <Link
-                                            to={`/decks?format=${encodeURIComponent(eventData.format)}`}
+                                            className="event-format-link"
+                                            to={`/decks?format=${encodeURIComponent(getEventFormat(division))}`}
                                         >
-                                            {getEventFormat(division)}
+                                            {getFormatDisplayName(getEventFormat(division))}
                                         </Link>
                                         {eventData.formatAdd && (
                                             <span>{eventData.formatAdd}</span>
                                         )}
                                     </p>
                                 )}
-
-                            {getPlayerCount(division)}
 
                             {eventData.expanded && (
                                 <p className="event-format-extra">
@@ -3849,7 +3975,7 @@ const EventPage = () => {
                                             trophy
                                         </span>
 
-                                        <div>
+                                        <div className='type-of-stats-displayed-header'>
                                             <h2>Tournament Results</h2>
 
                                             <div className="tournament-results-subtitle">
@@ -4638,7 +4764,7 @@ const EventPage = () => {
                                                         <h3>Average Card Counts</h3>
 
                                                         <p>
-                                                            of available{' '}
+                                                            of {' '}
                                                             {dataDay === 'day2' ? label(2) : label(1)}{' '}
                                                             <strong>
                                                                 {selectedArchetype === 'blank-'
@@ -4761,22 +4887,44 @@ const EventPage = () => {
                                 )}
                                 {statView === 'records' && showMatchupsTab && (
                                     <div className="matchups-overview">
-                                        <h3 className='stats-tab-h3-label'>Archetype Records</h3>
-                                        <div className="day-toggle-buttons" style={{ margin: '1rem 0' }}>
-                                            <button
-                                                onClick={() => setMatchupDay('combined')}
-                                                className={matchupDay === 'combined' ? 'active-button' : ''}
-                                            >
-                                                Overall
-                                            </button>
-                                            <button
-                                                onClick={() => setMatchupDay('day2')}
-                                                className={matchupDay === 'day2' ? 'active-button' : ''}
-                                            >{label(2)}</button>
-                                            <button
-                                                onClick={() => setMatchupDay('day1')}
-                                                className={matchupDay === 'day1' ? 'active-button' : ''}
-                                            >{label(1)}</button>
+                                        <div className="records-toolbar tournament-results-toolbar">
+                                            <div className="tournament-results-heading">
+                                                <span className="material-symbols-outlined results-heading-icon">
+                                                    leaderboard
+                                                </span>
+                                                <h2>Archetype Records</h2>
+                                            </div>
+
+                                            <div className="tournament-results-controls records-controls">
+                                                <div className="meta-control-group">
+                                                    <span className="meta-control-label">
+                                                        Tournament Phase
+                                                    </span>
+
+                                                    <div className="meta-segmented">
+                                                        <button
+                                                            onClick={() => setMatchupDay('combined')}
+                                                            className={matchupDay === 'combined' ? 'active' : ''}
+                                                        >
+                                                            Overall
+                                                        </button>
+
+                                                        <button
+                                                            onClick={() => setMatchupDay('day2')}
+                                                            className={matchupDay === 'day2' ? 'active' : ''}
+                                                        >
+                                                            {label(2)}
+                                                        </button>
+
+                                                        <button
+                                                            onClick={() => setMatchupDay('day1')}
+                                                            className={matchupDay === 'day1' ? 'active' : ''}
+                                                        >
+                                                            {label(1)}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div className='chart-description'>
                                             {matchupDay === 'day1' && (
@@ -4791,48 +4939,54 @@ const EventPage = () => {
                                                 <p>* Records for each archetype from both {label(1)} and {label(2)} rounds</p>
                                             )}
                                         </div>
-                                        <table className="matchup-table archetype-records">
-                                            <thead>
-                                                <tr>
-                                                    <th style={{ textAlign: 'start' }}>Archetype</th>
-                                                    <th></th>
-                                                    <th style={{ textAlign: 'start' }}>Record</th>
-                                                    <th style={{ textAlign: 'center' }}>Win %</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {matchupRecordByArchetype.map(({ key, wins, losses, ties, sprites }) => {
-                                                    const total = wins + losses + ties;
-                                                    const winPct = total > 0
-                                                        ? ((wins + ties * 0.5) / total * 100).toFixed(2)
-                                                        : '0.00';
-                                                    return (
-                                                        <tr key={key}>
-                                                            <td className="opponent-sprites-cell sing-cells-sprites">
-                                                                {sprites.map(spr => (
-                                                                    <img
-                                                                        key={spr}
-                                                                        src={`/assets/sprites/${spr}.png`}
-                                                                        alt={spr}
-                                                                        className="archetype-sprite"
-                                                                    />
-                                                                ))}
-                                                            </td>
-                                                            <td className='sing-arch-name'>{key}</td>
-                                                            <td className='record-summary sing-arch-rec tabular table-nums-sizes'>{wins}-{losses}-{ties}</td>
-                                                            <td className='table-nums-sizes' style={{ textAlign: 'center' }}>
-                                                                {winPct}%
-                                                            </td>
-                                                        </tr>
-                                                    )
-                                                })}
-                                            </tbody>
-                                        </table>
+                                        <div className="archetype-records-panel">
+                                            <table className="matchup-table archetype-records">
+                                                <thead>
+                                                    <tr>
+                                                        <th colSpan={2}>Archetype</th>
+                                                        <th>Record</th>
+                                                        <th>Win %</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {matchupRecordByArchetype.map(({ key, wins, losses, ties, sprites }) => {
+                                                        const total = wins + losses + ties;
+                                                        const winPct = total > 0
+                                                            ? ((wins + ties * 0.5) / total * 100).toFixed(2)
+                                                            : '0.00';
+                                                        return (
+                                                            <tr key={key}>
+                                                                <td className="opponent-sprites-cell sing-cells-sprites">
+                                                                    {sprites.map(spr => (
+                                                                        <img
+                                                                            key={spr}
+                                                                            src={`/assets/sprites/${spr}.png`}
+                                                                            alt={spr}
+                                                                            className="archetype-sprite"
+                                                                        />
+                                                                    ))}
+                                                                </td>
+                                                                <td className='sing-arch-name'>{key}</td>
+                                                                <td className='record-summary sing-arch-rec tabular table-nums-sizes'>{wins}-{losses}-{ties}</td>
+                                                                <td className='table-nums-sizes' style={{ textAlign: 'center' }}>
+                                                                    {winPct}%
+                                                                </td>
+                                                            </tr>
+                                                        )
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 )}
                                 {statView === 'matchups' && (
                                     <div className="matchups-overview">
-                                        <h3 className='stats-tab-h3-label'>VS Matchup Data</h3>
+                                        <div className="tournament-results-heading" style={{marginBottom: '15px'}}>
+                                            <span className="material-symbols-outlined results-heading-icon">
+                                                grid_on
+                                            </span>
+                                            <h2>VS Matchup Data</h2>
+                                        </div>
                                         <div className="day-toggle-buttons matchup-and-record-data-btns" style={{ margin: '1rem 0' }}>
                                             <button
                                                 onClick={() => setMatchupDay('combined')}
@@ -5179,7 +5333,7 @@ const EventPage = () => {
                     </div>
                 </div>
             </div>
-        </EventPageContent>
+        </EventPageContent >
     );
 };
 
