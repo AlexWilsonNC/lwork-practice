@@ -4981,7 +4981,7 @@ const EventPage = () => {
                                 )}
                                 {statView === 'matchups' && (
                                     <div className="matchups-overview">
-                                        <div className="tournament-results-heading" style={{marginBottom: '15px'}}>
+                                        <div className="tournament-results-heading" style={{ marginBottom: '15px' }}>
                                             <span className="material-symbols-outlined results-heading-icon">
                                                 grid_on
                                             </span>
