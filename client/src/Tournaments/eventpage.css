@@ -1638,7 +1638,7 @@ toggle-wrap {
 }
 
 /* Make the tournament logo stand out */
-.event-redesign .has-banner .regional-info-bg-logo {
+.event-redesign .regional-info-bg-logo {
     filter: drop-shadow(0 4px 10px rgba(152, 198, 236, 0.55));
 }
 

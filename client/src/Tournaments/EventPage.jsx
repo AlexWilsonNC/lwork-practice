@@ -2703,16 +2703,16 @@ const EventPage = () => {
     };
 
     const formatPlayerCount = (count) => {
-    if (count == null || String(count).trim() === '') {
-        return '-';
-    }
+        if (count == null || String(count).trim() === '') {
+            return '-';
+        }
 
-    const number = Number(count);
+        const number = Number(count);
 
-    return Number.isFinite(number)
-        ? number.toLocaleString('en-US')
-        : '-';
-};
+        return Number.isFinite(number)
+            ? number.toLocaleString('en-US')
+            : '-';
+    };
 
     const getPlayerCount = (division) => {
         switch (division) {
@@ -3698,15 +3698,31 @@ const EventPage = () => {
                                         ? 'International Championship'
                                         : eventData.eventType?.toLowerCase() === 'worlds'
                                             ? 'Worlds'
-                                            : eventData.eventType || (
-                                                /regional/i.test(eventData.eventLogo || '')
-                                                    ? 'Regional Championship'
-                                                    : /internat/i.test(eventData.eventLogo || '')
-                                                        ? 'International Championship'
-                                                        : /worlds/i.test(eventData.eventLogo || '')
-                                                            ? 'World Championships'
-                                                            : 'Pokémon TCG Tournament'
-                                            )}
+                                            : ['oldnationals', 'nationals'].includes(eventData.eventType?.toLowerCase())
+                                                ? 'Nationals'
+                                                : eventData.eventType?.toLowerCase() === 'speseries'
+                                                    ? 'Special Event'
+                                                    : eventData.eventType?.toLowerCase() === 'asiachampionship'
+                                                        ? 'Asia National'
+                                                        : eventData.eventType?.toLowerCase() === 'championsleague'
+                                                            ? 'Champions League'
+                                                        : eventData.eventType?.toLowerCase() === 'stadiumchallenge'
+                                                            ? 'Stadium Challenge'
+                                                        : eventData.eventType?.toLowerCase() === 'supertrainershowdown'
+                                                            ? 'Super Trainer Showdown'
+                                                        : eventData.eventType?.toLowerCase() === 'megatropicalbattle'
+                                                            ? 'Mega Tropical Battle'
+                                                            : eventData.eventType?.toLowerCase() === 'worldsopen'
+                                                                ? "World's Open"
+                                                                : eventData.eventType || (
+                                                                    /regional/i.test(eventData.eventLogo || '')
+                                                                        ? 'Regional Championship'
+                                                                        : /internat/i.test(eventData.eventLogo || '')
+                                                                            ? 'International Championship'
+                                                                            : /worlds/i.test(eventData.eventLogo || '')
+                                                                                ? 'World Championships'
+                                                                                : 'Pokémon TCG Tournament'
+                                                                )}
                             </div>
                             <h2>{eventData.name}</h2>
                             <div className="event-hero-meta">
