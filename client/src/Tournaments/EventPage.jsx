@@ -3683,7 +3683,7 @@ const EventPage = () => {
             </Helmet>
             <div className='regional-container'>
                 <div className={`event-hero ${eventData.bannerImage ? 'has-banner' : ''}`} style={eventData.bannerImage ? {
-                    '--event-banner': `url("/event-banners/${eventData.bannerImage}")`
+                    '--event-banner': `url("/event-banners/${eventData.bannerImage.replace(/\.[^.]+$/, '.webp')}")`
                 } : undefined}
                 >
                     <div className="regional-info">
@@ -3703,26 +3703,26 @@ const EventPage = () => {
                                                 : eventData.eventType?.toLowerCase() === 'speseries'
                                                     ? 'Special Event'
                                                     : eventData.eventType?.toLowerCase() === 'asiachampionship'
-                                                        ? 'Asia National' 
+                                                        ? 'Asia National'
                                                         : eventData.eventType?.toLowerCase() === 'championsleague'
                                                             ? 'Champions League'
-                                                        : eventData.eventType?.toLowerCase() === 'stadiumchallenge'
-                                                            ? 'Stadium Challenge'
-                                                        : eventData.eventType?.toLowerCase() === 'supertrainershowdown'
-                                                            ? 'Super Trainer Showdown'
-                                                        : eventData.eventType?.toLowerCase() === 'megatropicalbattle'
-                                                            ? 'Mega Tropical Battle'
-                                                            : eventData.eventType?.toLowerCase() === 'worldsopen'
-                                                                ? "World's Open"
-                                                                : eventData.eventType || (
-                                                                    /regional/i.test(eventData.eventLogo || '')
-                                                                        ? 'Regional Championship'
-                                                                        : /internat/i.test(eventData.eventLogo || '')
-                                                                            ? 'International Championship'
-                                                                            : /worlds/i.test(eventData.eventLogo || '')
-                                                                                ? 'World Championships'
-                                                                                : 'Pokémon TCG Tournament'
-                                                                )}
+                                                            : eventData.eventType?.toLowerCase() === 'stadiumchallenge'
+                                                                ? 'Stadium Challenge'
+                                                                : eventData.eventType?.toLowerCase() === 'supertrainershowdown'
+                                                                    ? 'Super Trainer Showdown'
+                                                                    : eventData.eventType?.toLowerCase() === 'megatropicalbattle'
+                                                                        ? 'Mega Tropical Battle'
+                                                                        : eventData.eventType?.toLowerCase() === 'worldsopen'
+                                                                            ? "World's Open"
+                                                                            : eventData.eventType || (
+                                                                                /regional/i.test(eventData.eventLogo || '')
+                                                                                    ? 'Regional Championship'
+                                                                                    : /internat/i.test(eventData.eventLogo || '')
+                                                                                        ? 'International Championship'
+                                                                                        : /worlds/i.test(eventData.eventLogo || '')
+                                                                                            ? 'World Championships'
+                                                                                            : 'Pokémon TCG Tournament'
+                                                                            )}
                             </div>
                             <h2>{eventData.name}</h2>
                             <div className="event-hero-meta">
