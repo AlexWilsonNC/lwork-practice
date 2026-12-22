@@ -3703,7 +3703,7 @@ const EventPage = () => {
                                                 : eventData.eventType?.toLowerCase() === 'speseries'
                                                     ? 'Special Event'
                                                     : eventData.eventType?.toLowerCase() === 'asiachampionship'
-                                                        ? 'Asia National'
+                                                        ? 'Asia National' 
                                                         : eventData.eventType?.toLowerCase() === 'championsleague'
                                                             ? 'Champions League'
                                                         : eventData.eventType?.toLowerCase() === 'stadiumchallenge'
