@@ -358,9 +358,15 @@ const getCountryName = (code) => {
 };
 
 const parseDate = (dateString) => {
-    const year = dateString.split(', ')[1];
-    const monthDay = dateString.split(', ')[0].split(' - ')[0];
-    return new Date(`${monthDay}, ${year}`);
+    if (typeof dateString !== 'string' || !dateString.trim()) {
+        return new Date(0);
+    }
+
+    const [datePart, year] = dateString.split(', ');
+    const monthDay = datePart.split(' - ')[0];
+    const parsedDate = new Date(`${monthDay}, ${year}`);
+
+    return isNaN(parsedDate.getTime()) ? new Date(0) : parsedDate;
 };
 
 const getEventPriority = (result) => {
@@ -470,8 +476,17 @@ const formatName = (name) => {
 };
 
 const formatDate = (dateString) => {
-    const year = dateString.split(', ')[1];
-    const monthDay = dateString.split(', ')[0].split(' - ')[0];
+    if (typeof dateString !== 'string' || !dateString.trim()) {
+        return 'Unknown';
+    }
+
+    const [datePart, year] = dateString.split(', ');
+    const monthDay = datePart.split(' - ')[0];
+
+    if (!year || isNaN(new Date(`${monthDay}, ${year}`).getTime())) {
+        return 'Unknown';
+    }
+
     return `${monthDay}, ${year}`;
 };
 
@@ -576,6 +591,11 @@ const PlayerProfile = () => {
     if (!player) {
         return;
     }
+
+    console.log(
+    'Events missing dates:',
+    player.results.filter(result => !result.eventDate)
+);
 
     const sortedResults = [...player.results].sort((a, b) => {
         if (sortCriteria === 'date') {

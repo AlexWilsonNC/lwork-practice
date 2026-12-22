@@ -2702,6 +2702,18 @@ const EventPage = () => {
         }
     };
 
+    const formatPlayerCount = (count) => {
+    if (count == null || String(count).trim() === '') {
+        return '-';
+    }
+
+    const number = Number(count);
+
+    return Number.isFinite(number)
+        ? number.toLocaleString('en-US')
+        : '-';
+};
+
     const getPlayerCount = (division) => {
         switch (division) {
             case 'masters':
@@ -2716,11 +2728,11 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{Number(day1Count).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day1Count)}</span>
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>
-                            <span>{Number(day2Count).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day2Count)}</span>
                         </p>
                     </>
                 );
@@ -2771,11 +2783,11 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{Number(day1CountSrs).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day1CountSrs)}</span>
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>
-                            <span>{Number(day2CountSrs).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day2CountSrs)}</span>
                         </p>
                     </>
                 );
@@ -2791,11 +2803,11 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{Number(day1CountJrs).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day1CountJrs)}</span>
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>
-                            <span>{Number(day2CountJrs).toLocaleString('en-US')}</span>
+                            <span>{formatPlayerCount(day2CountJrs)}</span>
                         </p>
                     </>
                 );
@@ -3943,7 +3955,14 @@ const EventPage = () => {
                             {getEventFormat(division) &&
                                 getEventFormat(division).toUpperCase() !== 'TBA' && (
                                     <p className="event-summary-format">
-                                        <strong>Format:</strong>
+                                        <span className="event-format-heading">
+                                            <strong>Format:</strong>
+                                            {eventData.expanded && (
+                                                <span className="event-expanded-badge">
+                                                    {eventData.expanded.replace(/[()]/g, '').trim()}
+                                                </span>
+                                            )}
+                                        </span>
                                         <Link
                                             className="event-format-link"
                                             to={`/decks?format=${encodeURIComponent(getEventFormat(division))}`}
@@ -3955,12 +3974,6 @@ const EventPage = () => {
                                         )}
                                     </p>
                                 )}
-
-                            {eventData.expanded && (
-                                <p className="event-format-extra">
-                                    {eventData.expanded}
-                                </p>
-                            )}
                         </div>
                     </div>
                 </div>
