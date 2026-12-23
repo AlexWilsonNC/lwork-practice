@@ -3978,6 +3978,11 @@ const EventPage = () => {
                                                     {eventData.expanded.replace(/[()]/g, '').trim()}
                                                 </span>
                                             )}
+                                            {eventData.formatAdd && (
+                                                <span className="event-expanded-badge">
+                                                    {eventData.formatAdd.replace(/[()]/g, '').trim()}
+                                                </span>
+                                            )}
                                         </span>
                                         <Link
                                             className="event-format-link"
@@ -3985,9 +3990,6 @@ const EventPage = () => {
                                         >
                                             {getFormatDisplayName(getEventFormat(division))}
                                         </Link>
-                                        {eventData.formatAdd && (
-                                            <span>{eventData.formatAdd}</span>
-                                        )}
                                     </p>
                                 )}
                         </div>

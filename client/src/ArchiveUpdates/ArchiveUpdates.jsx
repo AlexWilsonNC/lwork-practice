@@ -142,6 +142,7 @@ import charizardShiny from '../../public/assets/sprites/charizard-shiny.png'
 import mew from '../../public/assets/sprites/mew.png'
 import duraludon from '../../public/assets/sprites/duraludon-gmax.png'
 import jolteon from '../../public/assets/sprites/jolteon.png'
+import audinoMega from '../../public/assets/sprites/audino-mega.png'
 
 const ArticleContainer = styled.div`
     width: 100%;
@@ -182,7 +183,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 13, 2026</p>
+          <p>Last Updated: Dec 23, 2026</p>
         </div>
 
         {/* Article Image */}
@@ -637,6 +638,14 @@ const ArchiveUpdates = () => {
           <a href='/tournaments/2016_WORLDS/masters/Mehdi%20Hafi-FR' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
               <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={audinoMega} alt="sprite" />
+            </div>
+            <p>Gabriel Pino Semedo (Masters) - 46<sup>th</sup> Place</p>
+          </a>
+
+          <a href='/tournaments/2016_WORLDS/masters/Mehdi%20Hafi-FR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
               <img className="sprite second-sprite" src={sceptilemega} alt="sprite" />
             </div>
             <p>Mehdi Hafi (Masters) - 65<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
@@ -676,10 +685,31 @@ const ArchiveUpdates = () => {
 
           <a href='/tournaments/2016_WORLDS/juniors/' className='new-div-fix-wrap'>
             <div className="player-deck-icons">
+              <img className="sprite" src={bronzong} alt="sprite" />
+              <img className="sprite second-sprite" src={genesect} alt="sprite" />
+            </div>
+            <p>Travis Beckwith (Juniors) - 19<sup>th</sup> Place</p>
+          </a>
+
+          <a href='/tournaments/2016_WORLDS/juniors/' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
               <img className="sprite" src={joltik} alt="sprite" />
               <img className="sprite second-sprite" src={pumpkaboo} alt="sprite" />
             </div>
             <p>Mateus Carvalho Rocha (Juniors) - 22<sup>nd</sup> Place</p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2015_WORLDS'>2015 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2015_WORLDS/masters/' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={megamanectric} alt="sprite" />
+              <img className="sprite second-sprite" src={genesect} alt="sprite" />
+            </div>
+            <p>Gabriel Pino Semedo (Masters) - 71<sup>st</sup> Place</p>
           </a>
 
           <hr className='archive-updates-mini-hr'></hr>
