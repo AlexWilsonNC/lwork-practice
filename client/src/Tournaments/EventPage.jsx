@@ -3746,13 +3746,13 @@ const EventPage = () => {
 
                         {[
                             {
-                                label: 'Deck Data',
-                                value: 'decklists',
+                                label: 'Meta',
+                                value: 'meta',
                                 disabled: !resultsAvailable
                             },
                             {
-                                label: 'Meta',
-                                value: 'meta',
+                                label: 'Deck Data',
+                                value: 'decklists',
                                 disabled: !resultsAvailable
                             },
                             {
