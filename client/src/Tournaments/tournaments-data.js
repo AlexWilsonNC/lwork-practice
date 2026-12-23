@@ -2924,7 +2924,7 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "Feb 28, 2020",
         "flag": usa,
-        "expanded": "(Expanded)"
+    "expanded": true
     },
     {
         "id": "2020_LIMA",
@@ -2973,7 +2973,7 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "Jan 17, 2020",
         "flag": usa,
-        "expanded": "(Expanded)"
+    "expanded": true
     },
     {
         "id": "2020_BOCHUM",
@@ -3038,7 +3038,7 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "Nov 8, 2019",
         "flag": usa,
-        "expanded": "(Expanded)"
+    "expanded": true
     },
     {
         "id": "2020_PARIS",
@@ -3055,7 +3055,7 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "Nov 1, 2019",
         "flag": usa,
-        "expanded": "(Expanded)",
+    "expanded": true,
     },
     {
         "id": "2020_KNOXVILLE",
@@ -3264,7 +3264,7 @@ const tournamentList = [
         "eventLogo": regionals,
         "date": "May 3, 2019",
         "flag": usa,
-        "expanded": "(Expanded)"
+    "expanded": true
     },
     {
         "id": "2019_DAYTONA_BEACH",
@@ -3272,7 +3272,8 @@ const tournamentList = [
         "eventType": "regionals",
         "eventLogo": regionals,
         "date": "Apr 19, 2019",
-        "flag": usa
+        "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_GUATEMALA",
@@ -3368,7 +3369,8 @@ const tournamentList = [
         "eventType": "regionals",
         "eventLogo": regionals,
         "date": "Mar 15, 2019",
-        "flag": usa
+        "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_TORONTO",
@@ -3376,7 +3378,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Mar 8, 2019",
-    "flag": canada
+    "flag": canada,
+    "expanded": true
     },
     {
         "id": "2019_CANNES",
@@ -3392,7 +3395,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Feb 22, 2019",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_PERU",
@@ -3440,7 +3444,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Jan 18, 2019",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_DUBAI",
@@ -3456,7 +3461,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Dec 14, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_HARROGATE",
@@ -3504,7 +3510,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 26, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2019_CHILE",
@@ -3624,7 +3631,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "May 25, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_MELBOURNE",
@@ -3672,7 +3680,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "May 4, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_JAKARTA",
@@ -3696,7 +3705,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Apr 14, 2018",
-    "flag": germany
+    "flag": germany,
+    "expanded": true
     },
     {
         "id": "2018_BOGOTA",
@@ -3776,7 +3786,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Mar 2, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_SALVADOR",
@@ -3840,7 +3851,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Jan 26, 2018",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_ASUNCION",
@@ -3880,7 +3892,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Nov 24, 2017",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_BELO_HORIZONTE",
@@ -3904,7 +3917,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 6, 2017",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_BILBAO",
@@ -3912,7 +3926,8 @@ const tournamentList = [
     "eventType": "speSeries",
     "eventLogo": speSeries,
     "date": "Sep 30, 2017",
-    "flag": spain
+    "flag": spain,
+    "expanded": true
     },
     {
         "id": "2018_HARTFORD",
@@ -3936,7 +3951,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Sep 1, 2017",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2018_LIVERPOOL",
@@ -4072,7 +4088,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "May 12, 2017",
-    "flag": canada
+    "flag": canada,
+    "expanded": true
     },
     {
         "id": "2017_KUALA_LUMPUR",
@@ -4144,7 +4161,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Mar 24, 2017",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
        "id": "2017_BUENOS_AIRES",
@@ -4176,7 +4194,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Mar 3, 2017",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
        "id": "2017_ANAHEIM",
@@ -4232,7 +4251,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Dec 16, 2016",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
        "id": "2017_FORT_WAYNE",
@@ -4256,7 +4276,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Nov 4, 2016",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
       "id": "2017_LIVERPOOL",
@@ -4288,7 +4309,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Sep 30, 2016",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
       "id": "2021_PLAYERS_CUP_25th-anniversary-invitational",

@@ -120,21 +120,51 @@ const countryNames = {
 };
 
 const UpcomingEvents = styled.div`
-  background: ${({ theme }) => theme.body};
-  color: ${({ theme }) => theme.text};
+  background: var(--directory-body);
+  color: var(--directory-text);
+
+  --directory-body: ${({ theme }) =>
+    theme.themeName === 'dark' ? theme.body : '#f7f8fa'};
+
+  --directory-text: ${({ theme }) =>
+    theme.themeName === 'dark' ? theme.text : '#24282e'};
+
+  --directory-accent: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#79bdf4' : '#1679c5'};
+
+  --directory-panel: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#30353f' : '#dce3e9'};
+
+  --directory-border: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#3c414a' : '#cbd3db'};(--directory-muted);
+
+  --directory-input: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#2c3036' : '#f0f2f5'};
+
+  --directory-search-bg: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#36383c' : 'var(--directory-input)'};
+
+--directory-search-border: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#858b94' : 'var(--directory-border)'};
+
+  --directory-tab: ${({ theme }) =>
+    theme.themeName === 'dark'
+      ? 'linear-gradient(#343b45, #292e35)'
+      : 'linear-gradient(#e8edf2, #cfd9e3)'};
+
+  --directory-row: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#2a3039' : '#e5e9ed'};
+
+  --directory-hover: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#303e4d' : '#d7e5f2'};
+
+  --directory-muted: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#e2e7ec' : '#2b3239'};
+
     p {color: ${({ theme }) => theme.text};}
     a {color: ${({ theme }) => theme.text};}
     th {color: ${({ theme }) => theme.text};}
 
-    .search-input .searcheventsfield {
-        background: ${({ theme }) => theme.searchBg};
-        color: ${({ theme }) => theme.searchTxt};
-    }
-    @media screen and (max-width: 375px) {
-      .searcheventsfield {
-          width: 75px;
-      }
-    }
     .flag-container {
         position: relative;
         display: inline-block;
@@ -280,12 +310,7 @@ const ToggleSwitch = styled.label`
     }
   }
 `;
-const FilterTop = styled.div`
-    select {background: ${({ theme }) => theme.body};}
-    select {color: ${({ theme }) => theme.text};}
-    button {background: ${({ theme }) => theme.body};}
-    button {color: ${({ theme }) => theme.text};}
-`;
+const FilterTop = styled.div``;
 
 const regionFlags = {
   'NA': [usa, canada, puertoRico, online],
@@ -374,6 +399,9 @@ const EventList = () => {
   const [showRetro, setShowRetro] = useState(location.pathname.includes("/retro"));
   const [eventTypeFilter, setEventTypeFilter] = useState(() => loadFiltersWithExpiration('eventTypeFilter') || '');
   const [countryFilter, setCountryFilter] = useState('');
+  const [formatFilter, setFormatFilter] = useState(
+    () => loadFiltersWithExpiration('formatFilter') || ''
+  );
   const [yearFilter, setYearFilter] = useState(() => loadFiltersWithExpiration('yearFilter') || '');
   const [sortOrder, setSortOrder] = useState(() => loadFiltersWithExpiration('sortOrder') || 'newest');
   const [viewType, setViewType] = useState('upcoming');
@@ -413,9 +441,21 @@ const EventList = () => {
     saveFiltersWithExpiration('sortOrder', sortOrder);
     saveFiltersWithExpiration('regionFilter', regionFilter);
     saveFiltersWithExpiration('searchTerm', searchTerm);
-  }, [eventTypeFilter, yearFilter, sortOrder, regionFilter, searchTerm]);
+    saveFiltersWithExpiration('formatFilter', formatFilter);
+  }, [eventTypeFilter, yearFilter, sortOrder, regionFilter, searchTerm, formatFilter]);
 
   const filteredEvents = sortedEvents.filter(event => {
+    if (!showRetro && formatFilter) {
+      const isExpanded = event.expanded === true;
+
+      if (formatFilter === 'standard' && isExpanded) {
+        return false;
+      }
+
+      if (formatFilter === 'expanded' && !isExpanded) {
+        return false;
+      }
+    }
     const eventDate = new Date(event.date);
     const eventSeason = getEventSeason(event);
     const isInRegion = regionFilter ? regionFlags[regionFilter].includes(event.flag) : true;
@@ -470,6 +510,7 @@ const EventList = () => {
     setEventTypeFilter('');
     setRegionFilter('');
     setYearFilter('');
+    setFormatFilter('');
   };
 
   const resetFilters = () => {
@@ -478,6 +519,7 @@ const EventList = () => {
     setYearFilter('');
     setSortOrder('newest');
     setSearchTerm('');
+    setFormatFilter('');
   };
 
   useEffect(() => {
@@ -651,7 +693,7 @@ const EventList = () => {
   };
 
   return (
-    <UpcomingEvents className='center-me' theme={theme}>
+    <UpcomingEvents className='center-me tournament-directory' theme={theme}>
       <Helmet>
         <title>Pokémon TCG Tournaments</title>
         <meta name="description" content="Upcoming and Completed Pokémon TCG Tournament info, results, and decks." />
@@ -666,7 +708,15 @@ const EventList = () => {
         <meta name="twitter:description" content="Upcoming and Completed Pokémon TCG Tournament info, results, and decks." />
         <meta name="twitter:image" content="https://i.ibb.co/mrSpd4V3/legends-thumbnail.png" />
       </Helmet>
-      <div className='upcoming-events'>
+      <div className='tournament-directory-hero'>
+        <div className="tournament-directory-header">
+          <div className="tournament-directory-eyebrow">
+            POKÉMON TRADING CARD GAME
+          </div>
+          <h1>Tournaments</h1>
+          <p>Explore tournament results, decklists, data and upcoming events.</p>
+        </div>
+
         <div className='completed-n-upcoming'>
           <div className='bts-in'>
             <a onClick={() => handleButtonClick("/tournaments/completed")} className={`completed-btn ${!showUpcoming && !showRetro ? 'active-evt-btn' : ''}`}>
@@ -675,16 +725,17 @@ const EventList = () => {
             <a onClick={() => handleButtonClick("/tournaments/upcoming")} className={`upcoming-btn ${showUpcoming ? 'active-evt-btn' : ''}`}>
               Upcoming
             </a>
-            {/* <span className='grey-line'>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</span> */}
-            <a onClick={() => handleButtonClick("/tournaments/retro")} className={`retro-btn  ${showRetro ? 'active-evt-btn' : ''}`}>
+            {/* <a onClick={() => handleButtonClick("/tournaments/retro")} className={`retro-btn  ${showRetro ? 'active-evt-btn' : ''}`}>
               Retro
-            </a>
+            </a> */}
           </div>
           <div className='search-input'>
             <span className="material-symbols-outlined hide-small-event-page">search</span>
             <input type="text" className='searcheventsfield' placeholder="Search events..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
           </div>
         </div>
+      </div>
+      <div className='upcoming-events'>
         <div className='right'>
           {!showUpcoming && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '12px' }}>
@@ -783,6 +834,48 @@ const EventList = () => {
 
           <button onClick={resetFilters} className="reset-btn">Reset</button>
         </FilterTop>
+        <div className="tournament-list-heading">
+          <h2>
+            {/* <span className="material-symbols-outlined">
+              {showUpcoming ? 'calendar_month' : 'emoji_events'}
+            </span> */}
+            {showRetro
+              ? 'Retro Tournaments'
+              : showUpcoming
+                ? 'Upcoming Tournaments'
+                : 'Completed Tournaments'}
+          </h2>
+
+          <div className="tournament-list-actions">
+            {!showRetro && (
+              <div
+                className="tournament-format-filter"
+                role="group"
+                aria-label="Tournament format"
+              >
+                {[
+                  { label: 'All', value: '' },
+                  { label: 'Standard', value: 'standard' },
+                  { label: 'Expanded', value: 'expanded' }
+                ].map(({ label, value }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={formatFilter === value ? 'active' : ''}
+                    aria-pressed={formatFilter === value}
+                    onClick={() => setFormatFilter(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <span className="tournament-result-count">
+              {sortedFilteredEvents.length.toLocaleString()} events
+            </span>
+          </div>
+        </div>
         {planError && (
           <div className="event-plan-error">
             {planError}
@@ -792,7 +885,7 @@ const EventList = () => {
           <table className='upcoming-events-table'>
             <thead>
               <tr>
-                <th>Start Date</th>
+                <th>Date</th>
                 <th></th>
                 <th>Event</th>
                 {!showUpcoming && (

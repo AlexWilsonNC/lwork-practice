@@ -4494,7 +4494,7 @@ const EventPage = () => {
                                                             className={!showDayOneMeta && !showConversionRate ? 'active' : ''}
                                                             onClick={handleDayTwoClick}
                                                         >
-                                                            {label(2, true)}
+                                                            {label(2)}
                                                         </button>
 
                                                         {(
@@ -4570,8 +4570,8 @@ const EventPage = () => {
 
                                                 <p>
                                                     {showConversionRate
-                                                        ? `Conversion rate from ${label(1)} into ${label(2)}`
-                                                        : `Known decks from ${showDayOneMeta ? label(1) : label(2, true)}`}
+                                                        ? `from ${label(1)} into ${label(2)}`
+                                                        : `of decks from ${showDayOneMeta ? label(1) : label(2, true)}`}
                                                 </p>
                                             </div>
                                             {!hasChartData && (
