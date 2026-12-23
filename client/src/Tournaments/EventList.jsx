@@ -136,7 +136,7 @@ const UpcomingEvents = styled.div`
     theme.themeName === 'dark' ? '#30353f' : '#dce3e9'};
 
   --directory-border: ${({ theme }) =>
-    theme.themeName === 'dark' ? '#3c414a' : '#cbd3db'};(--directory-muted);
+    theme.themeName === 'dark' ? '#3c414a' : '#cbd3db'};
 
   --directory-input: ${({ theme }) =>
     theme.themeName === 'dark' ? '#2c3036' : '#f0f2f5'};
@@ -410,7 +410,7 @@ const EventList = () => {
   const [showModal, setShowModal] = useState(false);
   const [showOnlyWithResults, setShowOnlyWithResults] = useState(false);
   const plannerMenuRef = useRef(null);
-
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const getEventSeason = (event) => {
     return event.id?.split('_')?.[0] || '';
   };
@@ -756,7 +756,24 @@ const EventList = () => {
             </div>
           )}
         </div>
-        <FilterTop className='filters-top'>
+        <button
+          type="button"
+          className={`mobile-filter-toggle ${filtersOpen ? 'is-open' : ''}`}
+          onClick={() => setFiltersOpen(prev => !prev)}
+          aria-expanded={filtersOpen}
+          aria-controls="tournament-filters"
+        >
+          <span className="material-symbols-outlined">tune</span>
+          Filters
+          <span className="material-symbols-outlined filter-chevron">
+            {filtersOpen ? 'expand_less' : 'expand_more'}
+          </span>
+        </button>
+
+        <FilterTop
+          id="tournament-filters"
+          className={`filters-top ${filtersOpen ? 'filters-open' : ''}`}
+        >
           {!showRetro && (
             <div className='indiv-filter'>
               <p className='sort-events'>Event Type:</p>
