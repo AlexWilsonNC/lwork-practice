@@ -6,6 +6,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import DisplayPokemonSprites from '../Tournaments/pokemon-sprites';
 import { getCustomLabel } from '../Tournaments/pokemon-labels';
 import { flags, countryNames } from '../Tools/flags';
+import '../css/players.css';
 
 import regional25 from '../assets/event-logo/regionals-2025.png';
 import regionals from '../assets/event-logo/regionals-hd.png';
@@ -89,8 +90,31 @@ const playerRedirects = {
 };
 
 const PlayerProfileContainer = styled.div`
-  background: ${({ theme }) => theme.body};
+  background: var(--profile-body);
   color: ${({ theme }) => theme.text};
+  --profile-body: ${({ theme }) =>
+        theme.themeName === 'dark' ? theme.body : '#f7f8fa'};
+
+--profile-panel: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#303741' : '#ffffff'};
+
+--profile-row: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#303741' : '#ffffff'};
+
+--profile-border: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#414b58' : '#d3dce5'};
+
+--profile-accent: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#79c5ff' : '#1679c5'};
+
+--profile-muted: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#b6c4d3' : '#586777'};
+--profile-division-bg: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#414d5b' : '#d4dfe9'};
+
+--profile-division-text: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#c4d1df' : '#43566d'};
+
     &.center-error {
     display: flex;
     flex-direction: column;
@@ -166,15 +190,9 @@ const PlayerProfileContainer = styled.div`
     visibility: visible;
     opacity: 1;
 }
-     .day1btn, .day2btn, .conversbtn {
-    background-color: ${({ theme }) => theme.day1btn};
-  }
     .results-table td a:hover {
     color: #1290eb;
   }
-    .chart-button.active {
-    background-color: #1290eb;
-    }
     .flag-container {
         position: relative;
         display: inline-block;
@@ -206,13 +224,13 @@ const PlayerProfileContainer = styled.div`
         opacity: 0.6;
     }
     .accomplishments-card {
-        background: ${({ theme }) => theme.themeName === 'dark' ? '#181a1f' : '#f5f8fc'};
-        border: 1px solid ${({ theme }) => theme.themeName === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'};
-    }
+    background: var(--profile-panel);
+    border: 1px solid var(--profile-border);
+}
     .accomplishments-table td {
         text-align: center;
         padding: 13px 10px;
-        background: ${({ theme }) => theme.themeName === 'dark' ? '#22252b' : '#fff'};
+        background: var(--profile-body);
     }
     .division-filter-buttons button {
         background: ${({ theme }) => theme.themeName === 'dark' ? '#22252b' : '#fff'};
@@ -231,7 +249,6 @@ const PlayerProfileContainer = styled.div`
 .accomplishment-clickable:hover {
     background-color: rgb(177, 18, 235);
     transform: scale(1.1);
-    border-radius: 50%;
 }
 
 .accomplishment-clickable.selected-accomplishment {
@@ -313,44 +330,34 @@ const PlayerProfileContainer = styled.div`
     }
 } 
 .player-event-filter {
-    background: ${({ theme }) => theme.day1btn};
-    color: #FFF;
-    border: none;
-    border-radius: 2px;
-    padding: 6.5px 10px;
+    background: var(--profile-panel);
+    color: ${({ theme }) => theme.text};
+    border: 1px solid var(--profile-border);
+    border-radius: 6px;
+    padding: 0 12px;
+    height: 36px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     box-sizing: border-box;
-    align-self: stretch;
 }
-
 @media screen and (max-width: 1115px) {
     .player-event-filter {
         font-size: 13px;
     }
 }
-
 @media screen and (max-width: 600px) {
     .player-event-filter {
         font-size: 11px;
     }
 }
-
 .player-event-filter:focus {
     outline: 1px solid #1290eb;
 }
-
 .player-event-filter option {
     background: ${({ theme }) => theme.body};
     color: ${({ theme }) => theme.text};
-}
-
-.sort-buttons {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 5px;
 }
 `;
 const getCountryName = (code) => {
@@ -506,7 +513,7 @@ const getPlacementSuffix = (placement) => {
     return (
         <span>
             {placement}
-            <span className="small-suffix">{suffix}</span>
+            <span className="small-suffix">{suffix}{' '}</span>
         </span>
     );
 };
@@ -593,9 +600,9 @@ const PlayerProfile = () => {
     }
 
     console.log(
-    'Events missing dates:',
-    player.results.filter(result => !result.eventDate)
-);
+        'Events missing dates:',
+        player.results.filter(result => !result.eventDate)
+    );
 
     const sortedResults = [...player.results].sort((a, b) => {
         if (sortCriteria === 'date') {
@@ -782,7 +789,7 @@ const PlayerProfile = () => {
     };
 
     return (
-        <PlayerProfileContainer theme={theme} className='center-me'>
+        <PlayerProfileContainer theme={theme} className='player-profile-page'>
             <Helmet>
                 <title>{formatName(player.name)}</title>
                 <meta
@@ -837,7 +844,7 @@ const PlayerProfile = () => {
                 </div> */}
                 <div className="accomplishments-card">
                     <div className="accomplishments-header">
-                        <div className='bts-in'>
+                        <div className='player-profile-identity'>
                             <div className="flag-container">
                                 <img
                                     className='flag-size'
@@ -921,6 +928,12 @@ const PlayerProfile = () => {
                         </tbody>
                     </table>
                 </div>
+                <div className="player-results-heading">
+                    <h2>Tournament Results</h2>
+                    <span>
+                        {filteredResults.length} recorded results
+                    </span>
+                </div>
                 <div className='sort-buttons player-sort-events-by-btns'>
                     <button
                         className={`chart-button day2btn ${sortCriteria === 'date' ? 'active' : ''}`}
@@ -989,11 +1002,13 @@ const PlayerProfile = () => {
                         {visibleResults.map((result, index) => (
                             <tr key={index}>
                                 <td>{formatDate(result.eventDate)}</td>
-                                <td className='center-content'>
-                                    <img src={logos[result.eventLogo]} className='event-type-logo3' alt="Event type" />
-                                    <Link className='white-link' to={`${getEventLink(result.eventId, result.eventName)}/${result.division}`}>
-                                        {result.eventName}
-                                    </Link>
+                                <td>
+                                    <div className='center-content'>
+                                        <img src={logos[result.eventLogo]} className='event-type-logo3' alt="Event type" />
+                                        <Link className='white-link' to={`${getEventLink(result.eventId, result.eventName)}/${result.division}`}>
+                                            {result.eventName}
+                                        </Link>
+                                    </div>
                                 </td>
                                 <td>
                                     {result.finalBoss ? (
@@ -1012,76 +1027,95 @@ const PlayerProfile = () => {
                                     ) : (
                                         getPlacementSuffix(result.placement)
                                     )}
-                                    <span className='divisionplacementopaque'>{getDivisionAbbreviation(result.division)}</span></td>
-                                <td className='player-deck-icons center-content player-profile-sprites'>
-                                    {(() => {
-                                        const sprite1 = result.sprite1 === 'blank' ? '' : result.sprite1;
-                                        const sprite2 = result.sprite2 || '';
-                                        const deckLabel = getCustomLabel(
-                                            result.eventId,
-                                            result.sprite1,
-                                            result.sprite2,
-                                            result.decklist
-                                        );
-
-                                        const isUnknownDeck =
-                                            deckLabel === 'blank-hyphen' ||
-                                            deckLabel === 'Unknown';
-
-                                        const deckUrl =
-                                            deckLabel && result.eventFormat && !isUnknownDeck
-                                                ? `/deck/${encodeURIComponent(deckLabel)}?format=${encodeURIComponent(result.eventFormat)}`
-                                                : null;
-
-                                        const SpriteContent = (
-                                            <>
-                                                {sprite1 && (
-                                                    <img
-                                                        className="sprite"
-                                                        src={`/assets/sprites/${sprite1}.png`}
-                                                        alt="sprite"
-                                                    />
-                                                )}
-
-                                                {sprite2 && sprite2 !== sprite1 && (
-                                                    <img
-                                                        className={sprite1 ? 'sprite second-sprite' : 'sprite'}
-                                                        src={`/assets/sprites/${sprite2}.png`}
-                                                        alt="sprite"
-                                                    />
-                                                )}
-
-                                                {deckLabel && !isUnknownDeck && (
-                                                    <div className="deck-tooltip">
-                                                        {deckLabel}
-                                                    </div>
-                                                )}
-                                            </>
-                                        );
-                                        if (isUnknownDeck) {
-                                            return (
-                                                <a className="deck-tooltip-container">
-                                                    {SpriteContent}
-                                                </a>
+                                    <span
+    className="placement-division-label"
+    title={{
+        masters: 'Masters',
+        seniors: 'Seniors',
+        juniors: 'Juniors',
+        professors: 'Professors',
+        olderSeniors: 'Older Seniors',
+        youngSeniors: 'Younger Seniors',
+        all: 'All Divisions'
+    }[result.division] || result.division}
+>
+    {getDivisionAbbreviation(result.division)
+        .replace(/[()]/g, '')
+        .trim()
+        .toUpperCase()}
+</span>
+                                    </td>
+                                <td>
+                                    <div className='player-deck-icons center-content player-profile-sprites'>
+                                        {(() => {
+                                            const sprite1 = result.sprite1 === 'blank' ? '' : result.sprite1;
+                                            const sprite2 = result.sprite2 || '';
+                                            const deckLabel = getCustomLabel(
+                                                result.eventId,
+                                                result.sprite1,
+                                                result.sprite2,
+                                                result.decklist
                                             );
-                                        }
 
-                                        return deckUrl ? (
-                                            <Link to={deckUrl} className="deck-tooltip-container">
-                                                {SpriteContent}
-                                            </Link>
-                                        ) : (
-                                            <div className="deck-tooltip-container">
-                                                {SpriteContent}
-                                            </div>
-                                        );
-                                    })()}
-                                    <Link
-                                        to={`/tournaments/${result.eventId}/${result.division}/${encodeURIComponent(player.name)}-${isSpecialEvent(player.name, player.flag, result.eventId)}`}
-                                        className={result.hasDecklist ? '' : 'no-decklist'}
-                                    >
-                                        <span className={`material-symbols-outlined ${result.hasDecklist ? '' : 'no-decklist'}`}>format_list_bulleted</span>
-                                    </Link>
+                                            const isUnknownDeck =
+                                                deckLabel === 'blank-hyphen' ||
+                                                deckLabel === 'Unknown';
+
+                                            const deckUrl =
+                                                deckLabel && result.eventFormat && !isUnknownDeck
+                                                    ? `/deck/${encodeURIComponent(deckLabel)}?format=${encodeURIComponent(result.eventFormat)}`
+                                                    : null;
+
+                                            const SpriteContent = (
+                                                <>
+                                                    {sprite1 && (
+                                                        <img
+                                                            className="sprite"
+                                                            src={`/assets/sprites/${sprite1}.png`}
+                                                            alt="sprite"
+                                                        />
+                                                    )}
+
+                                                    {sprite2 && sprite2 !== sprite1 && (
+                                                        <img
+                                                            className={sprite1 ? 'sprite second-sprite' : 'sprite'}
+                                                            src={`/assets/sprites/${sprite2}.png`}
+                                                            alt="sprite"
+                                                        />
+                                                    )}
+
+                                                    {deckLabel && !isUnknownDeck && (
+                                                        <div className="deck-tooltip">
+                                                            {deckLabel}
+                                                        </div>
+                                                    )}
+                                                </>
+                                            );
+                                            if (isUnknownDeck) {
+                                                return (
+                                                    <a className="deck-tooltip-container">
+                                                        {SpriteContent}
+                                                    </a>
+                                                );
+                                            }
+
+                                            return deckUrl ? (
+                                                <Link to={deckUrl} className="deck-tooltip-container">
+                                                    {SpriteContent}
+                                                </Link>
+                                            ) : (
+                                                <div className="deck-tooltip-container">
+                                                    {SpriteContent}
+                                                </div>
+                                            );
+                                        })()}
+                                        <Link
+                                            to={`/tournaments/${result.eventId}/${result.division}/${encodeURIComponent(player.name)}-${isSpecialEvent(player.name, player.flag, result.eventId)}`}
+                                            className={result.hasDecklist ? '' : 'no-decklist'}
+                                        >
+                                            <span className={`material-symbols-outlined ${result.hasDecklist ? '' : 'no-decklist'}`}>format_list_bulleted</span>
+                                        </Link>
+                                    </div>
                                 </td>
                             </tr>
                         ))}

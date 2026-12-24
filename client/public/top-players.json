@@ -1,0 +1,152 @@
+[
+  {
+    "id": "rahul-reddy-US",
+    "name": "Rahul Reddy",
+    "flag": "US",
+    "resultsCount": 93
+  },
+  {
+    "id": "azul-garcia-griego-US",
+    "name": "Azul Garcia Griego",
+    "flag": "US",
+    "resultsCount": 87
+  },
+  {
+    "id": "brent-tonisson-AU",
+    "name": "Brent Tonisson",
+    "flag": "AU",
+    "resultsCount": 87
+  },
+  {
+    "id": "tord-reklev-NO",
+    "name": "Tord Reklev",
+    "flag": "NO",
+    "resultsCount": 86
+  },
+  {
+    "id": "jon-eng-US",
+    "name": "Jon Eng",
+    "flag": "US",
+    "resultsCount": 82
+  },
+  {
+    "id": "caleb-gedemer-US",
+    "name": "Caleb Gedemer",
+    "flag": "US",
+    "resultsCount": 81
+  },
+  {
+    "id": "alex-schemanske-US",
+    "name": "Alex Schemanske",
+    "flag": "US",
+    "resultsCount": 79
+  },
+  {
+    "id": "gustavo-wada-BR",
+    "name": "Gustavo Wada",
+    "flag": "BR",
+    "resultsCount": 79
+  },
+  {
+    "id": "grant-manley-US",
+    "name": "Grant Manley",
+    "flag": "US",
+    "resultsCount": 76
+  },
+  {
+    "id": "stephane-ivanoff-FR",
+    "name": "Stéphane Ivanoff",
+    "flag": "FR",
+    "resultsCount": 73
+  },
+  {
+    "id": "gabriel-smart-US",
+    "name": "Gabriel Smart",
+    "flag": "US",
+    "resultsCount": 71
+  },
+  {
+    "id": "calvin-connor-US",
+    "name": "Calvin Connor",
+    "flag": "US",
+    "resultsCount": 68
+  },
+  {
+    "id": "michael-pramawat-US",
+    "name": "Michael Pramawat",
+    "flag": "US",
+    "resultsCount": 67
+  },
+  {
+    "id": "ian-robb-US",
+    "name": "Ian Robb",
+    "flag": "US",
+    "resultsCount": 65
+  },
+  {
+    "id": "diego-cassiraga-AR",
+    "name": "Diego Cassiraga",
+    "flag": "AR",
+    "resultsCount": 63
+  },
+  {
+    "id": "zach-lesage-CA",
+    "name": "Zach Lesage",
+    "flag": "CA",
+    "resultsCount": 58
+  },
+  {
+    "id": "lucas-xing-CA",
+    "name": "Lucas Xing",
+    "flag": "CA",
+    "resultsCount": 57
+  },
+  {
+    "id": "jose-marrero-US",
+    "name": "Jose Marrero",
+    "flag": "US",
+    "resultsCount": 56
+  },
+  {
+    "id": "grant-shen-US",
+    "name": "Grant Shen",
+    "flag": "US",
+    "resultsCount": 55
+  },
+  {
+    "id": "alessandro-cremascoli-IT",
+    "name": "Alessandro Cremascoli",
+    "flag": "IT",
+    "resultsCount": 54
+  },
+  {
+    "id": "isaiah-bradner-US",
+    "name": "Isaiah Bradner",
+    "flag": "US",
+    "resultsCount": 54
+  },
+  {
+    "id": "rowan-stavenow-CA",
+    "name": "Rowan Stavenow",
+    "flag": "CA",
+    "resultsCount": 54
+  },
+  {
+    "id": "daniel-altavilla-US",
+    "name": "Daniel Altavilla",
+    "flag": "US",
+    "resultsCount": 53
+  },
+  {
+    "id": "regan-retzloff-US",
+    "name": "Regan Retzloff",
+    "flag": "US",
+    "resultsCount": 52
+  },
+  {
+    "id": "fabrizio-inga-silva-PE",
+    "name": "Fabrizio Inga Silva",
+    "flag": "PE",
+    "resultsCount": 51
+  }
+]

@@ -3,85 +3,85 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { useTheme } from '../contexts/ThemeContext';
-import '../css/players.css';
-import { flags, countryNames, regions, playerCountryDropdown } from '../Tools/flags';
+import '../css/player-directory.css';
+import {
+    flags,
+    countryNames,
+    regions,
+    playerCountryDropdown
+} from '../Tools/flags';
 
 const PlayerListContainer = styled.div`
-  background: ${({ theme }) => theme.body};
-  color: ${({ theme }) => theme.text};
+    background: var(--players-body);
+    color: var(--players-text);
 
-    .filter-container {
-        display: flex;
-        justify-content: flex-end;
-        margin-bottom: 20px;
-        select {background: ${({ theme }) => theme.body};}
-        select {color: ${({ theme }) => theme.text};}
-        button {background: ${({ theme }) => theme.body};}
-        button {color: ${({ theme }) => theme.text};}
-    }
-    .search-input .searcheventsfield {
-        background: ${({ theme }) => theme.searchBg};
-        color: ${({ theme }) => theme.searchTxt};
-    }
-        .results-table td a:hover {
-    color: #1290eb;
-  }
-    .filter-container .sort-events {
-        color: ${({ theme }) => theme.text};
-    }
-    .results-table td a {
-      color: ${({ theme }) => theme.text};
-    }
-    .results-table td:nth-child(3) {
-        text-align: center;
-    }
-    .spinner {
-        border-left-color: ${({ theme }) => theme.spinner};
-    }
-    .flag-container {
-        position: relative;
-        display: inline-block;
-        text-align: center;
-        margin-top: 5px;
-    }
-    .flag-tooltip {
-        visibility: hidden;
-        background-color: #1290eb;
-        color: white;
-        text-align: center;
-        border-radius: 4px;
-        padding: 5px 10px;
-        font-size: 10px;
-        position: absolute;
-        z-index: 9999 !important;
-        bottom: 95%;
-        left: 35%;
-        transform: translateX(-50%);
-        white-space: nowrap;
-        display: block;
-    }
-    .flag-container:hover .flag-tooltip {
-        visibility: visible;
-        opacity: 1;
-    }
+    --players-body: ${({ theme }) =>
+        theme.themeName === 'dark' ? theme.body : '#f7f8fa'};
+
+    --players-text: ${({ theme }) =>
+        theme.themeName === 'dark' ? theme.text : '#24282e'};
+
+    --players-panel: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#303741' : '#e5eaf0'};
+
+    --players-card: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#303741' : '#ffffff'};
+
+    --players-border: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#414b58' : '#d3dce5'};
+
+    --players-input: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#343b45' : '#ffffff'};
+
+    --players-input-border: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#596777' : '#b9c8d6'};
+
+    --players-accent: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#79c5ff' : '#1679c5'};
+
+    --players-muted: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#b6c4d3' : '#586777'};
+
+    --players-row: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#303741' : '#e5eaf0'};
+
+    --players-hover: ${({ theme }) =>
+        theme.themeName === 'dark' ? '#394e63' : '#d7e8f7'};
+
+    --players-shadow: ${({ theme }) =>
+        theme.themeName === 'dark'
+            ? 'rgba(0, 0, 0, 0.15)'
+            : 'rgba(30, 55, 80, 0.07)'};
+
+    color-scheme: ${({ theme }) =>
+        theme.themeName === 'dark' ? 'dark' : 'light'};
 `;
+
 const getCountryName = (code) => {
     return countryNames[code] || 'Unknown';
 };
 
 const formatName = (name) => {
-    const lowercaseWords = ['de', 'of', 'the', 'van', 'der'];
-    const uppercaseWords = ['jw', 'aj', 'dj', 'bj', 'rj', 'cj', 'lj', 'jp', 'kc', 'mj', 'tj', 'cc', 'jj', 'jt', 'jz', 'pj', 'sj', 'pk', 'j.r.', 'ii', 'iii', 'iiii', 'o.s.', 'mk', 'jc'];
+    const lowercaseWords = [
+        'de', 'of', 'the', 'van', 'der'
+    ];
 
-    // Define the special case with capital "De"
+    const uppercaseWords = [
+        'jw', 'aj', 'dj', 'bj', 'rj', 'cj',
+        'lj', 'jp', 'kc', 'mj', 'tt', 'tj',
+        'cc', 'jj', 'jt', 'jz', 'pj', 'sj',
+        'pk', 'j.r.', 'ii', 'iii', 'iiii',
+        'o.s.', 'mk', 'jc'
+    ];
+
     const specialCases = {
         'de haes damien': 'De Haes Damien',
         'jamie depamphilis': 'Jamie DePamphilis',
         'der cherng lee': 'Der Cherng Lee',
     };
 
-    // Check for special case match
     const lowerCaseName = name.toLowerCase();
+
     if (specialCases[lowerCaseName]) {
         return specialCases[lowerCaseName];
     }
@@ -96,41 +96,160 @@ const formatName = (name) => {
                     part
                         .split("'")
                         .map(subPart => {
-                            if (lowercaseWords.includes(subPart.toLowerCase())) {
+                            if (
+                                lowercaseWords.includes(
+                                    subPart.toLowerCase()
+                                )
+                            ) {
                                 return subPart.toLowerCase();
-                            } else if (uppercaseWords.includes(subPart.toLowerCase())) {
-                                return subPart.toUpperCase();
-                            } else if (subPart.startsWith('mc')) {
-                                return subPart.charAt(0).toUpperCase() + 'c' + subPart.charAt(2).toUpperCase() + subPart.slice(3);
-                            } else {
-                                return subPart.charAt(0).toUpperCase() + subPart.slice(1);
                             }
+
+                            if (
+                                uppercaseWords.includes(
+                                    subPart.toLowerCase()
+                                )
+                            ) {
+                                return subPart.toUpperCase();
+                            }
+
+                            if (subPart.startsWith('mc')) {
+                                return (
+                                    subPart.charAt(0).toUpperCase() +
+                                    'c' +
+                                    subPart.charAt(2).toUpperCase() +
+                                    subPart.slice(3)
+                                );
+                            }
+
+                            return (
+                                subPart.charAt(0).toUpperCase() +
+                                subPart.slice(1)
+                            );
                         })
                         .join("'")
                 )
-                .join("-")
+                .join('-')
         )
         .join(' ');
 };
 
+const getResultsCount = (player) =>
+    player.resultsCount ?? player.results?.length ?? 0;
+
+const PlayerFlag = ({ flag }) => {
+    if (!flags[flag]) return null;
+
+    return (
+        <span className="pd-flag-container">
+            <img
+                className="pd-flag"
+                src={flags[flag]}
+                alt={getCountryName(flag)}
+            />
+
+            <span className="pd-flag-tooltip">
+                {getCountryName(flag)}
+            </span>
+        </span>
+    );
+};
+
 const Players = () => {
     const { theme } = useTheme();
+
     const [players, setPlayers] = useState([]);
+    const [topPlayers, setTopPlayers] = useState([]);
+
     const [sortOrder, setSortOrder] = useState('desc');
     const [sortType, setSortType] = useState('results');
+
     const [regionFilter, setRegionFilter] = useState('');
     const [countryFilter, setCountryFilter] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
-    const [loading, setLoading] = useState(false); // New state for loading
+
+    const [loading, setLoading] = useState(false);
+    const [topLoading, setTopLoading] = useState(true);
+
+    const [searchError, setSearchError] = useState('');
+    const [topError, setTopError] = useState('');
+
     const [page, setPage] = useState(1);
-    const [limit] = useState(200);
     const [totalPages, setTotalPages] = useState(1);
 
-    useEffect(() => {
-        const trimmedSearch = searchTerm.trim();
+    const [filtersOpen, setFiltersOpen] = useState(false);
 
-        // Don't auto-load all players on first page load
-        // Only fetch when user searches or picks a country
+    const limit = 50;
+    const trimmedSearch = searchTerm.trim();
+
+    const hasSearch = Boolean(
+        trimmedSearch || countryFilter
+    );
+
+    const isDefaultView =
+        !hasSearch &&
+        !regionFilter &&
+        sortType === 'results' &&
+        sortOrder === 'desc';
+
+    const hasActiveFilters =
+        Boolean(regionFilter || countryFilter) ||
+        sortType !== 'results' ||
+        sortOrder !== 'desc';
+
+    // Load the lightweight static leaderboard.
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const fetchTopPlayers = async () => {
+            try {
+                setTopLoading(true);
+                setTopError('');
+
+                const response = await fetch(
+                    '/top-players.json',
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to load top players');
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error('Invalid leaderboard data');
+                }
+
+                if (!controller.signal.aborted) {
+                    setTopPlayers(data);
+                }
+            } catch (error) {
+                if (
+                    error.name !== 'AbortError' &&
+                    !controller.signal.aborted
+                ) {
+                    setTopError(
+                        'The player leaderboard is currently unavailable.'
+                    );
+
+                    console.error(error);
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setTopLoading(false);
+                }
+            }
+        };
+
+        fetchTopPlayers();
+
+        return () => controller.abort();
+    }, []);
+
+    // Only query MongoDB when searching or selecting a country.
+    useEffect(() => {
+        setSearchError('');
+
         if (!trimmedSearch && !countryFilter) {
             setPlayers([]);
             setTotalPages(1);
@@ -138,8 +257,11 @@ const Players = () => {
             return;
         }
 
-        const fetchPlayers = async () => {
-            setLoading(true);
+        const controller = new AbortController();
+
+        setLoading(true);
+
+        const timeout = setTimeout(async () => {
             try {
                 const params = new URLSearchParams({
                     page: String(page),
@@ -150,72 +272,127 @@ const Players = () => {
                     country: countryFilter || ''
                 });
 
-                const response = await fetch(`/api/players?${params.toString()}`);
+                const response = await fetch(
+                    `/api/players?${params.toString()}`,
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to search players');
+                }
+
                 const json = await response.json();
 
-                const filteredData = (json.items || []).filter(player => player.name !== '--');
-                setPlayers(filteredData);
-                setTotalPages(json.totalPages || 1);
+                if (!controller.signal.aborted) {
+                    setPlayers(
+                        (json.items || []).filter(player =>
+                            player.name &&
+                            player.name.trim() !== '--'
+                        )
+                    );
+
+                    setTotalPages(json.totalPages || 1);
+                }
             } catch (error) {
-                console.error('Error fetching players:', error);
+                if (
+                    error.name !== 'AbortError' &&
+                    !controller.signal.aborted
+                ) {
+                    setSearchError(
+                        'Unable to load players. Please try again.'
+                    );
+
+                    setPlayers([]);
+                    setTotalPages(1);
+
+                    console.error(error);
+                }
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
+        }, trimmedSearch ? 350 : 0);
+
+        return () => {
+            clearTimeout(timeout);
+            controller.abort();
         };
+    }, [
+        page,
+        limit,
+        sortType,
+        sortOrder,
+        trimmedSearch,
+        countryFilter
+    ]);
 
-        fetchPlayers();
-    }, [page, limit, sortType, sortOrder, searchTerm, countryFilter]);
-    useEffect(() => {
-        setPage(1);
-    }, [sortType, sortOrder, countryFilter, searchTerm]);
+    const sortedCountryCodes = Object.keys(
+        playerCountryDropdown
+    )
+        .filter(countryCode =>
+            !regionFilter ||
+            regions[regionFilter]?.includes(countryCode)
+        )
+        .sort((a, b) =>
+            playerCountryDropdown[a].localeCompare(
+                playerCountryDropdown[b]
+            )
+        );
 
-    const toggleSortOrder = () => {
-        setSortOrder(prevOrder => (prevOrder === 'asc' ? 'desc' : 'asc'));
-    };
+    const displayedPlayers = hasSearch
+        ? players
+        : topPlayers;
 
-    const setSortByName = () => {
-        setSortType('name');
-        setSortOrder('asc');
-    };
-
-    const setSortByResults = () => {
-        setSortType('results');
-        setSortOrder('desc');
-    };
-
-    const filteredPlayers = players.filter(player => {
+    const filteredPlayers = displayedPlayers.filter(player => {
         const isRegionMatch = regionFilter
-            ? regions[regionFilter].includes(player.flag)
+            ? regions[regionFilter]?.includes(player.flag)
             : true;
-        const isCountryMatch = countryFilter ? player.flag === countryFilter : true;
-        const isSearchMatch = searchTerm ? player.name.toLowerCase().includes(searchTerm.toLowerCase()) : true;
-        return isRegionMatch && isCountryMatch && isSearchMatch;
+
+        const isCountryMatch = countryFilter
+            ? player.flag === countryFilter
+            : true;
+
+        const isSearchMatch = trimmedSearch
+            ? player.name
+                .toLowerCase()
+                .includes(trimmedSearch.toLowerCase())
+            : true;
+
+        return (
+            isRegionMatch &&
+            isCountryMatch &&
+            isSearchMatch
+        );
     });
 
     const sortedPlayers = [...filteredPlayers].sort((a, b) => {
         if (sortType === 'name') {
             return sortOrder === 'asc'
-                ? (a.name || '').localeCompare(b.name || '')
-                : (b.name || '').localeCompare(a.name || '');
-        } else {
-            const aCount = a.resultsCount ?? a.results?.length ?? 0;
-            const bCount = b.resultsCount ?? b.results?.length ?? 0;
-
-            return sortOrder === 'asc'
-                ? aCount - bCount
-                : bCount - aCount;
+                ? a.name.localeCompare(b.name)
+                : b.name.localeCompare(a.name);
         }
+
+        const difference =
+            getResultsCount(a) - getResultsCount(b);
+
+        return (
+            (sortOrder === 'asc' ? difference : -difference) ||
+            a.name.localeCompare(b.name) ||
+            a.id.localeCompare(b.id)
+        );
     });
 
-    const sortedCountryCodes = Object.keys(playerCountryDropdown).sort((a, b) => {
-        if (playerCountryDropdown[a] < playerCountryDropdown[b]) {
-            return -1;
-        }
-        if (playerCountryDropdown[a] > playerCountryDropdown[b]) {
-            return 1;
-        }
-        return 0;
-    });
+    const featuredPlayers = isDefaultView
+        ? sortedPlayers.slice(0, 3)
+        : [];
+
+    const tablePlayers = isDefaultView
+        ? sortedPlayers.slice(3)
+        : sortedPlayers;
+
+    const isLoading = hasSearch ? loading : topLoading;
+    const currentError = hasSearch ? searchError : topError;
 
     const resetFilters = () => {
         setRegionFilter('');
@@ -226,126 +403,482 @@ const Players = () => {
         setPage(1);
     };
 
+    const changeRegion = (value) => {
+        setRegionFilter(value);
+
+        if (
+            countryFilter &&
+            value &&
+            !regions[value]?.includes(countryFilter)
+        ) {
+            setCountryFilter('');
+        }
+
+        setPage(1);
+    };
+
+    const changeSort = (value) => {
+        const [type, order] = value.split('-');
+
+        setSortType(type);
+        setSortOrder(order);
+        setPage(1);
+    };
+
+    const changePage = (nextPage) => {
+        if (nextPage < 1 || nextPage > totalPages) {
+            return;
+        }
+
+        setPage(nextPage);
+    };
+
     return (
-        <PlayerListContainer theme={theme} className='center-me'>
+        <PlayerListContainer
+            theme={theme}
+            className="player-directory"
+        >
             <Helmet>
-                <title>Players</title>
+                <title>Players | PTCG Legends</title>
+
                 <meta
-                    name='description'
-                    content={`List of all players from all events documented on PTCG Legends across all eras.`}
+                    name="description"
+                    content="Explore competitive Pokémon TCG players, tournament results and career accomplishments from across all eras."
                 />
-                <meta property='og:title' Players />
+
                 <meta
-                    property='og:description'
-                    content={`List of all players from all events documented on PTCG Legends across all eras.`}
+                    property="og:title"
+                    content="Players | PTCG Legends"
                 />
-                {/* <meta property='og:image' content={eventData.thumbnail} /> */}
+
                 <meta
-                    property='og:url'
-                    content={`https://www.ptcglegends.com/players`}
+                    property="og:description"
+                    content="Search competitive Pokémon TCG players and explore their tournament histories."
                 />
-                <meta property='og:type' content='website' />
-                <meta name='author' content='PTCG Legends' />
-                <meta name='twitter:card' content='summary_large_image' />
-                <meta name='twitter:title' Players />
+
                 <meta
-                    name='twitter:description'
-                    content={`List of all players from all events documented on PTCG Legends across all eras.`}
+                    property="og:url"
+                    content="https://www.ptcglegends.com/players"
                 />
-                {/* <meta name='twitter:image' content={eventData.thumbnail} /> */}
+
+                <meta
+                    property="og:type"
+                    content="website"
+                />
+
+                <meta
+                    name="author"
+                    content="PTCG Legends"
+                />
+
+                <meta
+                    name="twitter:card"
+                    content="summary_large_image"
+                />
+
+                <meta
+                    name="twitter:title"
+                    content="Players | PTCG Legends"
+                />
             </Helmet>
-            <div className='player-results-container'>
-                <div className='completed-n-upcoming'>
-                    <div className='bts-in'>
-                        <a onClick={setSortByResults} className={`completed-btn ${sortType === 'results' ? 'active-evt-btn' : ''}`}>Sort by Results</a>
-                        <a onClick={setSortByName} className={`upcoming-btn ${sortType === 'name' ? 'active-evt-btn' : ''}`}>Sort by Name</a>
+
+            <main className="pd-container">
+
+                {/* Search section */}
+
+                <section className="pd-search-section">
+
+                    <div className="pd-eyebrow">
+                        Pokémon Trading Card Game
                     </div>
-                    <div className='search-input'>
-                        <span className="material-symbols-outlined">search</span>
+
+                    <h1>Find a Player</h1>
+
+                    <p className="pd-description">
+                        Explore competitive Pokémon TCG players,
+                        tournament results and career accomplishments
+                        from around the world.
+                    </p>
+
+                    <div className="pd-search-box">
+                        <span
+                            className="material-symbols-outlined"
+                            aria-hidden="true"
+                        >
+                            search
+                        </span>
+
                         <input
                             type="text"
-                            className='searcheventsfield'
-                            placeholder="Search players..."
+                            aria-label="Search players by name"
+                            placeholder="Search by player name..."
                             value={searchTerm}
-                            onChange={e => setSearchTerm(e.target.value)}
+                            onChange={e => {
+                                setSearchTerm(e.target.value);
+                                setPage(1);
+                            }}
                         />
+
+                        {searchTerm && (
+                            <button
+                                type="button"
+                                className="pd-clear-search"
+                                aria-label="Clear search"
+                                onClick={() => {
+                                    setSearchTerm('');
+                                    setPage(1);
+                                }}
+                            >
+                                <span className="material-symbols-outlined">
+                                    close
+                                </span>
+                            </button>
+                        )}
                     </div>
-                </div>
-                <div className='filter-container'>
-                    <div className='filters-top'>
-                        <div className='indiv-filter'>
-                            <p className='sort-events'>Region:</p>
-                            <select value={regionFilter} onChange={e => setRegionFilter(e.target.value)}>
-                                <option value="">All Regions</option>
-                                <option value="NA">North America</option>
-                                <option value="LA">Latin America</option>
-                                <option value="EU">Europe</option>
-                                <option value="OC">Oceania</option>
-                                <option value="AP">Asia-Pacific</option>
-                                <option value="MS">Middle East / South Africa</option>
-                            </select>
-                        </div>
-                        <div className='indiv-filter'>
-                            <p className='sort-events'>Country:</p>
-                            <select value={countryFilter} onChange={e => setCountryFilter(e.target.value)}>
-                                <option value="">All Countries</option>
-                                {sortedCountryCodes.map(countryCode => (
-                                    <option key={countryCode} value={countryCode}>{playerCountryDropdown[countryCode]}</option>
-                                ))}
-                            </select>
-                        </div>
-                        <div className='indiv-filter'>
-                            <p className='sort-events'>Order:</p>
-                            <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}>
-                                <option value="asc">Sort Ascending</option>
-                                <option value="desc">Sort Descending</option>
-                            </select>
-                        </div>
-                        <button onClick={resetFilters} className="reset-btn">Reset</button>
-                    </div>
-                </div>
-                {loading ? (
-                    <div className="spinner"></div>
-                ) : !searchTerm.trim() && !countryFilter ? (
-                    <p className="no-results-message center" style={{ margin: '25px 0' }}>Search for a player or choose a country.</p>
-                ) : (
-                    <table className='results-table'>
-                        <thead>
-                            <tr>
-                                <th></th>
-                                <th>Player</th>
-                                <th>Results</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {sortedPlayers.map((player, index) => (
-                                <tr key={player._id}>
-                                    <td>{(page - 1) * limit + index + 1}</td>
-                                    <td className="center-content">
-                                        <Link to={`/player/${player.id}`}>
-                                            {/* <img className='flag-size-players' src={flags[player.flag]} alt="flag" /> */}
-                                            <div className="flag-container">
-                                                <img
-                                                    className='flag-size-player'
-                                                    src={flags[player.flag]}
-                                                    alt="flag"
-                                                />
-                                                <div className="flag-tooltip">
-                                                    {getCountryName(player.flag)}
-                                                </div>
-                                            </div>
-                                            {formatName(player.name)}
-                                        </Link>
-                                    </td>
-                                    <td>
-                                        {player.resultsCount}
-                                    </td>
-                                </tr>
+
+                    {/* Mobile filter reveal */}
+
+                    <button
+                        type="button"
+                        className="pd-mobile-filters"
+                        aria-expanded={filtersOpen}
+                        aria-controls="pd-filters"
+                        onClick={() =>
+                            setFiltersOpen(prev => !prev)
+                        }
+                    >
+                        <span className="material-symbols-outlined">
+                            tune
+                        </span>
+
+                        Filters
+
+                        {hasActiveFilters && (
+                            <span className="pd-filter-dot" />
+                        )}
+
+                        <span className="material-symbols-outlined pd-filter-chevron">
+                            {filtersOpen
+                                ? 'expand_less'
+                                : 'expand_more'}
+                        </span>
+                    </button>
+
+                    {/* Compact filters */}
+
+                    <div
+                        id="pd-filters"
+                        className={`pd-filters ${
+                            filtersOpen ? 'pd-filters-open' : ''
+                        }`}
+                    >
+                        <select
+                            aria-label="Filter by region"
+                            value={regionFilter}
+                            onChange={e =>
+                                changeRegion(e.target.value)
+                            }
+                        >
+                            <option value="">All Regions</option>
+                            <option value="NA">North America</option>
+                            <option value="LA">Latin America</option>
+                            <option value="EU">Europe</option>
+                            <option value="OC">Oceania</option>
+                            <option value="AP">Asia-Pacific</option>
+                            <option value="MS">
+                                Middle East / South Africa
+                            </option>
+                        </select>
+
+                        <select
+                            aria-label="Filter by country"
+                            value={countryFilter}
+                            onChange={e => {
+                                setCountryFilter(e.target.value);
+                                setPage(1);
+                            }}
+                        >
+                            <option value="">All Countries</option>
+
+                            {sortedCountryCodes.map(countryCode => (
+                                <option
+                                    key={countryCode}
+                                    value={countryCode}
+                                >
+                                    {playerCountryDropdown[countryCode]}
+                                </option>
                             ))}
-                        </tbody>
-                    </table>
-                )}
-            </div>
+                        </select>
+
+                        <select
+                            aria-label="Sort players"
+                            value={`${sortType}-${sortOrder}`}
+                            onChange={e =>
+                                changeSort(e.target.value)
+                            }
+                        >
+                            <option value="results-desc">
+                                Most Results
+                            </option>
+
+                            <option value="results-asc">
+                                Fewest Results
+                            </option>
+
+                            <option value="name-asc">
+                                Name: A – Z
+                            </option>
+
+                            <option value="name-desc">
+                                Name: Z – A
+                            </option>
+                        </select>
+
+                        <button
+                            type="button"
+                            className="pd-reset-btn"
+                            onClick={resetFilters}
+                        >
+                            <span className="material-symbols-outlined">
+                                restart_alt
+                            </span>
+
+                            Reset
+                        </button>
+                    </div>
+                </section>
+
+                {/* Player results */}
+
+                <section className="pd-results-section">
+
+                    <div className="pd-results-heading">
+                        <div>
+                            <h2>
+                                {isDefaultView
+                                    ? 'Most Recorded Results'
+                                    : hasSearch
+                                        ? 'Player Search Results'
+                                        : 'Top Players'}
+                            </h2>
+
+                            <p>
+                                {isDefaultView
+                                    ? 'Across all documented tournaments and eras.'
+                                    : hasSearch
+                                        ? 'Select a player to explore their tournament history.'
+                                        : 'Showing players from the top 25 leaderboard.'}
+                            </p>
+                        </div>
+
+                        {!isLoading && !currentError && (
+                            <div className="pd-result-count">
+                                {isDefaultView
+                                    ? `Top ${sortedPlayers.length} players`
+                                    : `${sortedPlayers.length} players shown`}
+                            </div>
+                        )}
+                    </div>
+
+                    {regionFilter && (
+                        <p className="pd-filter-note">
+                            {hasSearch
+                                ? 'Region filtering applies to the current page of results.'
+                                : 'Region filtering applies to the top 25 leaderboard. Select a country to search the full database.'}
+                        </p>
+                    )}
+
+                    {isLoading ? (
+                        <div className="pd-loading">
+                            <div className="pd-spinner" />
+                            <span>Loading players...</span>
+                        </div>
+                    ) : currentError ? (
+                        <div className="pd-empty-state">
+                            <span className="material-symbols-outlined">
+                                error_outline
+                            </span>
+
+                            <h3>Unable to load players</h3>
+
+                            <p>{currentError}</p>
+                        </div>
+                    ) : sortedPlayers.length === 0 ? (
+                        <div className="pd-empty-state">
+                            <span className="material-symbols-outlined">
+                                person_search
+                            </span>
+
+                            <h3>No players found</h3>
+
+                            <p>
+                                Try a different name or adjust your filters.
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={resetFilters}
+                            >
+                                Reset filters
+                            </button>
+                        </div>
+                    ) : (
+                        <>
+                            {/* Featured top three */}
+
+                            {featuredPlayers.length > 0 && (
+                                <div className="pd-featured-grid">
+                                    {featuredPlayers.map((player, index) => (
+                                        <Link
+                                            key={player.id}
+                                            to={`/player/${player.id}`}
+                                            className={`pd-featured-card pd-rank-${index + 1}`}
+                                        >
+                                            <div className="pd-featured-top">
+                                                <span className="pd-featured-rank">
+                                                    <span>#</span>
+                                                    {index + 1}
+                                                </span>
+
+                                                <PlayerFlag flag={player.flag} />
+                                            </div>
+
+                                            <div className="pd-featured-name">
+                                                {formatName(player.name)}
+                                            </div>
+
+                                            <div className="pd-featured-country">
+                                                {getCountryName(player.flag)}
+                                            </div>
+
+                                            <div className="pd-featured-bottom">
+                                                <div className="pd-featured-stat">
+                                                    <strong>
+                                                        {getResultsCount(player)
+                                                            .toLocaleString('en-US')}
+                                                    </strong>
+
+                                                    <span>Recorded results</span>
+                                                </div>
+
+                                                <span className="material-symbols-outlined pd-featured-arrow">
+                                                    arrow_forward
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Player table */}
+
+                            {tablePlayers.length > 0 && (
+                                <table className="pd-player-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Player</th>
+                                            <th scope="col">Results</th>
+                                            <th
+                                                scope="col"
+                                                aria-label="View profile"
+                                            />
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {tablePlayers.map((player, index) => (
+                                            <tr key={player.id}>
+                                                <td className="pd-table-rank">
+                                                    {isDefaultView
+                                                        ? index + featuredPlayers.length + 1
+                                                        : (hasSearch
+                                                            ? (page - 1) * limit
+                                                            : 0) + index + 1}
+                                                </td>
+
+                                                <td>
+                                                    <Link
+                                                        to={`/player/${player.id}`}
+                                                        className="pd-player-link"
+                                                    >
+                                                        <PlayerFlag
+                                                            flag={player.flag}
+                                                        />
+
+                                                        <span>
+                                                            {formatName(player.name)}
+                                                        </span>
+                                                    </Link>
+                                                </td>
+
+                                                <td className="pd-table-count">
+                                                    {getResultsCount(player)
+                                                        .toLocaleString('en-US')}
+                                                </td>
+
+                                                <td>
+                                                    <Link
+                                                        to={`/player/${player.id}`}
+                                                        className="pd-profile-link"
+                                                        aria-label={`View ${formatName(player.name)}'s profile`}
+                                                    >
+                                                        <span className="material-symbols-outlined">
+                                                            chevron_right
+                                                        </span>
+                                                    </Link>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+                        </>
+                    )}
+
+                    {/* Search pagination */}
+
+                    {hasSearch &&
+                        !isLoading &&
+                        !currentError &&
+                        totalPages > 1 && (
+                            <div className="pd-pagination">
+                                <button
+                                    type="button"
+                                    disabled={page === 1}
+                                    onClick={() =>
+                                        changePage(page - 1)
+                                    }
+                                >
+                                    <span className="material-symbols-outlined">
+                                        chevron_left
+                                    </span>
+
+                                    Previous
+                                </button>
+
+                                <span>
+                                    Page {page} of {totalPages}
+                                </span>
+
+                                <button
+                                    type="button"
+                                    disabled={page >= totalPages}
+                                    onClick={() =>
+                                        changePage(page + 1)
+                                    }
+                                >
+                                    Next
+
+                                    <span className="material-symbols-outlined">
+                                        chevron_right
+                                    </span>
+                                </button>
+                            </div>
+                        )}
+                </section>
+
+            </main>
         </PlayerListContainer>
     );
 };

@@ -1,174 +1,317 @@
-.player-results-container {
-    width: 60%;
-    min-width: 60%;
-    margin-top: 10px;
+.player-profile-page {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 25px;
+    align-items: center;
+    min-height: 60vh;
+    box-sizing: border-box;
+    padding: 25px 20px;
 }
-.results-table {
+
+.player-results-container {
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    margin: 0 auto 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+.player-profile-page .results-table {
     width: 100%;
     margin-bottom: 25px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--profile-border);
+    border-radius: 8px;
 }
-.results-table th {
-    padding: 0 0 6px 0;
-    font-size: 14px;
+
+.player-profile-page .results-table th {
+    background: var(--profile-panel);
+    color: var(--profile-muted);
+    padding: 12px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--profile-border);
 }
-.divisionplacementopaque {
-    opacity: 0.5;
+
+.player-profile-page .results-table tbody tr {
+    background: var(--profile-body);
 }
+
+.player-profile-page .results-table tbody tr:nth-child(even) {
+    background: var(--profile-row);
+}
+
+.player-profile-page .results-table td {
+    border-bottom: 1px solid var(--profile-border);
+}
+
+.player-profile-page .results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.player-profile-page .results-table th:first-child {
+    border-top-left-radius: 7px;
+}
+
+.player-profile-page .results-table th:last-child {
+    border-top-right-radius: 7px;
+}
+
+.player-profile-page .results-table tr:last-child td:first-child {
+    border-bottom-left-radius: 7px;
+}
+
+.player-profile-page .results-table tr:last-child td:last-child {
+    border-bottom-right-radius: 7px;
+}
+
+.player-profile-page .placement-division-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 18px;
+    padding: 0 4px;
+    margin-left: 5px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: var(--profile-division-bg);
+    color: var(--profile-division-text);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
 .player-profile-sprites {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
 }
+
 .results-table th:nth-child(1),
 .results-table th:nth-child(4),
 .results-table th:nth-child(2) {
     text-align: start;
 }
+
 .results-table th:nth-child(2) {
     padding-left: 20px;
 }
+
 .results-table th:nth-child(1) {
     padding-left: 5px;
 }
+
 .results-table th:nth-child(3),
 .results-table td:nth-child(3) {
     text-align: start;
 }
-.player-results-container .sprite:nth-child(1) {
-    margin-left: 55px;
-}
+
 .player-results-container .results-table th:nth-child(3) {
     padding-right: 15px;
 }
+
 .results-table th:nth-child(4) {
     text-align: center;
 }
+
 .results-table td {
-    padding: 2px 5px;
-    height: 40px !important;
+    padding: 6px 10px;
+    height: 52px;
     text-align: start;
+    box-sizing: border-box;
+    vertical-align: middle;
 }
+
 .center-content {
     display: flex;
     align-items: center;
 }
-.center-content a {
+
+.player-profile-page .center-content {
+    min-width: 0;
+}
+
+.player-profile-page .center-content a {
     display: flex;
     align-items: center;
-    padding: 0 15px;
+    padding: 0 10px;
+    min-width: 0;
 }
+
+.player-profile-page .event-type-logo3 {
+    flex-shrink: 0;
+}
+
+.player-profile-page .player-deck-icons a {
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.player-profile-page .player-deck-icons {
+    gap: 8px;
+}
+
 .flag-size-player {
     width: 23px;
     height: auto;
     margin-right: 10px;
 }
-.bts-in img {
-    width: 27px;
+
+.player-profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.player-profile-identity .flag-container {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.player-profile-identity img {
+    width: 32px;
     height: auto;
-    padding-left: 15px;
+    display: block;
+    border-radius: 3px;
 }
-.bts-in h1 {
-    font-size: 24px;
-    padding: 10px 0;
-    color: #FFF;
+
+.player-profile-identity h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
 }
+
 .event-type-logo3 {
     width: 35px;
     height: auto;
     margin-right: 10px;
 }
-.sort-buttons {
+
+.player-profile-page .sort-buttons {
     display: flex;
     justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    margin-top: 15px;
+    margin: 14px 0 0;
     box-sizing: border-box;
 }
+
+.player-profile-page .sort-buttons button {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 6px;
+    border: 1px solid var(--profile-border);
+    background: var(--profile-panel);
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.player-profile-page .sort-buttons button.active {
+    background: #1290eb;
+    border-color: #1290eb;
+    color: #fff;
+}
+
+.player-profile-page .sort-buttons button:hover:not(.active) {
+    color: var(--profile-accent);
+}
+
 .playermayhavemore {
     margin: -10px 0 15px 0;
     font-size: 14px;
     opacity: 0.5;
 }
-.sort-buttons button {
-    background-color: #1290eb;
-    padding: 7px 10px;
-    border-radius: 2px;
-    border: none;
-    color:#fff;
-    margin-right: 10px;
-    font-size: 16px;
-    white-space: nowrap;
-    overflow: hidden;
-}
-.sort-buttons button:hover {
-    background-color: #4b4e50;
-    cursor: pointer;
-}
+
 .player-results-container .sprite {
     width: 50px;
     height: auto;
 }
-.meep .results-table th:nth-child(1),
-.meep .results-table td:nth-child(1) {
-    width: 30%;
-    padding-right: 50px;
+
+.player-profile-page .results-table th:nth-child(1),
+.player-profile-page .results-table td:nth-child(1) {
+    width: 22%;
     white-space: nowrap;
-    overflow: hidden;
 }
-.results-table td:nth-child(2),
-.results-table th:nth-child(2) {
-    width: 100%;
+
+.player-profile-page .results-table th:nth-child(2),
+.player-profile-page .results-table td:nth-child(2) {
+    width: 45%;
 }
-.results-table td:nth-child(3),
-.results-table th:nth-child(3) {
-    width: 10%;
+
+.player-profile-page .results-table th:nth-child(3),
+.player-profile-page .results-table td:nth-child(3) {
+    width: 13%;
+    white-space: nowrap;
 }
-/* .results-table td:nth-child(4),
-.results-table th:nth-child(4) {
-    width: 32%;
-} */
+
+.player-profile-page .results-table th:nth-child(4),
+.player-profile-page .results-table td:nth-child(4) {
+    width: 20%;
+}
+
 .small-text-info {
     font-size: 12px;
 }
+
 .center-error {
     height: 50vh;
 }
-/**/
+
 .accomplishments-card {
-    width: 96%;
-    margin-top: 15px;
-    padding: 22px;
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    width: 100%;
+    margin-top: 0;
+    padding: 24px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
+
 .accomplishments-header {
     display: flex;
     justify-content: space-between;
     gap: 16px;
     align-items: flex-start;
 }
+
 .division-filter {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 6px;
 }
+
 .division-filter span {
     font-size: 11px;
     opacity: 0.6;
     font-weight: 700;
     text-transform: uppercase;
 }
+
 .division-filter-buttons {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
     justify-content: flex-end;
 }
+
 .division-filter-buttons button {
     border: none;
     border-radius: 999px;
@@ -178,45 +321,59 @@
     font-weight: 700;
     min-width: 60px;
 }
+
 .division-filter-buttons button.active {
     background: #1290eb !important;
     color: #fff !important;
 }
+
 .accomplishments-header h2 {
     margin: 0;
     font-size: 24px;
 }
+
 .accomplishments-header p {
     margin: 4px 0 16px;
     opacity: 0.65;
     font-size: 14px;
 }
+
 .accomplishments-table {
     width: 100%;
     table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0 8px;
 }
+
 .accomplishments-table th {
     text-align: center;
     font-size: 12px;
     opacity: 0.7;
 }
+
+.accomplishment-label-short {
+    display: none;
+}
+
 .accomplishments-table th:first-child,
 .accomplishments-table td:first-child {
     /* text-align: left; */
     font-weight: 700;
 }
+
 .accomplishments-table td:first-child {
     border-radius: 12px 0 0 12px;
 }
+
 .accomplishments-table td:last-child {
     border-radius: 0 12px 12px 0;
 }
+
 .accomplishment-count {
     opacity: 0.35;
     font-weight: 700;
 }
+
 .accomplishment-count.has-count {
     opacity: 1;
     background: #1290eb;
@@ -224,6 +381,7 @@
     border-radius: 999px;
     padding: 4px 11px;
 }
+
 .show-results-btn {
     border: none;
     border-radius: 5px;
@@ -236,6 +394,7 @@
     text-align: center;
     width: 100%;
 }
+
 .show-700-only-acc {
     display: none;
     width: 100%;
@@ -245,278 +404,487 @@
     border-right: none;
     margin-top: -15px;
 }
+
 @media screen and (max-width: 1600px) {
     .player-results-container {
         width: 70%;
     }
 }
+
 @media screen and (min-width: 1000px) {
     .unknown-player-txt-wdth {
         width: 750px;
     }
 }
+
 @media screen and (max-width: 999px) {
     .unknown-player-txt-wdth {
         width: 70%;
     }
 }
-@media screen and (max-width: 600px) {
-    .unknown-player-txt-wdth {
-        width: 100%;
-    }
-}
+
 @media screen and (max-width: 1350px) {
     .player-results-container {
         width: 80%;
     }
+
     .playerprofilecontainer table {
         width: 90%;
     }
 }
+
 @media screen and (max-width: 1200px) {
     .player-results-container {
         width: 85%;
     }
-    .accomplishments-card {
-        width: 95%;
-    }
 }
+
 @media screen and (max-width: 1115px) {
     .sort-buttons button {
         font-size: 13px;
     }
+
     .bts-in h1 {
         font-size: 18px;
     }
+
     .accomplishments-header h2 {
         font-size: 18px;
     }
+
     .accomplishments-header p {
         font-size: 13px;
     }
+
     .show-results-btn {
         font-size: 12px;
         font-weight: 600;
     }
 }
+
 @media screen and (max-width: 1000px) {
     .center-error {
         height: 50vh;
         margin-bottom: 150px;
     }
 }
+
 @media screen and (max-width: 950px) {
     .player-results-container th {
         font-size: 12px;
     }
+
     .player-results-container td {
         font-size: 13px;
     }
+
     .flag-size-player {
         width: 20px;
     }
+
     .event-type-logo3 {
         width: 32px;
         margin-right: 0px;
     }
 }
+
+.player-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.player-results-heading h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.player-results-heading>span {
+    font-size: 13px;
+    color: var(--profile-muted);
+}
+
 @media screen and (max-width: 800px) {
-    .meep {
+    .player-profile-page {
+        padding: 20px 15px;
+    }
+
+    .player-profile-page .player-results-container {
         width: 100%;
     }
-    .results-table th:nth-child(1),
-    .results-table td:nth-child(1) {
-        padding-left: 15px;
+
+    .player-profile-page .accomplishments-card {
+        width: 100%;
+        padding: 18px;
+        border-radius: 10px;
     }
-    .sort-buttons {
-        margin-left: 15px;
+
+    .player-profile-page .results-table {
+        table-layout: fixed;
     }
-    .show-results-btn {
-        margin: -15px 5px 0 5px;
-        width: 98.75%;
+
+    .player-profile-page .results-table th,
+    .player-profile-page .results-table td {
+        padding: 8px 6px;
     }
-    .accomplishments-card {
-        border-radius: 0px;
-        padding-left: 10px;
+
+    .player-profile-page .results-table th:nth-child(1),
+    .player-profile-page .results-table td:nth-child(1) {
+        width: 20%;
+    }
+
+    .player-profile-page .results-table th:nth-child(2),
+    .player-profile-page .results-table td:nth-child(2) {
+        width: 38%;
+    }
+
+    .player-profile-page .results-table th:nth-child(3),
+    .player-profile-page .results-table td:nth-child(3) {
+        width: 17%;
+    }
+
+    .player-profile-page .results-table th:nth-child(4),
+    .player-profile-page .results-table td:nth-child(4) {
+        width: 25%;
+    }
+
+    .player-profile-page .event-type-logo3 {
+        width: 30px;
+        margin-right: 0;
+    }
+
+    .player-profile-page .center-content a {
+        padding: 0 5px;
+    }
+
+    .player-profile-page .results-table .white-link {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    .player-profile-page .player-deck-icons a {
+        padding: 0;
+    }
+
+    .player-profile-page .player-deck-icons {
+        gap: 5px;
+    }
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 38px;
+    }
+
+    .player-profile-page .sort-buttons {
+        margin: 14px 0 0;
+    }
+
+    .player-profile-page .show-results-btn {
+        width: 100%;
+        margin: -15px 0 0;
     }
 }
+
 @media screen and (max-width: 700px) {
-    .player-results-container {
+    .player-profile-page .accomplishments-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .player-profile-page .player-profile-identity {
         width: 100%;
     }
-    .filters-top {
-        margin-left: 25px;
+
+    .player-profile-page .player-profile-identity h1 {
+        font-size: 25px;
+        overflow-wrap: anywhere;
     }
-    .meep th {
-        font-size: 10px;
-    }
-    .meep td {
-        font-size: 11px;
-    }
-    .event-type-logo3 {
-        width: 30px;
-    }
-    .meep .results-table th:nth-child(1),
-    .meep .results-table td:nth-child(1) {
-        width: 30%;
-        padding-right: 0px;
-    }
-    .meep .results-table td:nth-child(2),
-    .meep .results-table th:nth-child(2) {
-        padding-right: 50px;
-    }
-    .show-results-btn {
-        width: 98.5%;
-    }
-    .accomplishment-count.has-count {
-        padding: 4px 8px;
-    }
-    .accomplishments-header {
-        flex-direction: column;
-    }
-    .division-filter {
+
+    .player-profile-page .division-filter {
         align-items: flex-start;
+        width: 100%;
     }
-    .division-filter span {font-size: 10px;}
-    .division-filter-buttons {
+
+    .player-profile-page .division-filter-buttons {
         justify-content: flex-start;
     }
-    .division-filter-buttons button {
-        font-size: 10px;
-        padding: 5px;
+
+    .player-profile-page .show-700-only-acc {
+        display: block;
+        margin: 0;
+        border: none;
+        border-bottom: 1px solid var(--profile-border);
     }
-    .show-700-only-acc {
-        display: flex;
-    }
-}
-@media screen and (max-width: 660px) {
-    .accomplishments-card {
-        margin-top: 0;
-    }
-}
-@media screen and (max-width: 600px) {
-    .meep th,
-    .meep td {
-        font-size: 10px !important;
-    }
-        .sort-buttons button {
-            font-size: 11px;
-        }
-    .bts-in h1 {
-        font-size: 16px;
-    }
-    .bts-in img {
-        width: 23px;
-    }
-    .player-results-container .sprite {
-        width: 44px;
-    }
-    .player-results-container .material-symbols-outlined {
-        font-size: 22px;
-    }
-    .playermayhavemore {
-        margin: -25px 0 15px 0;
+
+    .player-profile-page .results-table th {
         font-size: 10px;
     }
-    .show-results-btn {
-        width: 98.25%;
+
+    .player-profile-page .results-table td {
         font-size: 11px;
     }
-}
-@media screen and (max-width: 550px) {
-    .meep .results-table th:nth-child(1),
-    .meep .results-table td:nth-child(1) {
-        width: 30%;
-        padding-right: 0px;
+
+    .player-profile-page .accomplishments-table th {
+        font-size: 10px;
     }
-    .results-table td:nth-child(2),
-    .results-table th:nth-child(2) {
+
+    .player-profile-page .accomplishments-table td {
+        font-size: 12px;
+        padding: 12px 4px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .player-profile-page {
+        padding: 15px 10px;
+    }
+
+    .unknown-player-txt-wdth {
         width: 100%;
     }
-    .results-table td:nth-child(3),
-    .results-table th:nth-child(3) {
-        width: 10%;
+
+    .player-profile-page .placement-division-label {
+        min-width: 20px;
+        height: 15px;
+        padding: 0 3px;
+        margin-left: 3px;
+        font-size: 8px;
+        border-radius: 3px;
     }
-    .player-results-container .sprite:nth-child(1) {
-        margin-left: 0px;
+
+    .player-profile-page .accomplishments-card {
+        padding: 14px;
     }
-}
-@media screen and (max-width: 530px) {
-    .player-results-container th {
+
+    .player-profile-page .results-table th,
+    .player-profile-page .results-table td {
+        padding: 6px 4px;
+    }
+
+    .player-profile-page .results-table th {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .player-profile-page .results-table td {
         font-size: 10px;
     }
-    .player-results-container td {
-        font-size: 12px;
+
+    .player-profile-page .event-type-logo3 {
+        width: 26px;
     }
-    .flag-size-player {
-        width: 16px;
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 32px;
+    }
+
+    .player-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 20px;
+    }
+
+    .player-profile-page .sort-buttons button {
+        font-size: 11px;
+        padding: 0 10px;
+        height: 34px;
+    }
+
+    .player-profile-page .player-event-filter {
+        font-size: 11px;
+        padding: 0 10px;
+        height: 34px !important;
+    }
+
+    .player-profile-page .playermayhavemore {
+        font-size: 11px;
+        margin: -10px 0 10px;
+        text-align: center;
     }
 }
-@media screen and (max-width: 500px) {
-    .show-results-btn {
-        width: 98%;
-    }
-}
-@media screen and (max-width: 480px) {
-    .meep th {
-        font-size: 8px !important;
-    }
-    .meep td {
-        font-size: 9px !important;
-    }
-    .player-results-container .sprite {
-        width: 40px;
-    }
-    .player-results-container .material-symbols-outlined {
-        font-size: 18px;
-    }
-}
+
 @media screen and (max-width: 450px) {
-    .results-table th:nth-child(1),
-    .results-table td:nth-child(1) {
-        padding-left: 5px;
+    .player-profile-page {
+        padding: 12px 8px;
     }
-    .event-type-logo3 {
-        width: 25px;
+
+    .accomplishment-label-full {
+        display: none;
     }
-    .white-link {
-        padding-left: 5px !important;
+
+    .accomplishment-label-short {
+        display: inline;
     }
-}
-@media screen and (max-width: 430px) {
-    .player-results-container th {
-        font-size:8px;
+
+    .player-profile-page .placement-division-label {
+        min-width: 16px;
+        height: 13px;
+        padding: 0 2px;
+        margin-left: 2px;
+        font-size: 7px;
     }
-    .player-results-container td {
+
+    .player-profile-page .accomplishments-card {
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .player-profile-page .player-profile-identity {
+        gap: 8px;
+    }
+
+    .player-profile-page .player-profile-identity h1 {
+        font-size: 22px;
+    }
+
+    .player-profile-page .player-profile-identity img {
+        width: 26px;
+    }
+
+    .player-profile-page .division-filter-buttons {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        width: 100%;
+    }
+
+    .player-profile-page .division-filter-buttons button {
+        min-width: 0;
+        padding: 6px 3px;
+        font-size: 10px;
+    }
+
+    .player-profile-page .accomplishments-table {
+        border-spacing: 0 5px;
+    }
+
+    .player-profile-page .accomplishments-table th {
+        font-size: 8px;
+        padding: 0 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .player-profile-page .accomplishments-table td {
+        font-size: 10px;
+        padding: 10px 2px;
+    }
+
+    .player-profile-page .accomplishment-count.has-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        box-sizing: border-box;
+        border-radius: 50%;
+    }
+
+    .player-profile-page .player-results-heading {
+        margin-top: 22px;
+        gap: 6px;
+    }
+
+    .player-profile-page .player-results-heading h2 {
+        font-size: 17px;
+    }
+
+    .player-profile-page .player-results-heading>span {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .player-profile-page .sort-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5px;
+        margin-top: 10px;
+    }
+
+    .player-profile-page .sort-buttons button {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0 4px;
         font-size: 11px;
     }
-    .meep td:nth-child(1) {
-        font-size: 7px !important;
+
+    .player-profile-page .player-event-filter {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        font-size: 11px;
     }
-    .flag-size-player {
-        width: 14px;
+
+    .player-profile-page .results-table th {
+        font-size: 8px;
     }
-    .results-table td {
-        padding: 2px 0;
+
+    .player-profile-page .results-table td {
+        font-size: 9px;
+        padding: 5px 3px;
+        height: 46px;
     }
-    .meep .results-table td:nth-child(2),
-    .meep .results-table th:nth-child(2) {
-        padding-right: 0px;
+
+    .player-profile-page .event-type-logo3 {
+        width: 20px;
     }
-    .accomplishments-table td:nth-child(1) {
-        font-size: 8px !important;
+
+    .player-profile-page .results-table .white-link {
+        padding: 0 0 0 4px;
     }
-    .show-results-btn {
-        width: 97.25%;
+
+    .player-profile-page .player-deck-icons {
+        gap: 2px;
     }
-    .player-sort-events-by-btns button {
-        font-size: 10px;
-        margin-left: -10px;
-        padding: 5px 7px;
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 24px;
     }
-    .player-event-filter {
-        font-size: 10px !important;
-        padding: 4px 7px !important;
-        margin-left: -10px;
+
+    .player-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 16px;
+    }
+
+    .player-profile-page .small-suffix {
+        font-size: 7px;
+    }
+
+    .player-profile-page .show-results-btn {
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    .player-profile-page .results-table th,
+    .player-profile-page .results-table td {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .player-profile-page .results-table td:nth-child(1) {
+        font-size: 8px;
+    }
+
+    .player-profile-page .results-table th:nth-child(3) {
+        font-size: 7px;
+    }
+
+    .player-profile-page .event-type-logo3 {
+        width: 18px;
+    }
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 21px;
+    }
+
+    .player-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 14px;
+    }
+
+    .player-profile-page .player-results-heading h2 {
+        font-size: 16px;
     }
 }
