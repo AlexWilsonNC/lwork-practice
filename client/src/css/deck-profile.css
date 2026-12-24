@@ -1,0 +1,517 @@
+.deck-profile-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.deck-profile-page .player-results-container {
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 0 40px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.deck-profile-page .completed-n-upcoming {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+}
+
+.deck-profile-page .bts-in {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.deck-profile-page .bts-in h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    color: var(--dp-text);
+}
+
+.deck-profile-page .search-input {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 280px;
+    max-width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    margin: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--dp-border);
+    border-radius: 7px;
+    background: var(--dp-input);
+}
+
+.deck-profile-page .search-input .material-symbols-outlined {
+    font-size: 21px;
+    color: var(--dp-accent);
+    margin: 0;
+}
+
+.deck-profile-page .search-input .searcheventsfield {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dp-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.deck-profile-page .searcheventsfield::placeholder {
+    color: var(--dp-muted);
+    opacity: 1;
+}
+
+.deck-profile-page .search-input:focus-within {
+    border-color: #1290eb;
+}
+
+.deck-profile-page .filter-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.deck-profile-page .filters-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.deck-profile-page .indiv-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+}
+
+.deck-profile-page .sort-events {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--dp-muted);
+    margin: 0;
+    opacity: 1;
+}
+
+.deck-profile-page .indiv-filter select,
+.deck-profile-page .reset-btn {
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--dp-border);
+    border-radius: 6px;
+    background: var(--dp-input);
+    color: var(--dp-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.deck-profile-page .indiv-filter select {
+    min-width: 145px;
+}
+
+.deck-profile-page .reset-btn:hover,
+.deck-profile-page .indiv-filter select:hover {
+    border-color: var(--dp-accent);
+}
+
+.deck-profile-page .deck-profile-table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--dp-border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0;
+    height: auto;
+}
+
+.deck-profile-page .deck-profile-table thead th {
+    background: var(--dp-header);
+    color: var(--dp-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 13px 12px !important;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.deck-profile-page .deck-profile-table tbody td {
+    height: 52px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--dp-border);
+}
+
+.deck-profile-page .deck-profile-table tbody tr {
+    background: var(--dp-body);
+}
+
+.deck-profile-page .deck-profile-table tbody tr:nth-child(even) {
+    background: var(--dp-row);
+}
+
+.deck-profile-page .deck-profile-table tbody tr:hover {
+    background: var(--dp-hover);
+}
+
+.deck-profile-page .deck-profile-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Column widths */
+
+.deck-profile-page .deck-profile-table th:nth-child(1),
+.deck-profile-page .deck-profile-table td:nth-child(1):not([colspan]) {
+    width: 15%;
+    text-align: left;
+}
+
+.deck-profile-page .deck-profile-table th:nth-child(2),
+.deck-profile-page .deck-profile-table td:nth-child(2) {
+    width: 45%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.deck-profile-page .deck-profile-table th:nth-child(3),
+.deck-profile-page .deck-profile-table td:nth-child(3) {
+    width: 20%;
+    text-align: center;
+}
+
+.deck-profile-page .deck-profile-table th:nth-child(4),
+.deck-profile-page .deck-profile-table td:nth-child(4) {
+    width: 20%;
+    text-align: center;
+}
+
+.deck-profile-page .deck-profile-table td a {
+    color: var(--dp-text);
+    text-decoration: none;
+}
+
+.deck-profile-page .deck-profile-table td a:hover {
+    color: var(--dp-accent);
+}
+
+.deck-profile-page .deck-profile-table .grey {
+    color: var(--dp-muted);
+}
+
+.deck-profile-page .deck-profile-table .sup {
+    font-size: 0.7em;
+}
+
+.deck-profile-page .deck-profile-table td.paddingfive {
+    width: auto;
+    height: auto !important;
+    padding: 10px 12px !important;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    border: none;
+}
+
+.deck-profile-page .event-separator-content {
+    display: block;
+    color: white !important;
+    text-decoration: none;
+}
+
+.deck-profile-page .event-separator-content:hover {
+    text-decoration: underline;
+}
+
+.deck-profile-page .deck-profile-table td.player-deck-icons {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.deck-profile-page .deck-profile-sprites {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    vertical-align: middle;
+    width: auto;
+    margin: 0;
+}
+
+.deck-profile-page .player-profile-sprites .sprite {
+    width: 50px !important;
+    height: auto;
+    object-fit: contain;
+}
+
+.deck-profile-page .movesecondspritedecks {
+    margin-left: -20px;
+}
+
+.deck-profile-page .player-deck-icons > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.deck-profile-page .player-deck-icons .material-symbols-outlined {
+    font-size: 22px;
+    color: var(--dp-text);
+    opacity: 1;
+}
+
+.deck-profile-page .player-deck-icons > a:hover .material-symbols-outlined {
+    color: var(--dp-accent);
+}
+
+.deck-profile-page .player-deck-icons .no-decklist {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.deck-profile-page .deck-profile-table td.dp-expand-cell {
+    width: auto;
+    height: 40px;
+    padding: 8px;
+    background: var(--dp-panel);
+    text-align: center;
+}
+
+.deck-profile-page .dp-expand-cell .showmoreversions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--dp-accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.deck-profile-page .dp-expand-cell .showmoreversions:hover {
+    text-decoration: underline;
+}
+
+.deck-profile-page .dp-expand-cell .material-symbols-outlined {
+    font-size: 18px;
+}
+
+@media screen and (max-width: 750px) {
+    .deck-profile-page .player-results-container {
+        width: calc(100% - 24px);
+        padding-top: 24px;
+    }
+
+    .deck-profile-page .bts-in h1 {
+        font-size: 26px;
+    }
+
+    .deck-profile-page .deck-profile-table tbody td {
+        font-size: 12px;
+        padding: 7px 8px;
+        height: 46px;
+    }
+
+    .deck-profile-page .deck-profile-table thead th {
+        padding: 11px 8px !important;
+        font-size: 10px;
+    }
+
+    .deck-profile-page .player-profile-sprites .sprite {
+        width: 42px !important;
+    }
+
+    .deck-profile-page .movesecondspritedecks {
+        margin-left: -17px;
+    }
+
+    .deck-profile-page .player-deck-icons > a {
+        margin-left: 4px;
+    }
+
+    .deck-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 19px;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(2),
+    .deck-profile-page .deck-profile-table td:nth-child(2) {
+        width: 40%;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(4),
+    .deck-profile-page .deck-profile-table td:nth-child(4) {
+        width: 25%;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .deck-profile-page .player-results-container {
+        width: calc(100% - 16px);
+        padding: 20px 0 30px;
+    }
+
+    .deck-profile-page .completed-n-upcoming {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .deck-profile-page .bts-in h1 {
+        font-size: 24px;
+    }
+
+    .deck-profile-page .search-input {
+        width: 100%;
+    }
+
+    .deck-profile-page .filters-top {
+        width: 100%;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .deck-profile-page .indiv-filter {
+        flex: 1 1 0;
+    }
+
+    .deck-profile-page .indiv-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .deck-profile-page .indiv-filter select,
+    .deck-profile-page .reset-btn {
+        font-size: 11px;
+        padding: 0 7px;
+        height: 34px;
+    }
+
+    .deck-profile-page .deck-profile-table tbody td {
+        font-size: 11px;
+        padding: 6px 5px;
+        height: 44px;
+    }
+
+    .deck-profile-page .deck-profile-table thead th {
+        font-size: 9px;
+        padding: 10px 5px !important;
+        letter-spacing: 0;
+    }
+
+    .deck-profile-page .deck-profile-table td.paddingfive {
+        font-size: 11px;
+        padding: 8px !important;
+    }
+
+    .deck-profile-page .player-profile-sprites .sprite {
+        width: 36px !important;
+    }
+
+    .deck-profile-page .movesecondspritedecks {
+        margin-left: -15px;
+    }
+
+    .deck-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+    .deck-profile-page .player-deck-icons > a {
+        margin-left: 2px;
+    }
+
+    .deck-profile-page .dp-expand-cell .showmoreversions {
+        font-size: 10px;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(1),
+    .deck-profile-page .deck-profile-table td:nth-child(1):not([colspan]) {
+        width: 14%;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(2),
+    .deck-profile-page .deck-profile-table td:nth-child(2) {
+        width: 38%;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(3),
+    .deck-profile-page .deck-profile-table td:nth-child(3) {
+        width: 21%;
+    }
+
+    .deck-profile-page .deck-profile-table th:nth-child(4),
+    .deck-profile-page .deck-profile-table td:nth-child(4) {
+        width: 27%;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .deck-profile-page .bts-in h1 {
+        font-size: 22px;
+    }
+
+    .deck-profile-page .deck-profile-table tbody td {
+        font-size: 10px;
+        padding: 5px 3px;
+    }
+
+    .deck-profile-page .deck-profile-table thead th {
+        font-size: 8px;
+        padding: 9px 3px !important;
+    }
+
+    .deck-profile-page .player-profile-sprites .sprite {
+        width: 30px !important;
+    }
+
+    .deck-profile-page .movesecondspritedecks {
+        margin-left: -12px;
+    }
+
+    .deck-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 15px;
+    }
+
+    .deck-profile-page .deck-profile-table td.paddingfive {
+        font-size: 10px;
+    }
+}

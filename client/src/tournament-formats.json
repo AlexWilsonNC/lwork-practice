@@ -1,0 +1,725 @@
+{
+    "formatOrder": [
+        "TEF-DLR",
+        "TEF-30C",
+        "TEF-PBL",
+        "TEF-CRI",
+        "TEF-POR",
+        "SVI-ASC",
+        "SVI-PFL",
+        "SVI-MEG",
+        "SVI-BLK",
+        "SVI-DRI",
+        "SVI-JTG",
+        "BRS-PRE",
+        "BRS-SSP",
+        "BRS-SCR",
+        "BRS-SFA",
+        "BS-FO",
+        "BRS-TWM",
+        "NXD-FLF",
+        "DP-UL",
+        "BRS-TEF",
+        "HL-HP",
+        "BST-PAF",
+        "BST-PAR",
+        "BST-MEW",
+        "BST-OBF",
+        "BST-PAL",
+        "BST-SVI",
+        "SSH-CRZ",
+        "SSH-SIT",
+        "SSH-LOR",
+        "SSH-PGO",
+        "SSH-ASR",
+        "SSH-BRS",
+        "TEU-CRE",
+        "TEU-BST",
+        "TEU-VIV",
+        "TEU-DAA",
+        "UPR-RCL",
+        "UPR-SSH",
+        "BLW-SSH",
+        "UPR-CEC",
+        "BLW-CEC",
+        "BLW-HIF",
+        "UPR-HIF",
+        "UPR-UNM",
+        "SUM-UNB",
+        "SUM-TEU",
+        "BLW-TEU",
+        "SUM-LOT",
+        "BLW-LOT",
+        "SUM-CES",
+        "BLW-CES",
+        "BKT-CES",
+        "BKT-FLI",
+        "BLW-FLI",
+        "BKT-UPR",
+        "BLW-UPR",
+        "BKT-CIN",
+        "BLW-CIN",
+        "BKT-BUS",
+        "BLW-BUS",
+        "PRC-BUS",
+        "PRC-GRI",
+        "BLW-SUM",
+        "PRC-SUM",
+        "PRC-EVO",
+        "BLW-EVO",
+        "PRC-STS",
+        "BLW-STS",
+        "XY-STS",
+        "XY-FCO",
+        "XY-GEN",
+        "BCR-ROS",
+        "BCR-PRC",
+        "BLW-PLF",
+        "HS-DEX",
+        "HS-BLW",
+        "DP-RR",
+        "HP-MD",
+        "DX-DP",
+        "RS-EM",
+        "EX-HL",
+        "N1-LC",
+        "TR-LC",
+        "TR-N4",
+        "TR-N3",
+        "BS-N2",
+        "TR-N1",
+        "BS-G2",
+        "BS-TR"
+    ],
+    "seasons": [
+        {
+            "season": 2027,
+            "formats": [
+                {
+                    "value": "TEF-DLR",
+                    "label": "TEF-DLR"
+                },
+                {
+                    "value": "TEF-30C",
+                    "label": "TEF-30C"
+                },
+                {
+                    "value": "TEF-PBL",
+                    "label": "TEF-PBL"
+                }
+            ]
+        },
+        {
+            "season": 2026,
+            "formats": [
+                {
+                    "value": "TEF-PBL",
+                    "label": "TEF-PBL"
+                },
+                {
+                    "value": "TEF-CRI",
+                    "label": "TEF-CRI"
+                },
+                {
+                    "value": "TEF-POR",
+                    "label": "TEF-POR"
+                },
+                {
+                    "value": "SVI-ASC",
+                    "label": "SVI-ASC"
+                },
+                {
+                    "value": "SVI-PFL",
+                    "label": "SVI-PFL"
+                },
+                {
+                    "value": "SVI-MEG",
+                    "label": "SVI-MEG"
+                },
+                {
+                    "value": "SVI-BLK",
+                    "label": "SVI-BLK"
+                }
+            ]
+        },
+        {
+            "season": 2025,
+            "formats": [
+                {
+                    "value": "SVI-BLK",
+                    "label": "SVI-BLK"
+                },
+                {
+                    "value": "SVI-DRI",
+                    "label": "SVI-DRI"
+                },
+                {
+                    "value": "SVI-JTG",
+                    "label": "SVI-JTG"
+                },
+                {
+                    "value": "BRS-PRE",
+                    "label": "BRS-PRE"
+                },
+                {
+                    "value": "BRS-SSP",
+                    "label": "BRS-SSP"
+                },
+                {
+                    "value": "BRS-SCR",
+                    "label": "BRS-SCR"
+                },
+                {
+                    "value": "BRS-SFA",
+                    "label": "BRS-SFA"
+                }
+            ]
+        },
+        {
+            "season": 2024,
+            "formats": [
+                {
+                    "value": "BRS-SFA",
+                    "label": "BRS-SFA"
+                },
+                {
+                    "value": "BS-FO",
+                    "label": "BS-FO"
+                },
+                {
+                    "value": "BRS-TWM",
+                    "label": "BRS-TWM"
+                },
+                {
+                    "value": "NXD-FLF",
+                    "label": "NXD-FLF"
+                },
+                {
+                    "value": "DP-UL",
+                    "label": "DP-UL"
+                },
+                {
+                    "value": "BRS-TEF",
+                    "label": "BRS-TEF"
+                },
+                {
+                    "value": "HL-HP",
+                    "label": "HL-HP"
+                },
+                {
+                    "value": "BST-PAF",
+                    "label": "BST-PAF"
+                },
+                {
+                    "value": "BST-PAR",
+                    "label": "BST-PAR"
+                },
+                {
+                    "value": "BST-MEW",
+                    "label": "BST-MEW"
+                },
+                {
+                    "value": "BST-OBF",
+                    "label": "BST-OBF"
+                }
+            ]
+        },
+        {
+            "season": 2023,
+            "formats": [
+                {
+                    "value": "BST-PAL",
+                    "label": "BST-PAL"
+                },
+                {
+                    "value": "BST-SVI",
+                    "label": "BST-SVI"
+                },
+                {
+                    "value": "SSH-CRZ",
+                    "label": "SSH-CRZ"
+                },
+                {
+                    "value": "SSH-SIT",
+                    "label": "SSH-SIT"
+                },
+                {
+                    "value": "SSH-LOR",
+                    "label": "SSH-LOR"
+                },
+                {
+                    "value": "SSH-PGO",
+                    "label": "SSH-PGO"
+                }
+            ]
+        },
+        {
+            "season": 2022,
+            "formats": [
+                {
+                    "value": "SSH-PGO",
+                    "label": "SSH-PGO"
+                },
+                {
+                    "value": "SSH-ASR",
+                    "label": "SSH-ASR"
+                },
+                {
+                    "value": "SSH-BRS",
+                    "label": "SSH-BRS"
+                }
+            ]
+        },
+        {
+            "season": 2021,
+            "formats": [
+                {
+                    "value": "TEU-CRE",
+                    "label": "TEU-CRE"
+                },
+                {
+                    "value": "TEU-BST",
+                    "label": "TEU-BST"
+                },
+                {
+                    "value": "TEU-VIV",
+                    "label": "TEU-VIV"
+                },
+                {
+                    "value": "TEU-DAA",
+                    "label": "TEU-DAA"
+                }
+            ]
+        },
+        {
+            "season": 2020,
+            "formats": [
+                {
+                    "value": "UPR-RCL",
+                    "label": "UPR-RCL"
+                },
+                {
+                    "value": "UPR-SSH",
+                    "label": "UPR-SSH"
+                },
+                {
+                    "value": "BLW-SSH",
+                    "label": "BLW-SSH"
+                },
+                {
+                    "value": "UPR-CEC",
+                    "label": "UPR-CEC"
+                },
+                {
+                    "value": "BLW-CEC",
+                    "label": "BLW-CEC"
+                },
+                {
+                    "value": "BLW-HIF",
+                    "label": "BLW-HIF"
+                },
+                {
+                    "value": "UPR-HIF",
+                    "label": "UPR-HIF"
+                },
+                {
+                    "value": "UPR-UNM",
+                    "label": "UPR-UNM"
+                }
+            ]
+        },
+        {
+            "season": 2019,
+            "formats": [
+                {
+                    "value": "UPR-UNM",
+                    "label": "UPR-UNM"
+                },
+                {
+                    "value": "SUM-UNB",
+                    "label": "SUM-UNB"
+                },
+                {
+                    "value": "SUM-TEU",
+                    "label": "SUM-TEU"
+                },
+                {
+                    "value": "BLW-TEU",
+                    "label": "BLW-TEU"
+                },
+                {
+                    "value": "SUM-LOT",
+                    "label": "SUM-LOT"
+                },
+                {
+                    "value": "BLW-LOT",
+                    "label": "BLW-LOT"
+                },
+                {
+                    "value": "SUM-CES",
+                    "label": "SUM-CES"
+                },
+                {
+                    "value": "BLW-CES",
+                    "label": "BLW-CES"
+                }
+            ]
+        },
+        {
+            "season": 2018,
+            "formats": [
+                {
+                    "value": "BKT-CES",
+                    "label": "BKT-CES"
+                },
+                {
+                    "value": "BKT-FLI",
+                    "label": "BKT-FLI"
+                },
+                {
+                    "value": "BLW-FLI",
+                    "label": "BLW-FLI"
+                },
+                {
+                    "value": "BKT-UPR",
+                    "label": "BKT-UPR"
+                },
+                {
+                    "value": "BLW-UPR",
+                    "label": "BLW-UPR"
+                },
+                {
+                    "value": "BKT-CIN",
+                    "label": "BKT-CIN"
+                },
+                {
+                    "value": "BLW-CIN",
+                    "label": "BLW-CIN"
+                },
+                {
+                    "value": "BKT-BUS",
+                    "label": "BKT-BUS"
+                },
+                {
+                    "value": "BLW-BUS",
+                    "label": "BLW-BUS"
+                },
+                {
+                    "value": "PRC-GRI",
+                    "label": "PRC-GRI"
+                }
+            ]
+        },
+        {
+            "season": 2017,
+            "formats": [
+                {
+                    "value": "PRC-BUS",
+                    "label": "PRC-BUS"
+                },
+                {
+                    "value": "PRC-GRI",
+                    "label": "PRC-GRI"
+                },
+                {
+                    "value": "BLW-SUM",
+                    "label": "BLW-SUM"
+                },
+                {
+                    "value": "PRC-SUM",
+                    "label": "PRC-SUM"
+                },
+                {
+                    "value": "PRC-EVO",
+                    "label": "PRC-EVO"
+                },
+                {
+                    "value": "BLW-EVO",
+                    "label": "BLW-EVO"
+                },
+                {
+                    "value": "PRC-STS",
+                    "label": "PRC-STS"
+                },
+                {
+                    "value": "BLW-STS",
+                    "label": "BLW-STS"
+                }
+            ]
+        },
+        {
+            "season": 2016,
+            "formats": [
+                {
+                    "value": "XY-STS",
+                    "label": "XY-STS"
+                },
+                {
+                    "value": "XY-FCO",
+                    "label": "XY-FCO"
+                },
+                {
+                    "value": "XY-GEN",
+                    "label": "XY-GEN"
+                }
+            ]
+        },
+        {
+            "season": 2015,
+            "formats": [
+                {
+                    "value": "BCR-ROS",
+                    "label": "BCR-ROS"
+                },
+                {
+                    "value": "XY-FCO",
+                    "label": "XY-FCO"
+                },
+                {
+                    "value": "BCR-PRC",
+                    "label": "BCR-PRC"
+                }
+            ]
+        },
+        {
+            "season": 2014,
+            "formats": [
+                {
+                    "value": "NXD-FLF",
+                    "label": "NXD-FLF"
+                }
+            ]
+        },
+        {
+            "season": 2013,
+            "formats": [
+                {
+                    "value": "BLW-PLF",
+                    "label": "BLW-PLF"
+                }
+            ]
+        },
+        {
+            "season": 2012,
+            "formats": [
+                {
+                    "value": "HS-DEX",
+                    "label": "HS-DEX"
+                }
+            ]
+        },
+        {
+            "season": 2011,
+            "formats": [
+                {
+                    "value": "HS-BLW",
+                    "label": "HS-BLW"
+                }
+            ]
+        },
+        {
+            "season": 2010,
+            "formats": [
+                {
+                    "value": "DP-UL",
+                    "label": "DP-UL"
+                }
+            ]
+        },
+        {
+            "season": 2009,
+            "formats": [
+                {
+                    "value": "DP-RR",
+                    "label": "DP-RR"
+                }
+            ]
+        },
+        {
+            "season": 2008,
+            "formats": [
+                {
+                    "value": "HP-MD",
+                    "label": "HP-MD"
+                }
+            ]
+        },
+        {
+            "season": 2007,
+            "formats": [
+                {
+                    "value": "DX-DP",
+                    "label": "DX-DP"
+                }
+            ]
+        },
+        {
+            "season": 2006,
+            "formats": [
+                {
+                    "value": "HL-HP",
+                    "label": "HL-HP"
+                }
+            ]
+        },
+        {
+            "season": 2005,
+            "formats": [
+                {
+                    "value": "RS-EM",
+                    "label": "RS-EM"
+                }
+            ]
+        },
+        {
+            "season": 2004,
+            "formats": [
+                {
+                    "value": "EX-HL",
+                    "label": "EX-HL"
+                }
+            ]
+        },
+        {
+            "season": 2002,
+            "formats": [
+                {
+                    "value": "N1-LC",
+                    "label": "N1-LC"
+                },
+                {
+                    "value": "TR-LC",
+                    "label": "TR-LC"
+                },
+                {
+                    "value": "TR-N4",
+                    "label": "TR-N4"
+                }
+            ]
+        },
+        {
+            "season": 2001,
+            "formats": [
+                {
+                    "value": "TR-N3",
+                    "label": "TR-N3"
+                },
+                {
+                    "value": "BS-N2",
+                    "label": "BS-N2"
+                },
+                {
+                    "value": "TR-N1",
+                    "label": "TR-N1"
+                }
+            ]
+        },
+        {
+            "season": 2000,
+            "formats": [
+                {
+                    "value": "BS-G2",
+                    "label": "Prop 15/3"
+                },
+                {
+                    "value": "BS-FO",
+                    "label": "BS-FO"
+                },
+                {
+                    "value": "BS-TR",
+                    "label": "BS-TR"
+                }
+            ]
+        }
+    ],
+    "worlds": [
+        {
+            "label": "2026 Worlds",
+            "format": "TEF-PBL"
+        },
+        {
+            "label": "2025 Worlds",
+            "format": "SVI-BLK"
+        },
+        {
+            "label": "2024 Worlds",
+            "format": "BRS-SFA"
+        },
+        {
+            "label": "2023 Worlds",
+            "format": "BST-PAL"
+        },
+        {
+            "label": "2022 Worlds",
+            "format": "SSH-PGO"
+        },
+        {
+            "label": "2019 Worlds",
+            "format": "UPR-UNM"
+        },
+        {
+            "label": "2018 Worlds",
+            "format": "BKT-CES"
+        },
+        {
+            "label": "2017 Worlds",
+            "format": "PRC-BUS"
+        },
+        {
+            "label": "2016 Worlds",
+            "format": "XY-STS"
+        },
+        {
+            "label": "2015 Worlds",
+            "format": "BCR-ROS"
+        },
+        {
+            "label": "2014 Worlds",
+            "format": "NXD-FLF"
+        },
+        {
+            "label": "2013 Worlds",
+            "format": "BLW-PLF"
+        },
+        {
+            "label": "2012 Worlds",
+            "format": "HS-DEX"
+        },
+        {
+            "label": "2011 Worlds",
+            "format": "HS-BLW"
+        },
+        {
+            "label": "2010 Worlds",
+            "format": "DP-UL"
+        },
+        {
+            "label": "2009 Worlds",
+            "format": "DP-RR"
+        },
+        {
+            "label": "2008 Worlds",
+            "format": "HP-MD"
+        },
+        {
+            "label": "2007 Worlds",
+            "format": "DX-DP"
+        },
+        {
+            "label": "2006 Worlds",
+            "format": "HL-HP"
+        },
+        {
+            "label": "2005 Worlds",
+            "format": "RS-EM"
+        },
+        {
+            "label": "2004 Worlds",
+            "format": "EX-HL"
+        },
+        {
+            "label": "2002 Worlds",
+            "format": "N1-LC"
+        }
+    ]
+}

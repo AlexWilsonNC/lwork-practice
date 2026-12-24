@@ -6,113 +6,11 @@ import { useTheme } from '../contexts/ThemeContext';
 import Modal from '../Tools/Interstitial';
 import '../css/players.css';
 import '../css/deckspage.css';
+import tournamentFormats from '../tournament-formats.json';
 
-const formatOrder = [
-  "TEF-PBL",
-  "TEF-CRI",
-  "TEF-POR",
-  "SVI-ASC",
-  "SVI-PFL",
-  "SVI-MEG",
-
-  "SVI-BLK",
-  "SVI-DRI",
-  "SVI-JTG",
-  "BRS-PRE",
-  "BRS-SSP",
-  "BRS-SCR",
-  "BRS-SFA",
-
-  "BRS-TWM",
-  "BRS-TEF",
-  "BST-PAF",
-  "BST-PAR",
-  "BST-MEW",
-  "BST-OBF",
-
-  "BST-PAL",
-  "BST-SVI",
-  "SSH-CRZ",
-  "SSH-SIT",
-  "SSH-LOR",
-
-  "SSH-PGO",
-  "SSH-ASR",
-  "SSH-BRS",
-
-  "TEU-CRE",
-  "TEU-BST",
-  "TEU-VIV",
-  "TEU-DAA",
-
-  "UPR-RCL",
-  "UPR-SSH",
-  "UPR-CEC",
-  "UPR-HIF",
-  "UPR-UNM",
-  "BLW-SSH",
-  "BLW-CEC",
-  "BLW-HIF",
-  
-  "UPR-UNM",
-  "SUM-UNB",
-  "SUM-TEU",
-  "SUM-LOT",
-  "BKT-CES",
-  "BKT-FLI",
-  "BKT-UPR",
-  "BKT-CIN",
-  "PRC-BUS",
-  "PRC-GRI",
-  "PRC-SUM",
-  "PRC-EVO",
-  "XY-STS",
-  "XY-FCO",
-  "BCR-ROS",
-  "NXD-FLF",
-  "BLW-PLF",
-  "HS-DEX",
-  "HS-BLW",
-  "DP-UL",
-  "DP-RR",
-  "HP-MD",
-  "DX-DP",
-  "HL-HP",
-  "RS-EM",
-  "EX-HL",
-  "TR-LC",
-  "N1-LC",
-  "TR-N4",
-  "TR-N3",
-  "TR-N1",
-  "BS-N2",
-  "BS-G2",
-  "BS-TR",
-  "BS-FO"
-];
-
-const WORLDS_FORMATS = [
-  { label: '2025 Worlds', format: 'SVI-BLK' },
-  { label: '2024 Worlds', format: 'BRS-SFA' },
-  { label: '2023 Worlds', format: 'BST-PAL' },
-  { label: '2022 Worlds', format: 'SSH-PGO' },
-  { label: '2019 Worlds', format: 'UPR-UNM' },
-  { label: '2018 Worlds', format: 'BKT-CES' },
-  { label: '2017 Worlds', format: 'PRC-BUS' },
-  { label: '2016 Worlds', format: 'XY-STS' },
-  { label: '2015 Worlds', format: 'BCR-ROS' },
-  { label: '2014 Worlds', format: 'NXD-FLF' },
-  { label: '2013 Worlds', format: 'BLW-PLF' },
-  { label: '2012 Worlds', format: 'HS-DEX' },
-  { label: '2011 Worlds', format: 'HS-BLW' },
-  { label: '2010 Worlds', format: 'DP-UL' },
-  { label: '2009 Worlds', format: 'DP-RR' },
-  { label: '2008 Worlds', format: 'HP-MD' },
-  { label: '2007 Worlds', format: 'DX-DP' },
-  { label: '2006 Worlds', format: 'HL-HP' },
-  { label: '2005 Worlds', format: 'RS-EM' },
-  { label: '2004 Worlds', format: 'EX-HL' },
-];
+const formatOrder = tournamentFormats.formatOrder;
+const FORMAT_SEASONS = tournamentFormats.seasons;
+const WORLDS_FORMATS = tournamentFormats.worlds;
 
 const DeckListContainer = styled.div`
   background: ${({ theme }) => theme.body};
@@ -405,12 +303,17 @@ const Decks = () => {
     }, {})
   );
 
-  const extractYear = (deck) => {
-    if (deck.eventDate) {
-      return deck.eventDate.split(', ')[1] || 'Unknown';
-    }
+  const getFormatSeasons = (format) => {
+    const seasons = FORMAT_SEASONS
+      .filter(group =>
+        group.formats.some(item => item.value === format)
+      )
+      .map(group => group.season)
+      .sort((a, b) => a - b);
 
-    return 'Unknown';
+    return seasons.length
+      ? seasons.join(' / ')
+      : 'Unknown';
   };
 
   const sortedDecks = [...combinedDecks].sort((a, b) => {
@@ -480,175 +383,29 @@ const Decks = () => {
           <div className='filters-top'>
             <div className='indiv-filter'>
               <p className='sort-events'>Format:</p>
-              <select value={selectedFormat} onChange={handleFormatChange}>
-                <option value={DEFAULT_FORMAT}>Most Recent</option>
+              <select
+                value={selectedFormat}
+                onChange={handleFormatChange}
+              >
+                <option value={DEFAULT_FORMAT}>
+                  Most Recent
+                </option>
 
-                {/* complete */}
-                <optgroup label="2026">
-                  <option value="TEF-PBL">TEF-PBL</option>
-                  <option value="TEF-CRI">TEF-CRI</option>
-                  <option value="TEF-POR">TEF-POR</option>
-                  <option value="SVI-ASC">SVI-ASC</option>
-                  <option value="SVI-PFL">SVI-PFL</option>
-                  <option value="SVI-MEG">SVI-MEG</option>
-                  <option value="SVI-BLK">SVI-BLK</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2025">
-                  <option value="SVI-BLK">SVI-BLK</option>
-                  <option value="SVI-DRI">SVI-DRI</option>
-                  <option value="SVI-JTG">SVI-JTG</option>
-                  <option value="BRS-PRE">BRS-PRE</option>
-                  <option value="BRS-SCR">BRS-SSP</option>
-                  <option value="BRS-SCR">BRS-SCR</option>
-                  <option value="BRS-SFA">BRS-SFA</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2024">
-                  <option value="BRS-SFA">BRS-SFA</option>
-                  <option value="BRS-TWM">BRS-TWM</option>
-                  <option value="BRS-TEF">BRS-TEF</option>
-                  <option value="BST-PAF">BST-PAF</option>
-                  <option value="BST-PAR">BST-PAR</option>
-                  <option value="BST-MEW">BST-MEW</option>
-                  <option value="BST-OBF">BST-OBF</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2023">
-                  <option value="BST-PAL">BST-PAL</option>
-                  <option value="BST-SVI">BST-SVI</option>
-                  <option value="SSH-CRZ">SSH-CRZ</option>
-                  <option value="SSH-SIT">SSH-SIT</option>
-                  <option value="SSH-LOR">SSH-LOR</option>
-                  <option value="SSH-PGO">SSH-PGO</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2022">
-                  <option value="SSH-PGO">SSH-PGO</option>
-                  <option value="SSH-ASR">SSH-ASR</option>
-                  <option value="SSH-BRS">SSH-BRS</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2021">
-                  <option value="TEU-CRE">TEU-CRE</option>
-                  <option value="TEU-BST">TEU-BST</option>
-                  <option value="TEU-VIV">TEU-VIV</option>
-                  <option value="TEU-DAA">TEU-DAA</option>
-                </optgroup>
-
-                {/* complete */}
-                <optgroup label="2020">
-                  <option value="UPR-RCL">UPR-RCL</option>
-                  <option value="UPR-SSH">UPR-SSH</option>
-                  <option value="UPR-CEC">UPR-CEC</option>
-                  <option value="UPR-HIF">UPR-HIF</option>
-                  <option value="UPR-UNM">UPR-UNM</option>
-                  {/* expanded */}
-                  <option value="BLW-SSH">BLW-SSH</option>
-                  <option value="BLW-CEC">BLW-CEC</option>
-                  <option value="BLW-HIF">BLW-HIF</option>
-                </optgroup>
-
-                <optgroup label="2019">
-                  <option value="UPR-UNM">UPR-UNM</option>
-                  <option value="SUM-UNB">SUM-UNB</option>
-                  <option value="SUM-TEU">SUM-TEU</option>
-                </optgroup>
-
-                <optgroup label="2018">
-                  <option value="SUM-LOT">SUM-LOT</option>
-                  <option value="BKT-CES">BKT-CES</option>
-                  <option value="BKT-FLI">BKT-FLI</option>
-                  <option value="BKT-UPR">BKT-UPR</option>
-                </optgroup>
-
-                <optgroup label="2017">
-                  <option value="BKT-CIN">BKT-CIN</option>
-                  <option value="PRC-BUS">PRC-BUS</option>
-                  <option value="PRC-GRI">PRC-GRI</option>
-                  <option value="PRC-SUM">PRC-SUM</option>
-                </optgroup>
-
-                <optgroup label="2016">
-                  <option value="PRC-EVO">PRC-EVO</option>
-                  <option value="XY-STS">XY-STS</option>
-                  <option value="XY-FCO">XY-FCO</option>
-                </optgroup>
-
-                <optgroup label="2015">
-                  <option value="BCR-ROS">BCR-ROS</option>
-                </optgroup>
-
-                <optgroup label="2014">
-                  <option value="NXD-FLF">NXD-FLF</option>
-                </optgroup>
-
-                <optgroup label="2013">
-                  <option value="BLW-PLF">BLW-PLF</option>
-                </optgroup>
-
-                <optgroup label="2012">
-                  <option value="HS-DEX">HS-DEX</option>
-                </optgroup>
-
-                <optgroup label="2011">
-                  <option value="HS-BLW">HS-BLW</option>
-                </optgroup>
-
-                <optgroup label="2010">
-                  <option value="DP-UL">DP-UL</option>
-                </optgroup>
-
-                <optgroup label="2009">
-                  <option value="DP-RR">DP-RR</option>
-                </optgroup>
-
-                <optgroup label="2008">
-                  <option value="HP-MD">HP-MD</option>
-                </optgroup>
-
-                <optgroup label="2007">
-                  <option value="DX-DP">DX-DP</option>
-                </optgroup>
-
-                <optgroup label="2006">
-                  <option value="HL-HP">HL-HP</option>
-                </optgroup>
-
-                <optgroup label="2005">
-                  <option value="RS-EM">RS-EM</option>
-                </optgroup>
-
-                <optgroup label="2004">
-                  <option value="EX-HL">EX-HL</option>
-                </optgroup>
-
-                <optgroup label="2002">
-                  <option value="N1-LC">N1-LC</option>
-                  <option value="TR-LC">TR-LC</option>
-                  <option value="TR-N4">TR-N4</option>
-                </optgroup>
-
-                <optgroup label="2001">
-                  <option value="TR-N3">TR-N3</option>
-                  <option value="TR-N1">TR-N1</option>
-                  <option value="BS-N2">BS-N2</option>
-                </optgroup>
-
-                <optgroup label="2000">
-                  <option value="BS-G2">Prop 15/3</option>
-                  <option value="BS-TR">BS-TR</option>
-                </optgroup>
-
-                <optgroup label="1999">
-                  <option value="BS-FO">BS-FO</option>
-                </optgroup>
-
+                {FORMAT_SEASONS.map(group => (
+                  <optgroup
+                    key={group.season}
+                    label={String(group.season)}
+                  >
+                    {group.formats.map(format => (
+                      <option
+                        key={`${group.season}-${format.value}`}
+                        value={format.value}
+                      >
+                        {format.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </div>
             <div className='indiv-filter worlds-sort-event-formats'>
@@ -661,7 +418,7 @@ const Decks = () => {
 
                 {WORLDS_FORMATS.map(worlds => (
                   <option
-                    key={worlds.format}
+                    key={`${worlds.label}-${worlds.format}`}
                     value={worlds.format}
                   >
                     {worlds.label}
@@ -698,7 +455,7 @@ const Decks = () => {
                 <>
                   <FormatSeparator>
                     <td colSpan="6" className='paddingfive'>
-                      {extractYear(sortedDecks[0])}&nbsp; -&nbsp; {selectedFormat}
+                      {getFormatSeasons(selectedFormat)}&nbsp; -&nbsp; {selectedFormat}
                     </td>
                   </FormatSeparator>
 

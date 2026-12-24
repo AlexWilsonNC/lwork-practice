@@ -4,76 +4,54 @@ import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { useTheme } from '../contexts/ThemeContext';
 import '../css/deckspage.css';
+import '../css/deck-profile.css';
 import { formatOrder } from './DecksPage';
 import blueUltraBallSpinner from '../assets/logos/blue-ultra-ball.png';
 
-// Define styled components
 const DeckProfileContainer = styled.div`
-  background: ${({ theme }) => theme.body};
-  color: ${({ theme }) => theme.text};
-  .results-table td a {
-    color: ${({ theme }) => theme.text};
-  }
-  .results-table td:nth-child(3) {
-    text-align: center;
-  }
-  .results-table td a:hover {
-    color: #1290eb;
-  }
-  .filter-container {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-    select {background: ${({ theme }) => theme.body};}
-    select {color: ${({ theme }) => theme.text};}
-    button {background: ${({ theme }) => theme.body};}
-    button {color: ${({ theme }) => theme.text};}
-  }
-  .sort-events {
-    color: ${({ theme }) => theme.text};
-  }
-  .search-input .searcheventsfield {
-    background: ${({ theme }) => theme.searchBg};
-    color: ${({ theme }) => theme.searchTxt};
-  }
-  .filter-container .sort-events {
-    color: ${({ theme }) => theme.text};
-  }
-  .paddingfive {
-    height: 27px !important;
-  }
-  .bts-in h1 {
-    padding-left: 25px;
-  }
-  .player-deck-icons .material-symbols-outlined.no-decklist {
-     opacity: 0;
-     pointer-events: none;
-  }
-  .player-deck-icons .material-symbols-outlined {
-     opacity: 1;
-  }
-  .player-deck-icons a.no-decklist {
-    pointer-events: none;
-  }
+  background: var(--dp-body);
+  color: var(--dp-text);
+
+  --dp-body: ${({ theme }) =>
+    theme.themeName === 'dark' ? theme.body : '#f7f8fa'};
+
+  --dp-text: ${({ theme }) => theme.text};
+
+  --dp-panel: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#303741' : '#e5eaf0'};
+
+  --dp-row: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#303741' : '#e1e7ee'};
+
+  --dp-border: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#414b58' : '#d3dce5'};
+
+  --dp-input: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#343b45' : '#ffffff'};
+
+  --dp-header: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#343f4c' : '#d5e0eb'};
+
+  --dp-hover: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#394e63' : '#cfe4f5'};
+
+  --dp-muted: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#b6c4d3' : '#586777'};
+
+  --dp-accent: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#79c5ff' : '#1679c5'};
+
+  --dp-event: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#245e89' : '#267bb5'};
 `;
 
 const EventSeparator = styled.tr`
-  background-color: #1291eba4 !important;
-  color: white !important;
-  font-weight: bold;
-  text-align: left;
-  & a {
+  background: var(--dp-event) !important;
+  color: white;
+  font-weight: 700;
+
+  a {
     color: white !important;
-  }
-  @media screen and (max-width: 950px) {
-    .paddingfive {
-        height: 28px !important;
-    }
-  }
-  @media screen and (max-width: 450px) {
-    .paddingfive {
-        height: 20px !important;
-    }
   }
 `;
 
@@ -648,7 +626,7 @@ const DeckProfile = () => {
   };
 
   return (
-    <DeckProfileContainer theme={theme} className='center-me'>
+    <DeckProfileContainer theme={theme} className='deck-profile-page center-me'>
       <Helmet>
         <title>Decks - {decks[0].label}</title>
         <meta
@@ -747,14 +725,13 @@ const DeckProfile = () => {
         </div> */}
         <table className='results-table deck-profile-table'>
           <thead>
-            <tr>
-              <th></th>
-              <th>Player</th>
-              <th>Division</th>
-              <th></th>
-              <th>Deck</th>
-            </tr>
-          </thead>
+  <tr>
+    <th>Place</th>
+    <th>Player</th>
+    <th>Division</th>
+    <th>Deck</th>
+  </tr>
+</thead>
           <tbody>
             {eventClusters.map(([eventId, eventResults]) => {
               const sortedResults = eventResults.sort((a, b) => {
@@ -773,7 +750,7 @@ const DeckProfile = () => {
               return (
                 <React.Fragment key={eventId}>
                   <EventSeparator>
-                    <td colSpan="6" className="paddingfive">
+                    <td colSpan="4" className="paddingfive">
                       <Link className="event-separator-content" to={`/tournaments/${firstResult.eventId}`}>
                         <strong>{firstResult.eventName}</strong>
                         &nbsp;&nbsp;-&nbsp; {firstResult.eventDate} &nbsp;({firstResult.eventFormat})
@@ -797,8 +774,6 @@ const DeckProfile = () => {
                       <td>
                         <span className="grey">{formatName(result.division)}</span>
                       </td>
-
-                      <td></td>
 
                       <td className="player-deck-icons center-content player-profile-sprites">
                         <div className="deck-profile-sprites">
@@ -835,7 +810,7 @@ const DeckProfile = () => {
 
                   {sortedResults.length > 5 && (
                     <tr>
-                      <td colSpan="6" style={{ textAlign: 'center' }}>
+                      <td colSpan="4" className="dp-expand-cell">
                         <a
                           className="showmoreversions"
                           onClick={() => toggleEventExpansion(eventId)}
