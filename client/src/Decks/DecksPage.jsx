@@ -117,42 +117,41 @@ const WORLDS_FORMATS = [
 const DeckListContainer = styled.div`
   background: ${({ theme }) => theme.body};
   color: ${({ theme }) => theme.text};
+
+  --decks-body: ${({ theme }) => theme.body};
+  --decks-text: ${({ theme }) => theme.text};
+
+  --decks-panel: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#303741' : '#e5edf5'};
+
+  --decks-row: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#303741' : '#e1eaf3'};
+
+  --decks-border: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#414b58' : '#d3dce5'};
+
+  --decks-input: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#343b45' : '#ffffff'};
+
+  --decks-muted: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#b6c4d3' : '#586777'};
+
+  --decks-accent: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#79c5ff' : '#1679c5'};
+
+  --decks-hover: ${({ theme }) =>
+    theme.themeName === 'dark' ? '#394e63' : '#c9e4fa'};
+
   .results-table td a {
-    color: ${({ theme }) => theme.text};
+    color: var(--decks-text);
   }
-  .results-table td:nth-child(3) {
-    text-align: center;
-  }
+
   .results-table td a:hover {
-    color: #1290eb;
+    color: var(--decks-accent);
   }
-  .filter-container {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-    select {background: ${({ theme }) => theme.body};}
-    select {color: ${({ theme }) => theme.text};}
-    button {background: ${({ theme }) => theme.body};}
-    button {color: ${({ theme }) => theme.text};}
-  }
-  .sort-events {
-    color: ${({ theme }) => theme.text};
-  }
+
   .spinner {
     border-left-color: ${({ theme }) => theme.spinner};
-  }
-  .search-input .searcheventsfield {
-    background: ${({ theme }) => theme.searchBg};
-    color: ${({ theme }) => theme.searchTxt};
-  }
-  .filter-container .sort-events {
-    color: ${({ theme }) => theme.text};
-  }
-  .paddingfive {
-    height: 27px !important;
-  }
-  .marginleftless {
-    margin-left: 0px;
   }
 `;
 
@@ -432,7 +431,7 @@ const Decks = () => {
   };
 
   return (
-    <DeckListContainer theme={theme} className='center-me'>
+    <DeckListContainer theme={theme} className='deck-directory'>
       <Helmet>
         <title>Decks</title>
         <meta
@@ -459,7 +458,7 @@ const Decks = () => {
         />
         {/* <meta name='twitter:image' content={eventData.thumbnail} /> */}
       </Helmet>
-      <div className='player-results-container'>
+      <div className='deck-directory-content'>
         <div className='completed-n-upcoming'>
           <div className='bts-in'>
             <a onClick={setSortByFormat} className={`completed-btn ${sortType === 'format' ? 'active-evt-btn' : ''}`}>Event Results</a>
