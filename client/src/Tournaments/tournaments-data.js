@@ -4352,6 +4352,14 @@ const tournamentList = [
   "date": "Aug 25, 2001",
   "flag": usa
     },
+    {
+  "id": "2002_MEGA_TROPICAL_BATTLE/seniors",
+  "name": "Tropical Mega Battle 2002",
+  "eventType": "megaTropicalBattle",
+  "eventLogo": megaTropicalBattle,
+  "date": "Aug 24, 2002",
+  "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {
