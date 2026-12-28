@@ -1226,7 +1226,7 @@ const tournamentList = [
     },
     {
         "id": "2000_MEGA_TROPICAL_BATTLE/seniors",
-        "name": "Tropical Mega Battle",
+        "name": "Tropical Mega Battle 2000",
         "eventType": "megaTropicalBattle",
         "eventLogo": megaTropicalBattle,
         "date": "Aug 26, 2000",
@@ -4335,6 +4335,22 @@ const tournamentList = [
     "eventLogo": regionals,
     "date": "Oct 2, 2015",
     "flag": usa
+    },
+    {
+  "id": "1999_MEGA_TROPICAL_BATTLE/juniors",
+  "name": "Tropical Mega Battle 1999",
+  "eventType": "megaTropicalBattle",
+  "eventLogo": megaTropicalBattle,
+  "date": "Aug 24, 1999",
+  "flag": usa
+    },
+    {
+  "id": "2001_MEGA_TROPICAL_BATTLE/seniors",
+  "name": "Tropical Mega Battle 2001",
+  "eventType": "megaTropicalBattle",
+  "eventLogo": megaTropicalBattle,
+  "date": "Aug 25, 2001",
+  "flag": usa
     },
 ];
 

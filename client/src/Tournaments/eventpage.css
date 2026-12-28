@@ -3430,3 +3430,86 @@ toggle-wrap {
         padding: 2px 5px;
     }
 }
+
+/* Historical attendance estimates */
+
+.event-summary-stats .event-attendance-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.event-attendance-estimate {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.event-attendance-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--event-accent-text);
+    cursor: pointer;
+}
+
+.event-attendance-info .material-symbols-outlined {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.event-attendance-info:hover,
+.event-attendance-info:focus-visible {
+    background: rgba(18, 144, 235, 0.12);
+}
+
+.event-attendance-tooltip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+
+    background: #24374a;
+    color: #fff;
+    border-radius: 7px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.15s ease;
+}
+
+.event-attendance-estimate:hover .event-attendance-tooltip,
+.event-attendance-estimate:focus-within .event-attendance-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.event-attendance-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #24374a;
+}

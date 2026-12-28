@@ -2672,6 +2672,45 @@ const EventPage = () => {
             : '-';
     };
 
+    const renderAttendanceCount = (count, isEstimate) => {
+        const formattedCount = formatPlayerCount(count);
+        const estimated = isEstimate === true && formattedCount !== '-';
+
+        return (
+            <span className="event-attendance-count">
+                {estimated ? `~${formattedCount}` : formattedCount}
+
+                {estimated && (
+                    <span className="event-attendance-estimate">
+                        <button
+                            type="button"
+                            className="event-attendance-info"
+                            aria-label="Estimated attendance"
+                            aria-describedby="attendance-estimate-tooltip"
+                        >
+                            <span
+                                className="material-symbols-outlined"
+                                aria-hidden="true"
+                            >
+                                info
+                            </span>
+                        </button>
+
+                        <span
+                            id="attendance-estimate-tooltip"
+                            className="event-attendance-tooltip"
+                            role="tooltip"
+                        >
+                            Attendance is approximate, based on historical
+                            reports. The exact player count has not been
+                            confirmed.
+                        </span>
+                    </span>
+                )}
+            </span>
+        );
+    };
+
     const getPlayerCount = (division) => {
         switch (division) {
             case 'masters':
@@ -2686,7 +2725,10 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{formatPlayerCount(day1Count)}</span>
+                            {renderAttendanceCount(
+                                day1Count,
+                                eventData.dayOneMastersEstimate
+                            )}
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>
@@ -2741,7 +2783,10 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{formatPlayerCount(day1CountSrs)}</span>
+                            {renderAttendanceCount(
+                                day1CountSrs,
+                                eventData.dayOneSeniorsEstimate
+                            )}
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>
@@ -2761,7 +2806,10 @@ const EventPage = () => {
                     <>
                         <p>
                             <strong>{label(1, true)}</strong>
-                            <span>{formatPlayerCount(day1CountJrs)}</span>
+                            {renderAttendanceCount(
+                                day1CountJrs,
+                                eventData.dayOneJuniorsEstimate
+                            )}
                         </p>
                         <p>
                             <strong>{label(2, true)}</strong>

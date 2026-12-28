@@ -1343,6 +1343,7 @@ const customLabelsConfig = {
         'manectric-mega-empoleon': 'Mega Manectric',
     },
     '2014': {
+        'manectric-pyroar': 'TricRoar',
         'yveltal-darkrai': 'Yveltal',
         'yveltal-garbodor': 'Yveltal Garbodor',
         'virizion-genesect': 'VirGen',
@@ -1514,6 +1515,7 @@ const customLabelsConfig = {
         'torterra-sceptile': 'Torterra',
         'absol-gallade': 'Gallade Lock',
         'blank-eevee-no-heart': 'Eeveelutions',
+        'infernape-delcatty': 'Infernape Delcatty',
     },
     '2007': {
         'tyranitar-altaria': 'Tyranitar',
@@ -1741,6 +1743,12 @@ const customLabelsConfig = {
         'gengar-golduck': 'Gengar Golduck',
     },
     '2001': {
+        'steelix-mewtwo': 'Steelix Mewtwo',
+        'alakazam-mewtwo': 'Alakazam Mewtwo',
+        'nidoking-staryu': 'Nidoking Staryu',
+        'charizard-electrode': 'Charizard Electrode',
+        'arcanine-typhlosion': 'Arcanine Typhlosion',
+        'steelix-blastoise': 'Steelix Blastoise',
         'blank-typhlosion': 'Typhlosion',
         'blank-feraligatr': 'Riptide Feraligatr',
         'crobat-murkrow': 'Crobat',

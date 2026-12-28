@@ -247,6 +247,33 @@ const ArchiveUpdates = () => {
 
            <hr className='archive-updates-mini-hr'></hr>
 
+          <h4 className='archive-update-h4'><a href='/tournaments/2014_NATS_US/seniors/'>2014 US Nationals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2014_NATS_US/seniors/Grant%20Manley-US' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={manectric} alt="sprite" />
+              <img className="sprite second-sprite" src={pyroar} alt="sprite" />
+            </div>
+            <p>Grant Manley (Seniors) - 8<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+           <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2013_NATS_US/juniors/'>2013 US Nationals</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2013_NATS_US/juniors' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={kyurem} alt="sprite" />
+              <img className="sprite second-sprite" src={deoxys} alt="sprite" />
+            </div>
+            <p>Hayden Pyritz (Juniors) - 2<sup>nd</sup> Place</p>
+          </a>
+
+
+           <hr className='archive-updates-mini-hr'></hr>
+
           <h4 className='archive-update-h4'><a href='/tournaments/2005_WORLDS/seniors/'>2005 Worlds</a></h4>
           <br></br>
 

@@ -555,6 +555,13 @@ const legendPointsArticle = {
 <p>Modern tournaments may award points through Top 512 when their tournament category and attendance justify such a scoring depth. Modern World Championships remain limited to Top 256.</p>
 
 <p>These restrictions affect the number of eligible placements, not the historical value of the base event itself. A historical championship victory does not receive an arbitrary reduction simply because it occurred before the Modern era.</p>
+<h4>2002 World Championships</h4>
+<br>
+<p>The 2002 Pokémon TCG World Championships, organized by Wizards of the Coast, represent a unique and important chapter in the game's competitive history. As the first officially designated World Championships, the event must be recognized within the Legend Points system.</p>
+
+<p>However, significant structural differences distinguish this tournament from the World Championships held by TPCi in 2004 onward, including restricted age eligibility, limited global representation, and the absence of a conventional Masters Division.</p>
+
+<p>To acknowledge its historical significance while accounting for these differences, results from the 2002 World Championships receive 50% of the standard World Championship Legend Points values. For ranking purposes, the accompanying Wizards' Professor Challenge is recognized as the historical equivalent of the Masters Division, as no conventional championship division was available to players aged 15 and older. This exception applies exclusively to the 2002 World Championships and does not extend to other Professor tournaments in our database.</p>
 
 {{seniorsPlaying}}
 

@@ -480,6 +480,7 @@ const PlayerProfileContainer = styled.div`
     padding: 15px 5px;
     background: var(--profile-body);
     border-radius: 7px;
+    border: 1px solid rgba(154, 154, 154, 0.5);
 }
 
 .profile-lp-peak-item strong {
@@ -1332,7 +1333,7 @@ const PlayerProfile = () => {
                             <span className="material-symbols-outlined">leaderboard</span>
                             Legends Rankings
                         </h2>
-                        <Link to="/players"className="profile-lp-link">
+                        <Link to="/players" className="profile-lp-link">
                             <span id='viewrankingstext'>Rankings Homepage</span>
                             <span className="material-symbols-outlined">
                                 arrow_forward
@@ -1677,6 +1678,17 @@ const PlayerProfile = () => {
                     </tbody>
                 </table>
 
+                {!accomplishmentFilter &&
+                    eventTypeFilter === 'all' &&
+                    filteredResults.length > 10 && (
+                        <button
+                            className="show-results-btn"
+                            onClick={() => setShowAllResults(prev => !prev)}
+                        >
+                            {showAllResults ? 'Show Less Results' : 'Show All Results'}
+                        </button>
+                    )}
+
                 <div className="player-results-lp-total">
                     <div className="player-results-lp-total-label">
                         <strong>Total Legend Points</strong>
@@ -1696,17 +1708,6 @@ const PlayerProfile = () => {
                         {formatLP(filteredTotalLP)} LP
                     </strong>
                 </div>
-
-                {!accomplishmentFilter &&
-                    eventTypeFilter === 'all' &&
-                    filteredResults.length > 10 && (
-                        <button
-                            className="show-results-btn"
-                            onClick={() => setShowAllResults(prev => !prev)}
-                        >
-                            {showAllResults ? 'Show Less Results' : 'Show All Results'}
-                        </button>
-                    )}
             </div>
             <p className="center-me italic playermayhavemore">
                 Some official Junior and Senior Division results
