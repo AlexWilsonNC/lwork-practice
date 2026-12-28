@@ -1671,7 +1671,6 @@ const EventPage = () => {
     const [eventName, setEventName] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [modalPlayer, setModalPlayer] = useState(null);
-    const [fetchedDayOneCount, setFetchedDayOneCount] = useState(null);
     const [dataDay, setDataDay] = useState('day2'); // 'day2' or 'day1'
     const [showAllCardsList, setShowAllCardsList] = useState(false);
     const [matchupDay, setMatchupDay] = useState('combined');
@@ -1704,16 +1703,10 @@ const EventPage = () => {
     }, [eventId, division]);
     const [showCountryFilter, setShowCountryFilter] = useState(false);
     const doughnutSpriteCache = useRef({});
-    const didFetchCounts = useRef({});
     const eliminatedRequestRef = useRef(0);
     const [hoveredDoughnutIndex, setHoveredDoughnutIndex] = useState(null);
     const doughnutChartRef = useRef(null);
     const [showAllAverageCards, setShowAllAverageCards] = useState(false);
-
-    useEffect(() => {
-        didFetchCounts.current[division] = false;
-    }, [eventId, division]);
-
     const mastersResults = eventData?.masters || [];
     const seniorsResults = eventData?.seniors || [];
     const juniorsResults = eventData?.juniors || [];
@@ -1940,41 +1933,6 @@ const EventPage = () => {
 
         fetchData();
     }, [eventId]);
-
-    useEffect(() => {
-        if (!eventData || !usesPhaseData) return;
-        if (didFetchCounts.current[division]) return;
-        const [year, ...slugParts] = eventId.split('_');
-        const slug = slugParts.join('-').toLowerCase();
-        const elUrl = `https://alexwilsonnc.github.io/eliminated-players/${year}/${slug}.json`;
-
-        (async () => {
-            try {
-                const elRes = await fetch(elUrl);
-                if (!elRes.ok) throw new Error(`HTTP ${elRes.status}`);
-
-                const elData = await elRes.json();
-                const rawElim = Array.isArray(elData[division]) ? elData[division] : [];
-                const dayTwoCount = Array.isArray(eventData[division]) ? eventData[division].length : 0;
-                const dayOneCount = rawElim.length + dayTwoCount;
-
-                const divCap = division[0].toUpperCase() + division.slice(1);
-                const dayOneKey = `dayOne${divCap}`;
-                const dayTwoKey = `dayTwo${divCap}`;
-
-                setEventData(prev => ({
-                    ...prev,
-                    [dayOneKey]: dayOneCount,
-                    [dayTwoKey]: dayTwoCount
-                }));
-
-                // mark it done so we don’t loop
-                didFetchCounts.current[division] = true;
-            } catch (err) {
-                console.error('Could not fetch Day 1 counts for', division, err);
-            }
-        })();
-    }, [eventData, division, eventId]);
 
     useEffect(() => {
         if (divisionParam) {

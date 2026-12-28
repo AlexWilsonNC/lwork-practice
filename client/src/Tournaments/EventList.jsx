@@ -166,11 +166,14 @@ const UpcomingEvents = styled.div`
     th {color: ${({ theme }) => theme.text};}
 
     .flag-container {
-        position: relative;
-        display: inline-block;
-        text-align: center;
-        margin-top: 5px;
-    }
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
     .flag-tooltip {
         visibility: hidden;
         background-color: #1290eb;
@@ -940,31 +943,32 @@ const EventList = () => {
                       <img src={event.eventLogo} className='event-type-logo2' alt="Event type" />
                     </td>
                     <td>
-                      <div className='tournament-flags-container'>
-                        <div className="flag-container">
-                          <img
-                            className='tournament-flags'
-                            src={event.flag}
-                            alt={countryNames[flagKey]}
-                          />
-                          <div className="flag-tooltip">
-                            {countryNames[flagKey]}
+                      <div className='tournament-event-name'>
+                        <div className='tournament-flags-container'>
+                          <div className="flag-container">
+                            <img
+                              className='tournament-flags'
+                              src={event.flag}
+                              alt={countryNames[flagKey]}
+                            />
+                            <div className="flag-tooltip">
+                              {countryNames[flagKey]}
+                            </div>
                           </div>
+                          <div className='country-name-tournaments'></div>
                         </div>
-                        <div className='country-name-tournaments'></div>
-                      </div>
-                      <div>
-                        <a
-                          href={event.id ? event.id : '#'}
-                          className='event-wth-link'
-                          style={{ pointerEvents: event.id ? 'auto' : 'none' }}
-                        >
-                          {event.name}
-                        </a>
+                        <div>
+                          <a
+                            href={event.id ? event.id : '#'}
+                            className='event-wth-link'
+                            style={{ pointerEvents: event.id ? 'auto' : 'none' }}
+                          >
+                            {event.name}
+                          </a>
+                        </div>
                       </div>
                     </td>
 
-                    {/* For completed events, show the results icon */}
                     {!showUpcoming && (
                       <td>
                         {event.id && event.results !== false ? (
@@ -975,7 +979,6 @@ const EventList = () => {
                       </td>
                     )}
 
-                    {/* For upcoming events, show the information icon */}
                     {showUpcoming && (
                       <td>
                         {event.eventSite ? (

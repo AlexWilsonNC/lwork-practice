@@ -4320,6 +4320,22 @@ const tournamentList = [
   "date": "Aug 14, 2021",
   "flag": online
     },
+    {
+  "id": "2016_BOSTON",
+  "name": "Boston Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 27, 2016",
+    "flag": usa
+    },
+    {
+  "id": "2016_HOUSTON",
+    "name": "Houston Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 2, 2015",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {

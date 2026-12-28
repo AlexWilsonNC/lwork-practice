@@ -89,6 +89,13 @@
     white-space: nowrap;
 }
 
+.player-placement-number {
+    display: inline-block;
+    min-width: 50px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 .player-profile-sprites {
     display: flex;
     align-items: center;
@@ -641,6 +648,10 @@
         padding: 15px 10px;
     }
 
+    .player-placement-number {
+        min-width: 40px;
+    }
+
     .unknown-player-txt-wdth {
         width: 100%;
     }
@@ -706,6 +717,10 @@
 @media screen and (max-width: 450px) {
     .player-profile-page {
         padding: 12px 8px;
+    }
+
+    .player-placement-number {
+        min-width: 32px;
     }
 
     .accomplishment-label-full {
@@ -886,5 +901,238 @@
 
     .player-profile-page .player-results-heading h2 {
         font-size: 16px;
+    }
+}
+
+/* Player Profile — Five-column LP results table */
+
+.player-profile-page .results-table th:nth-child(1),
+.player-profile-page .results-table td:nth-child(1) {
+    width: 20%;
+}
+
+.player-profile-page .results-table th:nth-child(2),
+.player-profile-page .results-table td:nth-child(2) {
+    width: 35%;
+}
+
+.player-profile-page .results-table th:nth-child(3),
+.player-profile-page .results-table td:nth-child(3) {
+    width: 17%;
+}
+
+.player-profile-page .results-table th:nth-child(4),
+.player-profile-page .results-table td:nth-child(4) {
+    width: 10%;
+    text-align: center;
+}
+
+.player-profile-page .results-table th:nth-child(5),
+.player-profile-page .results-table td:nth-child(5) {
+    width: 18%;
+}
+
+.player-profile-page .player-sort-events-by-btns {
+    flex-wrap: wrap;
+}
+
+@media screen and (max-width: 800px) {
+
+    .player-profile-page .results-table th:nth-child(1),
+    .player-profile-page .results-table td:nth-child(1) {
+        width: 19%;
+    }
+
+    .player-profile-page .results-table th:nth-child(2),
+    .player-profile-page .results-table td:nth-child(2) {
+        width: 32%;
+    }
+
+    .player-profile-page .results-table th:nth-child(3),
+    .player-profile-page .results-table td:nth-child(3) {
+        width: 17%;
+    }
+
+    .player-profile-page .results-table th:nth-child(4),
+    .player-profile-page .results-table td:nth-child(4) {
+        width: 12%;
+    }
+
+    .player-profile-page .results-table th:nth-child(5),
+    .player-profile-page .results-table td:nth-child(5) {
+        width: 20%;
+    }
+
+    .player-profile-page .player-result-lp {
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .player-profile-page .player-sort-events-by-btns {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 0.9fr;
+        gap: 5px;
+    }
+
+    .player-profile-page .player-event-filter {
+        grid-column: 1 / -1;
+    }
+
+    .player-profile-page .player-result-lp {
+        font-size: 9px;
+    }
+
+    .player-profile-page .player-results-lp-total {
+        padding: 10px;
+    }
+
+    .player-profile-page .player-results-lp-total-label {
+        font-size: 11px;
+    }
+
+    .player-profile-page .player-results-lp-total-label>span {
+        font-size: 10px;
+    }
+
+    .player-profile-page .player-results-lp-total-value {
+        font-size: 15px;
+    }
+
+    .player-profile-page .player-deck-icons {
+        gap: 1px;
+    }
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 21px;
+    }
+
+    .player-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .player-profile-page .player-result-lp {
+        font-size: 8px;
+    }
+
+    .player-profile-page .player-deck-icons .sprite {
+        width: 18px;
+    }
+
+    .player-profile-page .player-deck-icons .material-symbols-outlined {
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+
+    .player-profile-page .results-table th:nth-child(1),
+    .player-profile-page .results-table td:nth-child(1) {
+        width: 19%;
+    }
+
+    .player-profile-page .results-table th:nth-child(2),
+    .player-profile-page .results-table td:nth-child(2) {
+        width: 29%;
+    }
+
+    .player-profile-page .results-table th:nth-child(3),
+    .player-profile-page .results-table td:nth-child(3) {
+        width: 18%;
+    }
+
+    .player-profile-page .results-table th:nth-child(4),
+    .player-profile-page .results-table td:nth-child(4) {
+        width: 12%;
+    }
+
+    .player-profile-page .results-table th:nth-child(5),
+    .player-profile-page .results-table td:nth-child(5) {
+        width: 22%;
+    }
+
+    .player-profile-page .results-table .white-link {
+        padding-right: 5px;
+    }
+
+    .player-profile-page .results-table td {
+        height: 48px;
+    }
+}
+
+.player-profile-page .player-event-name-mobile {
+    display: none;
+}
+
+@media screen and (max-width: 474px) {
+    .player-profile-page .player-event-name-full {
+        display: none;
+    }
+
+    .player-profile-page .player-event-name-mobile {
+        display: inline;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .profile-lp-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        margin: 16px 0 20px;
+    }
+
+    .profile-lp-controls .profile-lp-filter-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 5px;
+    }
+
+    .player-profile-page .profile-lp-controls .profile-lp-filter-label {
+        display: block;
+        width: 100%;
+        align-self: flex-start;
+        text-align: left !important;
+        margin: 0;
+        padding-left: 2px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .profile-lp-controls .division-filter-buttons {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 7px;
+        background: rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(128, 128, 128, 0.15);
+    }
+
+    .profile-lp-controls .division-filter-buttons button {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 9px 2px;
+        border-radius: 4px;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .profile-lp-controls .division-filter-buttons button.active {
+        background: #79c5ff;
+        color: #17232e;
     }
 }

@@ -7,6 +7,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import whenModernBecomesRetro from '../Articles/whenModernBecomesRetro';
 import forgottenFormat from '../Articles/forgottenFormat';
 import problemsof2010 from '../Articles/problemsof2010';
+import legendpoints from '../Articles/legend-points';
 
 const AllArticlesHomePage = styled.div`
   .article-card-content {color: ${({ theme }) => theme.text};}
@@ -14,6 +15,7 @@ const AllArticlesHomePage = styled.div`
 `;
 
 const articles = [
+  legendpoints,
   forgottenFormat,
   whenModernBecomesRetro,
   // problemsof2010,

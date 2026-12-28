@@ -21,7 +21,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 55px 0 40px;
+    padding: 15px 0 25px;
     text-align: center;
     border-bottom: 1px solid var(--players-border);
 }
@@ -669,7 +669,7 @@
     }
 
     .player-directory .pd-search-section {
-        padding: 32px 0 25px;
+        padding: 5px 0 25px;
     }
 
     .player-directory .pd-search-section h1 {
@@ -1009,5 +1009,472 @@
 
     .player-directory .pd-featured-card:hover {
         transform: none;
+    }
+}
+
+
+/* ==========================================
+   LEGENDS RANKINGS
+========================================== */
+
+.lp-view-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 auto 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--players-border);
+}
+
+.lp-view-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--players-muted);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.lp-view-tabs button:hover {
+    background: var(--players-hover);
+    color: var(--players-text);
+}
+
+.lp-view-tabs button.active {
+    background: var(--players-panel);
+    color: var(--players-accent);
+    border-color: var(--players-border);
+}
+
+.lp-view-tabs .material-symbols-outlined {
+    font-size: 21px;
+}
+
+/* Era and division controls */
+
+.lp-segmented {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px auto 10px;
+    padding: 4px;
+    gap: 4px;
+    background: var(--players-panel);
+    border: 1px solid var(--players-border);
+    border-radius: 8px;
+}
+
+.lp-segmented button {
+    min-height: 36px;
+    padding: 7px 24px;
+    background: transparent;
+    color: var(--players-muted);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.lp-segmented button:hover {
+    background: var(--players-hover);
+    color: var(--players-text);
+}
+
+.lp-segmented button.active {
+    background: var(--players-accent);
+    color: var(--players-input);
+}
+
+.lp-divisions {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.lp-division-description {
+    color: var(--players-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 24px;
+    padding: 0 12px;
+}
+
+.lp-divisions button {
+    padding: 7px 18px;
+}
+
+.lp-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    max-width: 550px;
+    margin: 12px auto 0;
+}
+
+.lp-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 8px 12px;
+    background: var(--players-input);
+    color: var(--players-text);
+    border: 1px solid var(--players-input-border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.lp-filters .pd-reset-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+}
+
+.lp-results {
+    scroll-margin-top: 90px;
+}
+
+.lp-explanation {
+    margin: 0 0 20px;
+}
+
+.lp-explanation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--players-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lp-explanation .meepers:hover {
+    text-decoration: underline;
+}
+
+.lp-explanation a:focus-visible {
+    outline: 2px solid var(--players-accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+.lp-explanation .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.lp-page-count {
+    margin: 18px 0 10px;
+    color: var(--players-muted);
+    font-size: 13px;
+}
+
+/* Ranking table */
+
+.lp-table {
+    width: 100%;
+}
+
+.lp-table th:nth-child(1) {
+    width: 10%;
+}
+
+.lp-table th:nth-child(2) {
+    width: 54%;
+}
+
+.lp-table th:nth-child(3) {
+    width: 16%;
+    text-align: center;
+}
+
+.lp-table th:nth-child(4) {
+    width: 20%;
+    text-align: right;
+}
+
+.lp-table td:nth-child(3) {
+    text-align: center;
+}
+
+.lp-table .lp-points {
+    color: var(--players-accent);
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.lp-points,
+.lp-results .pd-featured-stat strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.lp-table .pd-table-rank {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Pagination */
+
+.lp-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 24px 0 12px;
+}
+
+.lp-pagination button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 10px;
+    background: var(--players-input);
+    color: var(--players-text);
+    border: 1px solid var(--players-border);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lp-pagination button:hover:not(:disabled) {
+    background: var(--players-hover);
+}
+
+.lp-pagination button.active {
+    background: var(--players-accent);
+    border-color: var(--players-accent);
+    color: #17212c;
+}
+
+.lp-pagination button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.lp-pagination .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.lp-pagination > span {
+    color: var(--players-muted);
+}
+
+.lp-pagination-info {
+    flex-basis: 100%;
+    text-align: center;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--players-muted);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .lp-view-tabs {
+        gap: 5px;
+        margin-bottom: 20px;
+        margin-top: 10px;
+    }
+
+    .lp-view-tabs button {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 6px;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .lp-view-tabs .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+    .lp-segmented {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .lp-segmented button {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+
+    .lp-divisions button {
+        font-size: 11px;
+        padding: 8px 3px;
+    }
+
+    .lp-filters select {
+        width: 100%;
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .lp-table th,
+    .lp-table td {
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 12px;
+    }
+
+    .lp-table th:nth-child(1) {
+        width: 12%;
+    }
+
+    .lp-table th:nth-child(2) {
+        width: 50%;
+    }
+
+    .lp-table th:nth-child(3) {
+        width: 16%;
+    }
+
+    .lp-table th:nth-child(4) {
+        width: 22%;
+    }
+
+    .lp-pagination {
+        gap: 4px;
+    }
+
+    .lp-pagination button {
+        min-width: 29px;
+        height: 33px;
+        padding: 4px 7px;
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .lp-view-tabs .material-symbols-outlined {
+        display: none;
+    }
+
+    .lp-divisions button {
+        font-size: 10px;
+    }
+
+    .lp-table th,
+    .lp-table td {
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .lp-division-description {
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .lp-filters .pd-reset-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Legends Rankings — mobile table sizing */
+
+@media screen and (max-width: 700px) {
+    .player-directory .lp-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .player-directory .lp-table th:nth-child(1) {
+        width: 10%;
+    }
+
+    .player-directory .lp-table th:nth-child(2) {
+        width: 47%;
+    }
+
+    .player-directory .lp-table th:nth-child(3) {
+        width: 17%;
+    }
+
+    .player-directory .lp-table th:nth-child(4) {
+        width: 26%;
+    }
+
+    .player-directory .lp-table th,
+    .player-directory .lp-table td {
+        box-sizing: border-box;
+        padding: 12px 5px;
+        font-size: 12px;
+    }
+
+    .player-directory .lp-table th {
+        font-size: 10px;
+    }
+
+    .player-directory .lp-table .pd-player-link {
+        min-width: 0;
+        gap: 6px;
+        white-space: normal;
+    }
+
+    .player-directory .lp-table .pd-player-link > span:last-child {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .player-directory .lp-table .pd-flag-container {
+        flex-shrink: 0;
+    }
+
+    .player-directory .lp-table .lp-points {
+        font-size: 12px;
+        white-space: nowrap;
+        text-align: right;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .player-directory .lp-table th,
+    .player-directory .lp-table td {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .player-directory .lp-table .lp-points {
+        font-size: 11px;
     }
 }

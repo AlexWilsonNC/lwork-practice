@@ -445,10 +445,6 @@
     vertical-align: middle;
 }
 
-.tournament-directory .upcoming-events-table td:nth-child(3)>div:last-child {
-    display: inline;
-}
-
 .tournament-directory .country-name-tournaments {
     display: none;
 }
@@ -464,8 +460,6 @@
 .tournament-directory .event-wth-link:hover {
     color: var(--directory-accent);
 }
-
-/* Results and website buttons */
 
 .tournament-directory .event-icon-links {
     display: inline-flex;
@@ -1010,4 +1004,26 @@
     .tournament-directory .upcoming-events-table:has(.event-plan-heading) .event-plan-button .material-symbols-outlined {
         font-size: 17px;
     }
+}
+
+.tournament-directory .tournament-event-name {
+    display: flex;
+    align-items: center;
+}
+
+.tournament-directory .tournament-flags-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tournament-directory .flag-container {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.tournament-directory .tournament-flags {
+    display: block;
+    margin: 0;
 }

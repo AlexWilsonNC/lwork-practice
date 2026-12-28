@@ -2604,7 +2604,7 @@ toggle-wrap {
 }
 
 .deck-data-select-wrapper .deck-data-select:hover {
-    background: #dceefd;
+    /* background: #dceefd; */
     box-shadow: 0 2px 8px rgba(18, 144, 235, 0.12);
 }
 

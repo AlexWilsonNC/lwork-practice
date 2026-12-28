@@ -75,7 +75,7 @@ const PlayerDeckCenter = styled.div`
 `;
 
 const orderedSets = [
-    "DLR", "30C", "PBL", "CRI", "POR", "ASC", "PFL", "MEE", "MEG", "MEE", "MEP", 
+    "DLR", "30C", "PBL", "CRI", "POR", "ASC", "PFL", "MEE", "MEG", "MEE", "MEP",
     "BLK", "WHT", "DRI", "JTG", "PRE", "SSP", "SCR", "SFA", "TWM", "TEF", "PAF", "PAR", "MEW", "OBF", "PAL", "SVE", "SVI", "SVE", "PR-SV",
     "CRZ", "SIT", "LOR", "PGO", "ASR", "BRS", "FST", "CEL", "EVS", "CRE", "BST",
     "SHF", "VIV", "CPA", "DAA", "RCL", "SSH", "PR-SW",
@@ -900,19 +900,28 @@ const PlayerDeck = () => {
                             </div>
                         </div>
                     </div>
-                    {(totalCardCount !== 60 || playerData?.note) && (
-                        <div className="warning-message">
-                            <span className="material-symbols-outlined">warning</span>
-                            <div>
-                                {totalCardCount !== 60 && (
-                                    <div>Deck contains {totalCardCount} cards.</div>
-                                )}
-                                {playerData?.note && (
-                                    <div dangerouslySetInnerHTML={{ __html: playerData.note }} />
-                                )}
+                    {(eventId === '2000_MEGA_TROPICAL_BATTLE' ||
+                        totalCardCount !== 60 || playerData?.note) && (
+                            <div className="warning-message">
+                                <span className="material-symbols-outlined">
+                                    {eventId === '2000_MEGA_TROPICAL_BATTLE' &&
+                                        totalCardCount === 40 ? 'info' : 'warning'}
+                                </span>
+                                <div>
+                                    {eventId === '2000_MEGA_TROPICAL_BATTLE' && (
+                                        <div>This event utilized 40 card decklists.</div>
+                                    )}
+                                    {totalCardCount !== (
+                                        eventId === '2000_MEGA_TROPICAL_BATTLE' ? 40 : 60
+                                    ) && (
+                                            <div>Deck contains {totalCardCount} cards.</div>
+                                        )}
+                                    {playerData?.note && (
+                                        <div dangerouslySetInnerHTML={{ __html: playerData.note }} />
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
                     {!playerData ? (
                         null
                     ) : !cardData ? (

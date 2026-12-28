@@ -1580,9 +1580,18 @@ const playerSchema = new mongoose.Schema({
   id: String,
   name: String,
   flag: String,
+
+  legendsPoints: {
+    type: mongoose.Schema.Types.Mixed,
+    default: undefined
+  },
+
   results: [{
     eventId: String,
-    decklist: String
+    decklist: String,
+    legendsPoints: Number,
+    eventType: String,
+    dq: Boolean
   }]
 });
 
@@ -3598,6 +3607,24 @@ app.get('/api/formats/:format/promos', async (req, res) => {
     res.status(500).json({ error: 'Could not load format promos' });
   }
 });
+
+app.use(
+  '/legends-rankings',
+  express.static(
+    path.join(
+      __dirname,
+      'client',
+      'dist',
+      'legends-rankings'
+    ),
+    {
+      maxAge: '1h',
+      etag: true,
+      lastModified: true,
+      fallthrough: false
+    }
+  )
+);
 
 app.use(express.static(path.join(__dirname, "./client/dist")));
 

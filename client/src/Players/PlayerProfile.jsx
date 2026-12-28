@@ -110,10 +110,10 @@ const PlayerProfileContainer = styled.div`
 --profile-muted: ${({ theme }) =>
         theme.themeName === 'dark' ? '#b6c4d3' : '#586777'};
 --profile-division-bg: ${({ theme }) =>
-    theme.themeName === 'dark' ? '#414d5b' : '#d4dfe9'};
+        theme.themeName === 'dark' ? '#414d5b' : '#d4dfe9'};
 
 --profile-division-text: ${({ theme }) =>
-    theme.themeName === 'dark' ? '#c4d1df' : '#43566d'};
+        theme.themeName === 'dark' ? '#c4d1df' : '#43566d'};
 
     &.center-error {
     display: flex;
@@ -329,6 +329,309 @@ const PlayerProfileContainer = styled.div`
         padding: 6px 8px;
     }
 } 
+    .profile-lp-card {
+    background: var(--profile-panel);
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.profile-lp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-lp-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.profile-lp-header h2 .material-symbols-outlined {
+    color: var(--profile-accent);
+    font-size: 23px;
+}
+
+.profile-lp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--profile-accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#viewrankingstext:hover {
+    text-decoration: underline;
+}
+
+.profile-lp-link .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.profile-lp-controls {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.profile-lp-filter-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.profile-lp-filter-group:last-child {
+    align-items: flex-end;
+}
+
+.profile-lp-filter-label {
+    color: var(--profile-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+@media screen and (max-width: 600px) {
+    .profile-lp-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .profile-lp-filter-group,
+    .profile-lp-filter-group:last-child {
+        align-items: center;
+    }
+}
+
+.profile-lp-context {
+    color: var(--profile-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-lp-career {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--profile-border);
+}
+
+.profile-lp-career > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-lp-label {
+    font-size: 12px;
+    color: var(--profile-muted);
+    font-weight: 600;
+}
+
+.profile-lp-career strong {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-lp-points {
+    color: var(--profile-accent);
+}
+
+.profile-lp-career-rank {
+    text-align: right;
+}
+
+.profile-lp-peak-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--profile-muted);
+    margin: 18px 0 10px;
+}
+
+.profile-lp-peak-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.profile-lp-peak-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 15px 5px;
+    background: var(--profile-body);
+    border-radius: 7px;
+}
+
+.profile-lp-peak-item strong {
+    font-size: 23px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-lp-peak-points {
+    color: var(--profile-accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-lp-unranked {
+    padding: 30px 10px 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--profile-muted);
+}
+
+@media screen and (max-width: 600px) {
+    .profile-lp-card {
+        padding: 14px;
+    }
+
+    .profile-lp-header h2 {
+        font-size: 15px;
+        gap: 5px;
+    }
+
+    .profile-lp-header h2 .material-symbols-outlined {
+        font-size: 19px;
+    }
+
+    .profile-lp-link {
+        font-size: 10px;
+    }
+
+    .profile-lp-career strong {
+        font-size: 25px;
+    }
+
+    .profile-lp-label {
+        font-size: 10px;
+    }
+
+    .profile-lp-peak-item strong {
+        font-size: 19px;
+    }
+
+    .profile-lp-peak-points {
+        font-size: 10px;
+    }
+
+    .profile-lp-peak-grid {
+        gap: 6px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .profile-lp-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-lp-career strong {
+        font-size: 22px;
+    }
+}
+
+.player-profile-page .player-result-lp-heading,
+.player-result-lp-heading {
+    text-align: center;
+}
+
+.results-table .player-result-lp-cell {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.player-result-lp {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-result-lp.has-lp {
+    color: var(--profile-accent);
+}
+
+.player-result-lp.no-lp {
+    color: var(--profile-muted);
+    opacity: 0.55;
+    font-weight: 500;
+}
+
+@media screen and (max-width: 700px) {
+    .results-table .player-result-lp {
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .results-table .player-result-lp-cell {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .results-table .player-result-lp {
+        font-size: 9px;
+    }
+
+    .results-table .player-result-lp-cell {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+}
+
+.player-results-lp-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 15px;
+    margin-top: 8px;
+    margin-bottom: 25px;
+    background: var(--profile-panel);
+    border: 1px solid var(--profile-border);
+    border-radius: 6px;
+}
+
+.player-results-lp-total-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.player-results-lp-total-label > span {
+    color: var(--profile-muted);
+    font-size: 11px;
+}
+
+.player-results-lp-total-value {
+    color: var(--profile-accent);
+    font-size: 19px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
 .player-event-filter {
     background: var(--profile-panel);
     color: ${({ theme }) => theme.text};
@@ -525,13 +828,15 @@ const PlayerProfile = () => {
     const [player, setPlayer] = useState(null);
     const [error, setError] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
-    const [sortCriteria, setSortCriteria] = useState('date'); // Default sorting by date
+    const [sortCriteria, setSortCriteria] = useState('date');
     const decodedId = decodeURIComponent(id);
     const splitAt = decodedId.lastIndexOf('-');
     const rawName = decodedId.substring(0, splitAt);
     const playerFlag = decodedId.substring(splitAt + 1);
     const [showAllResults, setShowAllResults] = useState(false);
     const [accomplishmentDivision, setAccomplishmentDivision] = useState('all');
+    const [rankingEra, setRankingEra] = useState('allTime');
+    const [rankingDivision, setRankingDivision] = useState('masters');
     const [eventTypeFilter, setEventTypeFilter] = useState('all');
     const [accomplishmentFilter, setAccomplishmentFilter] = useState(null);
     const formattedName = rawName
@@ -545,7 +850,6 @@ const PlayerProfile = () => {
         setAccomplishmentFilter(null);
         setEventTypeFilter('all');
 
-        // Redirect players who have changed countries
         const redirectedId = playerRedirects[id];
 
         if (redirectedId) {
@@ -566,6 +870,34 @@ const PlayerProfile = () => {
                 }
 
                 const data = await response.json();
+
+                const mostRecentResult = [...(data.results || [])]
+                    .filter(result =>
+                        [
+                            'masters',
+                            'seniors',
+                            'juniors',
+                            'olderseniors',
+                            'youngseniors'
+                        ].includes(result.division?.toLowerCase())
+                    )
+                    .sort((a, b) =>
+                        parseDate(b.eventDate) - parseDate(a.eventDate)
+                    )[0];
+
+                let defaultRankingDivision =
+                    mostRecentResult?.division?.toLowerCase() || 'masters';
+
+                if (
+                    defaultRankingDivision === 'olderseniors' ||
+                    defaultRankingDivision === 'youngseniors'
+                ) {
+                    defaultRankingDivision = 'seniors';
+                }
+
+                setRankingDivision(defaultRankingDivision);
+                setRankingEra('allTime');
+
                 setPlayer(data);
             } catch (error) {
                 if (error.name !== 'AbortError') {
@@ -586,7 +918,7 @@ const PlayerProfile = () => {
                 <br></br>
                 <br></br>
                 <p className='unknown-player-txt-wdth'>
-                    Either <strong>{formattedName} ({playerFlag})</strong> has no Day 2 results in our database, or there's an error with the "player-flag" data in the URL, if you believe this to be an error, please contact us at <a href='mailto:ptcglegends@gmail.com' style={{ color: '#1290eb' }}>ptcglegends@gmail.com</a>.
+                    Either <strong>{formattedName} ({playerFlag})</strong> has no Day 2 results in our database, or there's an error with the "player-flag" in the URL, if you believe this to be an error, please contact us at <a href='mailto:ptcglegends@gmail.com' style={{ color: '#1290eb' }}>ptcglegends@gmail.com</a>.
                     <br></br><br></br>
                     <br></br><br></br>
                     <span className='small-text-info'>(NOTE: Even though we've begun to have Day 1 results & decklists available for 2025 events, those players are not integrated into our database if they've not yet had a seperate Day 2 performance, as that would be waaay too much data...)</span>
@@ -604,7 +936,19 @@ const PlayerProfile = () => {
         player.results.filter(result => !result.eventDate)
     );
 
+    const getResultLP = result =>
+        typeof result.legendsPoints === 'number' &&
+            Number.isFinite(result.legendsPoints)
+            ? result.legendsPoints
+            : 0;
+
     const sortedResults = [...player.results].sort((a, b) => {
+        if (sortCriteria === 'lp') {
+            return (
+                getResultLP(b) - getResultLP(a) ||
+                parseDate(b.eventDate) - parseDate(a.eventDate)
+            );
+        }
         if (sortCriteria === 'date') {
             return parseDate(b.eventDate) - parseDate(a.eventDate);
         }
@@ -679,10 +1023,53 @@ const PlayerProfile = () => {
         { key: 'other', label: 'Other Events' },
     ];
 
-    const divisionFilteredResults = player.results.filter(result => {
+    const matchesSelectedDivision = (result) => {
         if (accomplishmentDivision === 'all') return true;
-        return result.division?.toLowerCase() === accomplishmentDivision;
-    });
+
+        const division = result.division?.toLowerCase();
+
+        if (accomplishmentDivision === 'seniors') {
+            return [
+                'seniors',
+                'olderseniors',
+                'youngseniors'
+            ].includes(division);
+        }
+
+        return division === accomplishmentDivision;
+    };
+
+    const divisionFilteredResults = player.results.filter(
+        matchesSelectedDivision
+    );
+
+    const playerRankings =
+        player.legendsPoints?.[rankingEra]?.[rankingDivision];
+
+    const careerRanking = playerRankings?.career;
+
+    const peakRankings = [
+        { key: 'best3', label: 'Best 3' },
+        { key: 'best10', label: 'Best 10' },
+        { key: 'best20', label: 'Best 20' }
+    ];
+
+    const rankingEraLabel = {
+        allTime: 'All-Time',
+        modern: 'Modern',
+        legacy: 'Legacy'
+    }[rankingEra];
+
+    const formatLP = points =>
+        Number(points ?? 0).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    const formatRank = rank =>
+        rank > 0
+            ? `#${Number(rank).toLocaleString('en-US')}`
+            : 'Unranked';
 
     const accomplishmentSummary = accomplishmentRows.map(row => ({
         ...row,
@@ -699,6 +1086,10 @@ const PlayerProfile = () => {
     };
 
     const filteredResults = sortedResults.filter(result => {
+        if (!matchesSelectedDivision(result)) {
+            return false;
+        }
+
         if (
             eventTypeFilter !== 'all' &&
             getEventPriority(result) !== Number(eventTypeFilter)
@@ -711,12 +1102,7 @@ const PlayerProfile = () => {
                 row => row.label === accomplishmentFilter.finish
             );
 
-            const matchesDivision =
-                accomplishmentDivision === 'all' ||
-                result.division?.toLowerCase() === accomplishmentDivision;
-
             return (
-                matchesDivision &&
                 selectedRow?.filter(result) &&
                 getEventCategory(result) === accomplishmentFilter.category
             );
@@ -728,6 +1114,18 @@ const PlayerProfile = () => {
     const visibleResults = showAllResults || accomplishmentFilter || eventTypeFilter !== 'all'
         ? filteredResults
         : filteredResults.slice(0, 10);
+
+    const filteredTotalLP = filteredResults.reduce(
+        (total, result) =>
+            total + Math.round(getResultLP(result) * 100),
+        0
+    ) / 100;
+
+    const visibleTotalLP = visibleResults.reduce(
+        (total, result) =>
+            total + Math.round(getResultLP(result) * 100),
+        0
+    ) / 100;
 
     const handleAccomplishmentClick = (row, col) => {
         setEventTypeFilter('all');
@@ -928,6 +1326,130 @@ const PlayerProfile = () => {
                         </tbody>
                     </table>
                 </div>
+                <div className="profile-lp-card">
+                    <div className="profile-lp-header">
+                        <h2>
+                            <span className="material-symbols-outlined">leaderboard</span>
+                            Legends Rankings
+                        </h2>
+                        <Link to="/players"className="profile-lp-link">
+                            <span id='viewrankingstext'>Rankings Homepage</span>
+                            <span className="material-symbols-outlined">
+                                arrow_forward
+                            </span>
+                        </Link>
+                    </div>
+
+                    <div className="profile-lp-controls">
+                        <div className="profile-lp-filter-group">
+                            <span className="profile-lp-filter-label">
+                                Division
+                            </span>
+
+                            <div className="division-filter-buttons">
+                                {[
+                                    ['all', 'All'],
+                                    ['masters', 'Masters'],
+                                    ['seniors', 'Seniors'],
+                                    ['juniors', 'Juniors']
+                                ].map(([key, label]) => (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        className={rankingDivision === key ? 'active' : ''}
+                                        onClick={() => setRankingDivision(key)}
+                                        aria-pressed={rankingDivision === key}
+                                    >
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="profile-lp-filter-group">
+                            <span className="profile-lp-filter-label">
+                                Era
+                            </span>
+
+                            <div className="division-filter-buttons">
+                                {[
+                                    ['allTime', 'All-Time'],
+                                    ['modern', 'Modern'],
+                                    ['legacy', 'Legacy']
+                                ].map(([key, label]) => (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        className={rankingEra === key ? 'active' : ''}
+                                        onClick={() => setRankingEra(key)}
+                                        aria-pressed={rankingEra === key}
+                                    >
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {careerRanking?.rank > 0 ? (
+                        <>
+                            <div className="profile-lp-career">
+                                <div>
+                                    <span className="profile-lp-label">
+                                        Career Legend Points
+                                    </span>
+
+                                    <strong className="profile-lp-points">
+                                        {formatLP(careerRanking.points)}
+                                    </strong>
+                                </div>
+
+                                <div className="profile-lp-career-rank">
+                                    <span className="profile-lp-label">
+                                        {rankingEraLabel} World Rank
+                                    </span>
+
+                                    <strong>
+                                        {formatRank(careerRanking.rank)}
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div className="profile-lp-peak-heading">
+                                Peak Performance Rankings
+                            </div>
+
+                            <div className="profile-lp-peak-grid">
+                                {peakRankings.map(({ key, label }) => {
+                                    const ranking = playerRankings?.[key];
+
+                                    return (
+                                        <div
+                                            key={key}
+                                            className="profile-lp-peak-item"
+                                        >
+                                            <span className="profile-lp-label">
+                                                {label}
+                                            </span>
+
+                                            <strong>
+                                                {formatRank(ranking?.rank)}
+                                            </strong>
+
+                                            <span className="profile-lp-peak-points">
+                                                {formatLP(ranking?.points)} LP
+                                            </span>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </>
+                    ) : (
+                        <div className="profile-lp-unranked">
+                            No ranked accomplishments.
+                        </div>
+                    )}
+                </div>
                 <div className="player-results-heading">
                     <h2>Tournament Results</h2>
                     <span>
@@ -946,6 +1468,12 @@ const PlayerProfile = () => {
                         onClick={() => setSortCriteria('placement')}
                     >
                         Sort by Placement
+                    </button>
+                    <button
+                        className={`chart-button ${sortCriteria === 'lp' ? 'active' : ''}`}
+                        onClick={() => setSortCriteria('lp')}
+                    >
+                        Sort by LP
                     </button>
                     <select
                         className="player-event-filter"
@@ -995,6 +1523,7 @@ const PlayerProfile = () => {
                             <th>Date</th>
                             <th>Event</th>
                             <th>Placement</th>
+                            <th className="player-result-lp-heading" title="Legend Points">LP</th>
                             <th>Deck</th>
                         </tr>
                     </thead>
@@ -1006,7 +1535,12 @@ const PlayerProfile = () => {
                                     <div className='center-content'>
                                         <img src={logos[result.eventLogo]} className='event-type-logo3' alt="Event type" />
                                         <Link className='white-link' to={`${getEventLink(result.eventId, result.eventName)}/${result.division}`}>
-                                            {result.eventName}
+                                            <span className="player-event-name-full">
+                                                {result.eventName}
+                                            </span>
+                                            <span className="player-event-name-mobile">
+                                                {result.eventName?.replace(/World Championships/gi, 'Worlds')}
+                                            </span>
                                         </Link>
                                     </div>
                                 </td>
@@ -1025,26 +1559,47 @@ const PlayerProfile = () => {
                                             Final Boss
                                         </span>
                                     ) : (
-                                        getPlacementSuffix(result.placement)
+                                        <span className="player-placement-number">
+                                            {getPlacementSuffix(result.placement)}
+                                        </span>
                                     )}
                                     <span
-    className="placement-division-label"
-    title={{
-        masters: 'Masters',
-        seniors: 'Seniors',
-        juniors: 'Juniors',
-        professors: 'Professors',
-        olderSeniors: 'Older Seniors',
-        youngSeniors: 'Younger Seniors',
-        all: 'All Divisions'
-    }[result.division] || result.division}
->
-    {getDivisionAbbreviation(result.division)
-        .replace(/[()]/g, '')
-        .trim()
-        .toUpperCase()}
-</span>
-                                    </td>
+                                        className="placement-division-label"
+                                        title={{
+                                            masters: 'Masters',
+                                            seniors: 'Seniors',
+                                            juniors: 'Juniors',
+                                            professors: 'Professors',
+                                            olderSeniors: 'Older Seniors',
+                                            youngSeniors: 'Younger Seniors',
+                                            all: 'All Divisions'
+                                        }[result.division] || result.division}
+                                    >
+                                        {getDivisionAbbreviation(result.division)
+                                            .replace(/[()]/g, '')
+                                            .trim()
+                                            .toUpperCase()}
+                                    </span>
+                                </td>
+                                <td className="player-result-lp-cell">
+                                    <span
+                                        className={`player-result-lp ${getResultLP(result) > 0
+                                            ? 'has-lp'
+                                            : 'no-lp'
+                                            }`}
+                                        title={
+                                            getResultLP(result) > 0
+                                                ? `${formatLP(getResultLP(result))} Legend Points earned`
+                                                : typeof result.legendsPoints === 'number'
+                                                    ? 'No Legend Points awarded'
+                                                    : 'Legend Points unavailable'
+                                        }
+                                    >
+                                        {typeof result.legendsPoints === 'number'
+                                            ? formatLP(getResultLP(result))
+                                            : '—'}
+                                    </span>
+                                </td>
                                 <td>
                                     <div className='player-deck-icons center-content player-profile-sprites'>
                                         {(() => {
@@ -1121,6 +1676,27 @@ const PlayerProfile = () => {
                         ))}
                     </tbody>
                 </table>
+
+                <div className="player-results-lp-total">
+                    <div className="player-results-lp-total-label">
+                        <strong>Total Legend Points</strong>
+
+                        <span>
+                            {filteredResults.length} matching results
+                        </span>
+
+                        {visibleResults.length < filteredResults.length && (
+                            <span>
+                                {formatLP(visibleTotalLP)} LP from displayed results
+                            </span>
+                        )}
+                    </div>
+
+                    <strong className="player-results-lp-total-value">
+                        {formatLP(filteredTotalLP)} LP
+                    </strong>
+                </div>
+
                 {!accomplishmentFilter &&
                     eventTypeFilter === 'all' &&
                     filteredResults.length > 10 && (
@@ -1132,7 +1708,14 @@ const PlayerProfile = () => {
                         </button>
                     )}
             </div>
-            <p className='center-me italic playermayhavemore'>~ Player may have additional results not yet documented on PTCG Legends yet.</p>
+            <p className="center-me italic playermayhavemore">
+                Some official Junior and Senior Division results
+                use abbreviated surnames. As such, additional player results may
+                be listed separately in our{' '}
+                <Link to="/players" style={{ color: 'var(--profile-accent)' }}>
+                    player database
+                </Link>.
+            </p>
         </PlayerProfileContainer>
     );
 };

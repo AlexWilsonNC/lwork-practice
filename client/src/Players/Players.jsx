@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -154,8 +154,865 @@ const PlayerFlag = ({ flag }) => {
     );
 };
 
+
+const rankingsCache = new Map();
+
+const LP_PAGE_SIZE = 100;
+
+const formatLP = points =>
+    Number(points).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+const normalizePlayerSearch = value =>
+    String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+
+const LegendsRankings = () => {
+
+    const [era, setEra] = useState('allTime');
+    const [season, setSeason] = useState('all');
+    const [division, setDivision] = useState('masters');
+    const [method, setMethod] = useState('career');
+
+    const [region, setRegion] = useState('');
+    const [country, setCountry] = useState('');
+    const [search, setSearch] = useState('');
+
+    const [page, setPage] = useState(1);
+
+    const [rankings, setRankings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const [retry, setRetry] = useState(0);
+
+    const resultsRef = useRef(null);
+
+    const datasetKey = `${season === 'all' ? era : season}-${division}`;
+
+    const seasonOptions = Array.from(
+        { length: 2027 - 2000 + 1 },
+        (_, index) => String(2027 - index)
+    );
+
+    const eraOptions = [
+        ['allTime', 'All-Time'],
+        ['modern', 'Modern'],
+        ['legacy', 'Legacy']
+    ];
+
+    const divisionOptions = [
+        ['all', 'All Divisions'],
+        ['masters', 'Masters'],
+        ['seniors', 'Seniors'],
+        ['juniors', 'Juniors']
+    ];
+
+    const divisionDescriptions = {
+        all: 'Rankings based on combined accomplishments across all divisions throughout a player’s competitive career.',
+        masters: 'Rankings based exclusively on accomplishments earned in the Masters Division.',
+        seniors: 'Rankings based exclusively on accomplishments earned in the Seniors Division.',
+        juniors: 'Rankings based exclusively on accomplishments earned in the Juniors Division.'
+    };
+
+    useEffect(() => {
+
+        const controller = new AbortController();
+
+        setError('');
+
+        if (rankingsCache.has(datasetKey)) {
+            setRankings(
+                rankingsCache.get(datasetKey)
+            );
+
+            setLoading(false);
+            return;
+        }
+
+        setRankings([]);
+        setLoading(true);
+
+        const loadRankings = async () => {
+            try {
+                const response = await fetch(
+                    `/legends-rankings/${datasetKey}.json`,
+                    {
+                        signal: controller.signal
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        'Unable to load rankings'
+                    );
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error(
+                        'Invalid ranking data'
+                    );
+                }
+
+                if (!controller.signal.aborted) {
+                    if (rankingsCache.size >= 6) {
+                        const oldestKey =
+                            rankingsCache.keys().next().value;
+
+                        rankingsCache.delete(oldestKey);
+                    }
+
+                    rankingsCache.set(
+                        datasetKey,
+                        data
+                    );
+
+                    setRankings(data);
+                }
+
+            } catch (error) {
+
+                if (!controller.signal.aborted) {
+                    console.error(error);
+
+                    setError(
+                        'The Legends Rankings are currently unavailable.'
+                    );
+                }
+
+            } finally {
+
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadRankings();
+
+        return () => controller.abort();
+
+    }, [datasetKey, retry]);
+
+    const sortedRankings = useMemo(() => {
+        return rankings
+            .filter(player =>
+                player.rankings?.[method]?.rank > 0
+            )
+            .map(player => ({
+                id: player.id,
+                name: player.name,
+                flag: player.flag,
+
+                ...player.rankings[method],
+
+                searchName:
+                    normalizePlayerSearch(player.name)
+            }))
+            .sort((a, b) =>
+                a.rank - b.rank ||
+                a.name.localeCompare(b.name) ||
+                a.id.localeCompare(b.id)
+            );
+    }, [rankings, method]);
+
+    const filteredRankings = useMemo(() => {
+        const query = normalizePlayerSearch(search);
+        return sortedRankings.filter(player => {
+
+            if (
+                region &&
+                !regions[region]?.includes(player.flag)
+            ) {
+                return false;
+            }
+
+            if (
+                country &&
+                player.flag !== country
+            ) {
+                return false;
+            }
+
+            if (
+                query &&
+                !player.searchName.includes(query)
+            ) {
+                return false;
+            }
+
+            return true;
+        });
+
+    }, [
+        sortedRankings,
+        region,
+        country,
+        search
+    ]);
+
+    const countryCodes = useMemo(() => {
+
+        return Object.keys(playerCountryDropdown)
+            .filter(code =>
+                !region ||
+                regions[region]?.includes(code)
+            )
+            .sort((a, b) =>
+                playerCountryDropdown[a].localeCompare(
+                    playerCountryDropdown[b]
+                )
+            );
+
+    }, [region]);
+
+    const totalPlayers = filteredRankings.length;
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(totalPlayers / LP_PAGE_SIZE)
+    );
+
+    const currentPage = Math.min(
+        page,
+        totalPages
+    );
+
+    const startIndex =
+        (currentPage - 1) * LP_PAGE_SIZE;
+
+    const pagePlayers = filteredRankings.slice(
+        startIndex,
+        startIndex + LP_PAGE_SIZE
+    );
+
+    const showFeatured =
+        currentPage === 1 &&
+        !search.trim() &&
+        !region &&
+        !country;
+
+    const featuredPlayers = showFeatured
+        ? pagePlayers.slice(0, 3)
+        : [];
+
+    const tablePlayers = showFeatured
+        ? pagePlayers.slice(3)
+        : pagePlayers;
+
+    const changeFilter = (setter, value) => {
+        setter(value);
+        setPage(1);
+    };
+
+    const changeSeason = value => {
+        setSeason(value);
+
+        if (value !== 'all') {
+            setEra(
+                Number(value) >= 2017
+                    ? 'modern'
+                    : 'legacy'
+            );
+        }
+
+        setPage(1);
+    };
+
+    const changeEra = value => {
+        setEra(value);
+        setSeason('all');
+        setPage(1);
+    };
+
+    const changeRegion = value => {
+
+        setRegion(value);
+
+        if (
+            country &&
+            value &&
+            !regions[value]?.includes(country)
+        ) {
+            setCountry('');
+        }
+
+        setPage(1);
+    };
+
+    const changePage = nextPage => {
+
+        if (
+            nextPage < 1 ||
+            nextPage > totalPages
+        ) {
+            return;
+        }
+        setPage(nextPage);
+        resultsRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    };
+
+    const resetFilters = () => {
+        setEra('allTime');
+        setSeason('all');
+        setDivision('masters');
+        setMethod('career');
+        setRegion('');
+        setCountry('');
+        setSearch('');
+        setPage(1);
+    };
+
+    const visiblePages = [
+        ...new Set([
+            1,
+            ...Array.from(
+                { length: 5 },
+                (_, i) => currentPage + i - 2
+            ).filter(number =>
+                number >= 1 &&
+                number <= totalPages
+            ),
+            totalPages
+        ])
+    ].sort((a, b) => a - b);
+
+    const eraLabel =
+        season !== 'all'
+            ? season
+            : eraOptions.find(
+                option => option[0] === era
+            )?.[1];
+
+    const divisionLabel =
+        divisionOptions.find(
+            option => option[0] === division
+        )?.[1];
+
+    const methodLabel =
+        method === 'career'
+            ? season === 'all'
+                ? 'Career Rankings'
+                : 'Season Rankings'
+            : `Best ${method.slice(4)} Rankings`;
+
+    return (
+        <div className="lp-rankings">
+            <section className="pd-search-section">
+                <div className="pd-eyebrow">
+                    Pokémon Trading Card Game
+                </div>
+                <h1>Legends Rankings</h1>
+                <div className="lp-segmented">
+                    {eraOptions.map(([value, label]) => (
+                        <button
+                            key={value}
+                            type="button"
+                            aria-pressed={era === value}
+                            className={
+                                era === value ? 'active' : ''
+                            }
+                            onClick={() => changeEra(value)}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+                <div className="lp-segmented lp-divisions">
+                    {divisionOptions.map(([value, label]) => (
+                        <button
+                            key={value}
+                            type="button"
+                            aria-pressed={division === value}
+                            className={
+                                division === value
+                                    ? 'active'
+                                    : ''
+                            }
+                            onClick={() =>
+                                changeFilter(
+                                    setDivision,
+                                    value
+                                )
+                            }
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+
+                <p className="lp-division-description">
+                    {divisionDescriptions[division]}
+                </p>
+
+                <div className="pd-search-box">
+                    <span className="material-symbols-outlined">
+                        search
+                    </span>
+                    <input
+                        type="text"
+                        aria-label="Search ranked players"
+                        placeholder="Search ranked players..."
+                        value={search}
+                        onChange={e =>
+                            changeFilter(
+                                setSearch,
+                                e.target.value
+                            )
+                        }
+                    />
+
+                    {search && (
+                        <button
+                            type="button"
+                            className="pd-clear-search"
+                            aria-label="Clear search"
+                            onClick={() =>
+                                changeFilter(setSearch, '')
+                            }
+                        >
+                            <span className="material-symbols-outlined">
+                                close
+                            </span>
+                        </button>
+                    )}
+                </div>
+
+                <div className="lp-filters">
+                    <select
+                        aria-label="Ranking method"
+                        value={method}
+                        onChange={e =>
+                            changeFilter(
+                                setMethod,
+                                e.target.value
+                            )
+                        }
+                    >
+                        <option value="career">
+                            {season === 'all'
+                                ? 'Career Points'
+                                : 'Season Points'}
+                        </option>
+
+                        <option value="best3">
+                            Peak Performance — Best 3
+                        </option>
+
+                        <option value="best10">
+                            Peak Performance — Best 10
+                        </option>
+
+                        <option value="best20">
+                            Peak Performance — Best 20
+                        </option>
+                    </select>
+
+                    <select
+                        aria-label="Filter rankings by competitive season"
+                        value={season}
+                        onChange={e => changeSeason(e.target.value)}
+                    >
+                        <option value="all">All Seasons</option>
+
+                        {seasonOptions.map(year => (
+                            <option key={year} value={year}>
+                                {year} Season
+                            </option>
+                        ))}
+                    </select>
+
+                    <select
+                        aria-label="Filter rankings by region"
+                        value={region}
+                        onChange={e =>
+                            changeRegion(e.target.value)
+                        }
+                    >
+                        <option value="">All Regions</option>
+                        <option value="NA">North America</option>
+                        <option value="LA">Latin America</option>
+                        <option value="EU">Europe</option>
+                        <option value="OC">Oceania</option>
+                        <option value="AP">Asia-Pacific</option>
+                        <option value="MS">
+                            Middle East / South Africa
+                        </option>
+                    </select>
+
+                    <select
+                        aria-label="Filter rankings by country"
+                        value={country}
+                        onChange={e =>
+                            changeFilter(
+                                setCountry,
+                                e.target.value
+                            )
+                        }
+                    >
+                        <option value="">All Countries</option>
+
+                        {countryCodes.map(code => (
+                            <option
+                                key={code}
+                                value={code}
+                            >
+                                {playerCountryDropdown[code]}
+                            </option>
+                        ))}
+                    </select>
+
+                    <button
+                        type="button"
+                        className="pd-reset-btn"
+                        onClick={resetFilters}
+                    >
+                        <span className="material-symbols-outlined">
+                            restart_alt
+                        </span>
+
+                        Reset
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section
+                className="pd-results-section lp-results"
+                ref={resultsRef}
+            >
+
+                <div className="pd-results-heading">
+
+                    <div>
+                        <h2>
+                            {eraLabel} {methodLabel}
+                        </h2>
+
+                        <p>
+                            {divisionLabel}
+                            {method === 'career'
+                                ? ' '
+                                : ` · Player's Best ${method.slice(4)} results`}
+                        </p>
+                    </div>
+
+                    {!loading && !error && (
+                        <div className="pd-result-count">
+                            {totalPlayers.toLocaleString('en-US')}
+                            {' '}ranked players
+                        </div>
+                    )}
+
+                </div>
+
+                <div className="lp-explanation">
+                    <Link to="/articles/legend-points">
+                        <span className='meepers'>How Legend Points work</span>
+                        <span
+                            className="material-symbols-outlined"
+                            aria-hidden="true"
+                        >
+                            arrow_forward
+                        </span>
+                    </Link>
+                </div>
+
+                {loading ? (
+
+                    <div className="pd-loading">
+                        <div className="pd-spinner" />
+                        <span>Loading Legends Rankings...</span>
+                    </div>
+
+                ) : error ? (
+
+                    <div className="pd-empty-state">
+                        <span className="material-symbols-outlined">
+                            error_outline
+                        </span>
+
+                        <h3>Unable to load rankings</h3>
+
+                        <p>{error}</p>
+
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setRetry(value => value + 1)
+                            }
+                        >
+                            Try again
+                        </button>
+                    </div>
+
+                ) : totalPlayers === 0 ? (
+
+                    <div className="pd-empty-state">
+                        <span className="material-symbols-outlined">
+                            person_search
+                        </span>
+
+                        <h3>No ranked players found</h3>
+
+                        <p>
+                            Try a different name or adjust
+                            your ranking filters.
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={resetFilters}
+                        >
+                            Reset filters
+                        </button>
+                    </div>
+
+                ) : (
+
+                    <>
+                        {featuredPlayers.length > 0 && (
+                            <div className="pd-featured-grid">
+                                {featuredPlayers.map((player, index) => (
+                                    <Link
+                                        key={player.id}
+                                        to={`/player/${player.id}`}
+                                        className={`pd-featured-card pd-rank-${index + 1}`}
+                                    >
+
+                                        <div className="pd-featured-top">
+
+                                            <span className="pd-featured-rank">
+                                                <span>#</span>
+                                                {player.rank}
+                                            </span>
+
+                                            <PlayerFlag flag={player.flag} />
+
+                                        </div>
+
+                                        <div className="pd-featured-name">
+                                            {formatName(player.name)}
+                                        </div>
+
+                                        <div className="pd-featured-country">
+                                            {getCountryName(player.flag)}
+                                        </div>
+
+                                        <div className="pd-featured-bottom">
+
+                                            <div className="pd-featured-stat">
+                                                <strong>
+                                                    {formatLP(player.points)}
+                                                </strong>
+
+                                                <span>Legend Points</span>
+                                            </div>
+
+                                            <span className="material-symbols-outlined pd-featured-arrow">
+                                                arrow_forward
+                                            </span>
+
+                                        </div>
+
+                                    </Link>
+
+                                ))}
+
+                            </div>
+
+                        )}
+
+                        <div className="lp-page-count">
+                            Showing{' '}
+                            {(startIndex + 1).toLocaleString('en-US')}
+                            {' – '}
+                            {(startIndex + pagePlayers.length)
+                                .toLocaleString('en-US')}
+                            {' of '}
+                            {totalPlayers.toLocaleString('en-US')}
+                            {' players'}
+                        </div>
+
+                        {tablePlayers.length > 0 && (
+
+                            <table className="pd-player-table lp-table">
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Player</th>
+
+                                        <th
+                                            scope="col"
+                                            title="Points-earning results counted in this ranking"
+                                        >
+                                            Results
+                                        </th>
+
+                                        <th scope="col">
+                                            LP
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {tablePlayers.map(player => (
+
+                                        <tr key={player.id}>
+
+                                            <td className="pd-table-rank">
+                                                {player.rank.toLocaleString('en-US')}
+                                            </td>
+
+                                            <td>
+                                                <Link
+                                                    to={`/player/${player.id}`}
+                                                    className="pd-player-link"
+                                                >
+                                                    <PlayerFlag
+                                                        flag={player.flag}
+                                                    />
+
+                                                    <span>
+                                                        {formatName(player.name)}
+                                                    </span>
+                                                </Link>
+                                            </td>
+
+                                            <td className="pd-table-count">
+                                                {player.resultsCount
+                                                    .toLocaleString('en-US')}
+                                            </td>
+
+                                            <td className="lp-points">
+                                                {formatLP(player.points)}
+                                            </td>
+
+                                        </tr>
+
+                                    ))}
+
+                                </tbody>
+
+                            </table>
+
+                        )}
+
+                        {totalPages > 1 && (
+                            <div className="lp-pagination">
+                                <button
+                                    type="button"
+                                    disabled={currentPage === 1}
+                                    onClick={() => changePage(1)}
+                                >
+                                    First
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-label="Previous page"
+                                    disabled={currentPage === 1}
+                                    onClick={() =>
+                                        changePage(currentPage - 1)
+                                    }
+                                >
+                                    <span className="material-symbols-outlined">
+                                        chevron_left
+                                    </span>
+                                </button>
+
+                                {visiblePages.map((number, index) => (
+
+                                    <React.Fragment key={number}>
+
+                                        {index > 0 &&
+                                            number - visiblePages[index - 1] > 1 && (
+                                                <span>…</span>
+                                            )}
+
+                                        <button
+                                            type="button"
+                                            aria-current={
+                                                number === currentPage
+                                                    ? 'page'
+                                                    : undefined
+                                            }
+                                            className={
+                                                number === currentPage
+                                                    ? 'active'
+                                                    : ''
+                                            }
+                                            onClick={() =>
+                                                changePage(number)
+                                            }
+                                        >
+                                            {number}
+                                        </button>
+
+                                    </React.Fragment>
+
+                                ))}
+
+                                <button
+                                    type="button"
+                                    aria-label="Next page"
+                                    disabled={currentPage === totalPages}
+                                    onClick={() =>
+                                        changePage(currentPage + 1)
+                                    }
+                                >
+                                    <span className="material-symbols-outlined">
+                                        chevron_right
+                                    </span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    disabled={currentPage === totalPages}
+                                    onClick={() =>
+                                        changePage(totalPages)
+                                    }
+                                >
+                                    Last
+                                </button>
+
+                                <div className="lp-pagination-info">
+                                    Page {currentPage.toLocaleString('en-US')}
+                                    {' of '}
+                                    {totalPages.toLocaleString('en-US')}
+                                </div>
+
+                            </div>
+
+                        )}
+
+                    </>
+
+                )}
+
+            </section>
+
+        </div>
+    );
+};
+
 const Players = () => {
     const { theme } = useTheme();
+
+    const [activeTab, setActiveTab] =
+        useState('rankings');
 
     const [players, setPlayers] = useState([]);
     const [topPlayers, setTopPlayers] = useState([]);
@@ -196,8 +1053,12 @@ const Players = () => {
         sortType !== 'results' ||
         sortOrder !== 'desc';
 
-    // Load the lightweight static leaderboard.
     useEffect(() => {
+
+        if (activeTab !== 'directory') {
+            return;
+        }
+
         const controller = new AbortController();
 
         const fetchTopPlayers = async () => {
@@ -244,10 +1105,13 @@ const Players = () => {
         fetchTopPlayers();
 
         return () => controller.abort();
-    }, []);
+    }, [activeTab]);
 
-    // Only query MongoDB when searching or selecting a country.
     useEffect(() => {
+        if (activeTab !== 'directory') {
+            return;
+        }
+
         setSearchError('');
 
         if (!trimmedSearch && !countryFilter) {
@@ -319,6 +1183,7 @@ const Players = () => {
             controller.abort();
         };
     }, [
+        activeTab,
         page,
         limit,
         sortType,
@@ -439,21 +1304,34 @@ const Players = () => {
             className="player-directory"
         >
             <Helmet>
-                <title>Players | PTCG Legends</title>
+                <title>
+                    {activeTab === 'rankings'
+                        ? 'Legends Rankings – Pokémon TCG Player Rankings | PTCG Legends'
+                        : 'Pokémon TCG Player Directory | PTCG Legends'}
+                </title>
 
                 <meta
                     name="description"
-                    content="Explore competitive Pokémon TCG players, tournament results and career accomplishments from across all eras."
+                    content={
+                        activeTab === 'rankings'
+                            ? 'Explore all-time Pokémon TCG player rankings across every era and age division. Discover the greatest players in history through Legend Points (LP).'
+                            : 'Search competitive Pokémon TCG players from around the world. Explore tournament results, decklists, championship victories and career accomplishments.'
+                    }
+                />
+
+                <link
+                    rel="canonical"
+                    href="https://www.ptcglegends.com/players"
                 />
 
                 <meta
                     property="og:title"
-                    content="Players | PTCG Legends"
+                    content="Legends Rankings – Pokémon TCG Player Rankings"
                 />
 
                 <meta
                     property="og:description"
-                    content="Search competitive Pokémon TCG players and explore their tournament histories."
+                    content="Who are the greatest Pokémon TCG players of all time? Explore historical player rankings, career accomplishments and peak performances through Legend Points."
                 />
 
                 <meta
@@ -461,423 +1339,457 @@ const Players = () => {
                     content="https://www.ptcglegends.com/players"
                 />
 
-                <meta
-                    property="og:type"
-                    content="website"
-                />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="PTCG Legends" />
+                <meta property="og:locale" content="en_US" />
 
-                <meta
-                    name="author"
-                    content="PTCG Legends"
-                />
+                <meta name="author" content="PTCG Legends" />
+                <meta name="robots" content="index, follow" />
 
                 <meta
                     name="twitter:card"
-                    content="summary_large_image"
+                    content="summary"
                 />
 
                 <meta
                     name="twitter:title"
-                    content="Players | PTCG Legends"
+                    content="Legends Rankings – Pokémon TCG Player Rankings"
+                />
+
+                <meta
+                    name="twitter:description"
+                    content="Discover the greatest Pokémon TCG players of all time through the Legends Rankings and Legend Points (LP)."
                 />
             </Helmet>
 
             <main className="pd-container">
 
-                {/* Search section */}
-
-                <section className="pd-search-section">
-
-                    <div className="pd-eyebrow">
-                        Pokémon Trading Card Game
-                    </div>
-
-                    <h1>Find a Player</h1>
-
-                    <p className="pd-description">
-                        Explore competitive Pokémon TCG players,
-                        tournament results and career accomplishments
-                        from around the world.
-                    </p>
-
-                    <div className="pd-search-box">
-                        <span
-                            className="material-symbols-outlined"
-                            aria-hidden="true"
-                        >
-                            search
-                        </span>
-
-                        <input
-                            type="text"
-                            aria-label="Search players by name"
-                            placeholder="Search by player name..."
-                            value={searchTerm}
-                            onChange={e => {
-                                setSearchTerm(e.target.value);
-                                setPage(1);
-                            }}
-                        />
-
-                        {searchTerm && (
-                            <button
-                                type="button"
-                                className="pd-clear-search"
-                                aria-label="Clear search"
-                                onClick={() => {
-                                    setSearchTerm('');
-                                    setPage(1);
-                                }}
-                            >
-                                <span className="material-symbols-outlined">
-                                    close
-                                </span>
-                            </button>
-                        )}
-                    </div>
-
-                    {/* Mobile filter reveal */}
+                <nav
+                    className="lp-view-tabs"
+                    aria-label="Players page views"
+                >
 
                     <button
                         type="button"
-                        className="pd-mobile-filters"
-                        aria-expanded={filtersOpen}
-                        aria-controls="pd-filters"
+                        aria-pressed={activeTab === 'rankings'}
+                        className={
+                            activeTab === 'rankings'
+                                ? 'active'
+                                : ''
+                        }
                         onClick={() =>
-                            setFiltersOpen(prev => !prev)
+                            setActiveTab('rankings')
                         }
                     >
                         <span className="material-symbols-outlined">
-                            tune
+                            leaderboard
                         </span>
 
-                        Filters
-
-                        {hasActiveFilters && (
-                            <span className="pd-filter-dot" />
-                        )}
-
-                        <span className="material-symbols-outlined pd-filter-chevron">
-                            {filtersOpen
-                                ? 'expand_less'
-                                : 'expand_more'}
-                        </span>
+                        Legends Rankings
                     </button>
 
-                    {/* Compact filters */}
-
-                    <div
-                        id="pd-filters"
-                        className={`pd-filters ${
-                            filtersOpen ? 'pd-filters-open' : ''
-                        }`}
+                    <button
+                        type="button"
+                        aria-pressed={activeTab === 'directory'}
+                        className={
+                            activeTab === 'directory'
+                                ? 'active'
+                                : ''
+                        }
+                        onClick={() =>
+                            setActiveTab('directory')
+                        }
                     >
-                        <select
-                            aria-label="Filter by region"
-                            value={regionFilter}
-                            onChange={e =>
-                                changeRegion(e.target.value)
-                            }
-                        >
-                            <option value="">All Regions</option>
-                            <option value="NA">North America</option>
-                            <option value="LA">Latin America</option>
-                            <option value="EU">Europe</option>
-                            <option value="OC">Oceania</option>
-                            <option value="AP">Asia-Pacific</option>
-                            <option value="MS">
-                                Middle East / South Africa
-                            </option>
-                        </select>
+                        <span className="material-symbols-outlined">
+                            group
+                        </span>
 
-                        <select
-                            aria-label="Filter by country"
-                            value={countryFilter}
-                            onChange={e => {
-                                setCountryFilter(e.target.value);
-                                setPage(1);
-                            }}
-                        >
-                            <option value="">All Countries</option>
+                        Player Directory
+                    </button>
 
-                            {sortedCountryCodes.map(countryCode => (
-                                <option
-                                    key={countryCode}
-                                    value={countryCode}
-                                >
-                                    {playerCountryDropdown[countryCode]}
-                                </option>
-                            ))}
-                        </select>
+                </nav>
 
-                        <select
-                            aria-label="Sort players"
-                            value={`${sortType}-${sortOrder}`}
-                            onChange={e =>
-                                changeSort(e.target.value)
-                            }
-                        >
-                            <option value="results-desc">
-                                Most Results
-                            </option>
+                {activeTab === 'rankings' ? (
 
-                            <option value="results-asc">
-                                Fewest Results
-                            </option>
+                    <LegendsRankings />
 
-                            <option value="name-asc">
-                                Name: A – Z
-                            </option>
+                ) : (
 
-                            <option value="name-desc">
-                                Name: Z – A
-                            </option>
-                        </select>
+                    <>
+                        <section className="pd-search-section">
 
-                        <button
-                            type="button"
-                            className="pd-reset-btn"
-                            onClick={resetFilters}
-                        >
-                            <span className="material-symbols-outlined">
-                                restart_alt
-                            </span>
-
-                            Reset
-                        </button>
-                    </div>
-                </section>
-
-                {/* Player results */}
-
-                <section className="pd-results-section">
-
-                    <div className="pd-results-heading">
-                        <div>
-                            <h2>
-                                {isDefaultView
-                                    ? 'Most Recorded Results'
-                                    : hasSearch
-                                        ? 'Player Search Results'
-                                        : 'Top Players'}
-                            </h2>
-
-                            <p>
-                                {isDefaultView
-                                    ? 'Across all documented tournaments and eras.'
-                                    : hasSearch
-                                        ? 'Select a player to explore their tournament history.'
-                                        : 'Showing players from the top 25 leaderboard.'}
-                            </p>
-                        </div>
-
-                        {!isLoading && !currentError && (
-                            <div className="pd-result-count">
-                                {isDefaultView
-                                    ? `Top ${sortedPlayers.length} players`
-                                    : `${sortedPlayers.length} players shown`}
+                            <div className="pd-eyebrow">
+                                Pokémon Trading Card Game
                             </div>
-                        )}
-                    </div>
 
-                    {regionFilter && (
-                        <p className="pd-filter-note">
-                            {hasSearch
-                                ? 'Region filtering applies to the current page of results.'
-                                : 'Region filtering applies to the top 25 leaderboard. Select a country to search the full database.'}
-                        </p>
-                    )}
+                            <h1>Find a Player</h1>
 
-                    {isLoading ? (
-                        <div className="pd-loading">
-                            <div className="pd-spinner" />
-                            <span>Loading players...</span>
-                        </div>
-                    ) : currentError ? (
-                        <div className="pd-empty-state">
-                            <span className="material-symbols-outlined">
-                                error_outline
-                            </span>
-
-                            <h3>Unable to load players</h3>
-
-                            <p>{currentError}</p>
-                        </div>
-                    ) : sortedPlayers.length === 0 ? (
-                        <div className="pd-empty-state">
-                            <span className="material-symbols-outlined">
-                                person_search
-                            </span>
-
-                            <h3>No players found</h3>
-
-                            <p>
-                                Try a different name or adjust your filters.
+                            <p className="pd-description">
+                                Explore competitive Pokémon TCG players,
+                                tournament results and career accomplishments
+                                from around the world.
                             </p>
 
-                            <button
-                                type="button"
-                                onClick={resetFilters}
-                            >
-                                Reset filters
-                            </button>
-                        </div>
-                    ) : (
-                        <>
-                            {/* Featured top three */}
-
-                            {featuredPlayers.length > 0 && (
-                                <div className="pd-featured-grid">
-                                    {featuredPlayers.map((player, index) => (
-                                        <Link
-                                            key={player.id}
-                                            to={`/player/${player.id}`}
-                                            className={`pd-featured-card pd-rank-${index + 1}`}
-                                        >
-                                            <div className="pd-featured-top">
-                                                <span className="pd-featured-rank">
-                                                    <span>#</span>
-                                                    {index + 1}
-                                                </span>
-
-                                                <PlayerFlag flag={player.flag} />
-                                            </div>
-
-                                            <div className="pd-featured-name">
-                                                {formatName(player.name)}
-                                            </div>
-
-                                            <div className="pd-featured-country">
-                                                {getCountryName(player.flag)}
-                                            </div>
-
-                                            <div className="pd-featured-bottom">
-                                                <div className="pd-featured-stat">
-                                                    <strong>
-                                                        {getResultsCount(player)
-                                                            .toLocaleString('en-US')}
-                                                    </strong>
-
-                                                    <span>Recorded results</span>
-                                                </div>
-
-                                                <span className="material-symbols-outlined pd-featured-arrow">
-                                                    arrow_forward
-                                                </span>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            )}
-
-                            {/* Player table */}
-
-                            {tablePlayers.length > 0 && (
-                                <table className="pd-player-table">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">#</th>
-                                            <th scope="col">Player</th>
-                                            <th scope="col">Results</th>
-                                            <th
-                                                scope="col"
-                                                aria-label="View profile"
-                                            />
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        {tablePlayers.map((player, index) => (
-                                            <tr key={player.id}>
-                                                <td className="pd-table-rank">
-                                                    {isDefaultView
-                                                        ? index + featuredPlayers.length + 1
-                                                        : (hasSearch
-                                                            ? (page - 1) * limit
-                                                            : 0) + index + 1}
-                                                </td>
-
-                                                <td>
-                                                    <Link
-                                                        to={`/player/${player.id}`}
-                                                        className="pd-player-link"
-                                                    >
-                                                        <PlayerFlag
-                                                            flag={player.flag}
-                                                        />
-
-                                                        <span>
-                                                            {formatName(player.name)}
-                                                        </span>
-                                                    </Link>
-                                                </td>
-
-                                                <td className="pd-table-count">
-                                                    {getResultsCount(player)
-                                                        .toLocaleString('en-US')}
-                                                </td>
-
-                                                <td>
-                                                    <Link
-                                                        to={`/player/${player.id}`}
-                                                        className="pd-profile-link"
-                                                        aria-label={`View ${formatName(player.name)}'s profile`}
-                                                    >
-                                                        <span className="material-symbols-outlined">
-                                                            chevron_right
-                                                        </span>
-                                                    </Link>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            )}
-                        </>
-                    )}
-
-                    {/* Search pagination */}
-
-                    {hasSearch &&
-                        !isLoading &&
-                        !currentError &&
-                        totalPages > 1 && (
-                            <div className="pd-pagination">
-                                <button
-                                    type="button"
-                                    disabled={page === 1}
-                                    onClick={() =>
-                                        changePage(page - 1)
-                                    }
+                            <div className="pd-search-box">
+                                <span
+                                    className="material-symbols-outlined"
+                                    aria-hidden="true"
                                 >
-                                    <span className="material-symbols-outlined">
-                                        chevron_left
-                                    </span>
-
-                                    Previous
-                                </button>
-
-                                <span>
-                                    Page {page} of {totalPages}
+                                    search
                                 </span>
 
-                                <button
-                                    type="button"
-                                    disabled={page >= totalPages}
-                                    onClick={() =>
-                                        changePage(page + 1)
+                                <input
+                                    type="text"
+                                    aria-label="Search players by name"
+                                    placeholder="Search by player name..."
+                                    value={searchTerm}
+                                    onChange={e => {
+                                        setSearchTerm(e.target.value);
+                                        setPage(1);
+                                    }}
+                                />
+
+                                {searchTerm && (
+                                    <button
+                                        type="button"
+                                        className="pd-clear-search"
+                                        aria-label="Clear search"
+                                        onClick={() => {
+                                            setSearchTerm('');
+                                            setPage(1);
+                                        }}
+                                    >
+                                        <span className="material-symbols-outlined">
+                                            close
+                                        </span>
+                                    </button>
+                                )}
+                            </div>
+                            <button
+                                type="button"
+                                className="pd-mobile-filters"
+                                aria-expanded={filtersOpen}
+                                aria-controls="pd-filters"
+                                onClick={() =>
+                                    setFiltersOpen(prev => !prev)
+                                }
+                            >
+                                <span className="material-symbols-outlined">
+                                    tune
+                                </span>
+
+                                Filters
+
+                                {hasActiveFilters && (
+                                    <span className="pd-filter-dot" />
+                                )}
+
+                                <span className="material-symbols-outlined pd-filter-chevron">
+                                    {filtersOpen
+                                        ? 'expand_less'
+                                        : 'expand_more'}
+                                </span>
+                            </button>
+                            <div
+                                id="pd-filters"
+                                className={`pd-filters ${filtersOpen ? 'pd-filters-open' : ''
+                                    }`}
+                            >
+                                <select
+                                    aria-label="Filter by region"
+                                    value={regionFilter}
+                                    onChange={e =>
+                                        changeRegion(e.target.value)
                                     }
                                 >
-                                    Next
+                                    <option value="">All Regions</option>
+                                    <option value="NA">North America</option>
+                                    <option value="LA">Latin America</option>
+                                    <option value="EU">Europe</option>
+                                    <option value="OC">Oceania</option>
+                                    <option value="AP">Asia-Pacific</option>
+                                    <option value="MS">
+                                        Middle East / South Africa
+                                    </option>
+                                </select>
 
+                                <select
+                                    aria-label="Filter by country"
+                                    value={countryFilter}
+                                    onChange={e => {
+                                        setCountryFilter(e.target.value);
+                                        setPage(1);
+                                    }}
+                                >
+                                    <option value="">All Countries</option>
+
+                                    {sortedCountryCodes.map(countryCode => (
+                                        <option
+                                            key={countryCode}
+                                            value={countryCode}
+                                        >
+                                            {playerCountryDropdown[countryCode]}
+                                        </option>
+                                    ))}
+                                </select>
+
+                                <select
+                                    aria-label="Sort players"
+                                    value={`${sortType}-${sortOrder}`}
+                                    onChange={e =>
+                                        changeSort(e.target.value)
+                                    }
+                                >
+                                    <option value="results-desc">
+                                        Most Results
+                                    </option>
+
+                                    <option value="results-asc">
+                                        Fewest Results
+                                    </option>
+
+                                    <option value="name-asc">
+                                        Name: A – Z
+                                    </option>
+
+                                    <option value="name-desc">
+                                        Name: Z – A
+                                    </option>
+                                </select>
+
+                                <button
+                                    type="button"
+                                    className="pd-reset-btn"
+                                    onClick={resetFilters}
+                                >
                                     <span className="material-symbols-outlined">
-                                        chevron_right
+                                        restart_alt
                                     </span>
+
+                                    Reset
                                 </button>
                             </div>
-                        )}
-                </section>
+                        </section>
+                        <section className="pd-results-section">
+                            <div className="pd-results-heading">
+                                <div>
+                                    <h2>
+                                        {isDefaultView
+                                            ? 'Most Recorded Results'
+                                            : hasSearch
+                                                ? 'Player Search Results'
+                                                : 'Top Players'}
+                                    </h2>
+                                    <p>
+                                        {isDefaultView
+                                            ? 'Across all documented tournaments and eras.'
+                                            : hasSearch
+                                                ? 'Select a player to explore their tournament history.'
+                                                : 'Showing players from the top 25 leaderboard.'}
+                                    </p>
+                                </div>
 
+                                {!isLoading && !currentError && (
+                                    <div className="pd-result-count">
+                                        {isDefaultView
+                                            ? `Top ${sortedPlayers.length} players`
+                                            : `${sortedPlayers.length} players shown`}
+                                    </div>
+                                )}
+                            </div>
+
+                            {regionFilter && (
+                                <p className="pd-filter-note">
+                                    {hasSearch
+                                        ? 'Region filtering applies to the current page of results.'
+                                        : 'Region filtering applies to the top 25 leaderboard. Select a country to search the full database.'}
+                                </p>
+                            )}
+
+                            {isLoading ? (
+                                <div className="pd-loading">
+                                    <div className="pd-spinner" />
+                                    <span>Loading players...</span>
+                                </div>
+                            ) : currentError ? (
+                                <div className="pd-empty-state">
+                                    <span className="material-symbols-outlined">
+                                        error_outline
+                                    </span>
+
+                                    <h3>Unable to load players</h3>
+
+                                    <p>{currentError}</p>
+                                </div>
+                            ) : sortedPlayers.length === 0 ? (
+                                <div className="pd-empty-state">
+                                    <span className="material-symbols-outlined">
+                                        person_search
+                                    </span>
+
+                                    <h3>No players found</h3>
+
+                                    <p>
+                                        Try a different name or adjust your filters.
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        onClick={resetFilters}
+                                    >
+                                        Reset filters
+                                    </button>
+                                </div>
+                            ) : (
+                                <>
+                                    {featuredPlayers.length > 0 && (
+                                        <div className="pd-featured-grid">
+                                            {featuredPlayers.map((player, index) => (
+                                                <Link
+                                                    key={player.id}
+
+                                                    to={`/player/${player.id}`}
+                                                    className={`pd-featured-card pd-rank-${index + 1}`}
+                                                >
+                                                    <div className="pd-featured-top">
+                                                        <span className="pd-featured-rank">
+                                                            <span>#</span>
+                                                            {index + 1}
+                                                        </span>
+
+                                                        <PlayerFlag flag={player.flag} />
+                                                    </div>
+
+                                                    <div className="pd-featured-name">
+                                                        {formatName(player.name)}
+                                                    </div>
+
+                                                    <div className="pd-featured-country">
+                                                        {getCountryName(player.flag)}
+                                                    </div>
+
+                                                    <div className="pd-featured-bottom">
+                                                        <div className="pd-featured-stat">
+                                                            <strong>
+                                                                {getResultsCount(player)
+                                                                    .toLocaleString('en-US')}
+                                                            </strong>
+
+                                                            <span>Recorded results</span>
+                                                        </div>
+
+                                                        <span className="material-symbols-outlined pd-featured-arrow">
+                                                            arrow_forward
+                                                        </span>
+                                                    </div>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                    {tablePlayers.length > 0 && (
+                                        <table className="pd-player-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">#</th>
+                                                    <th scope="col">Player</th>
+                                                    <th scope="col">Results</th>
+                                                    <th
+                                                        scope="col"
+                                                        aria-label="View profile"
+                                                    />
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                {tablePlayers.map((player, index) => (
+                                                    <tr key={player.id}>
+                                                        <td className="pd-table-rank">
+                                                            {isDefaultView
+                                                                ? index + featuredPlayers.length + 1
+                                                                : (hasSearch
+                                                                    ? (page - 1) * limit
+                                                                    : 0) + index + 1}
+                                                        </td>
+
+                                                        <td>
+                                                            <Link
+                                                                to={`/player/${player.id}`}
+                                                                className="pd-player-link"
+                                                            >
+                                                                <PlayerFlag
+                                                                    flag={player.flag}
+                                                                />
+
+                                                                <span>
+                                                                    {formatName(player.name)}
+                                                                </span>
+                                                            </Link>
+                                                        </td>
+
+                                                        <td className="pd-table-count">
+                                                            {getResultsCount(player)
+                                                                .toLocaleString('en-US')}
+                                                        </td>
+
+                                                        <td>
+                                                            <Link
+                                                                to={`/player/${player.id}`}
+                                                                className="pd-profile-link"
+                                                                aria-label={`View ${formatName(player.name)}'s profile`}
+                                                            >
+                                                                <span className="material-symbols-outlined">
+                                                                    chevron_right
+                                                                </span>
+                                                            </Link>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    )}
+                                </>
+                            )}
+                            {hasSearch &&
+                                !isLoading &&
+                                !currentError &&
+                                totalPages > 1 && (
+                                    <div className="pd-pagination">
+                                        <button
+                                            type="button"
+                                            disabled={page === 1}
+                                            onClick={() =>
+                                                changePage(page - 1)
+                                            }
+                                        >
+                                            <span className="material-symbols-outlined">
+                                                chevron_left
+                                            </span>
+
+                                            Previous
+                                        </button>
+
+                                        <span>
+                                            Page {page} of {totalPages}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            disabled={page >= totalPages}
+                                            onClick={() =>
+                                                changePage(page + 1)
+                                            }
+                                        >
+                                            Next
+
+                                            <span className="material-symbols-outlined">
+                                                chevron_right
+                                            </span>
+                                        </button>
+                                    </div>
+                                )}
+                        </section>
+                    </>
+                )}
             </main>
         </PlayerListContainer>
     );
