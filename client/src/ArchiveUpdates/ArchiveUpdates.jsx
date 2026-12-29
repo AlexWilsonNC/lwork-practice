@@ -74,6 +74,7 @@ import crobat from '../../public/assets/sprites/crobat.png'
 import landorustherian from '../../public/assets/sprites/landorus-therian.png'
 import seismitoad from '../../public/assets/sprites/seismitoad.png'
 import manectric from '../../public/assets/sprites/manectric.png'
+import mewtwoMegaY from '../../public/assets/sprites/mewtwo-mega-y.png'
 import groudonprimal from '../../public/assets/sprites/groudon-primal.png'
 import trubbish from '../../public/assets/sprites/trubbish.png'
 import flareon from '../../public/assets/sprites/flareon.png'
@@ -194,11 +195,58 @@ const ArchiveUpdates = () => {
 
           {/* <hr className='archive-updates-mini-hr'></hr> */}
 
-          {/* <hr className='title-hr' />
+          {/* 
+          
+          <hr className='title-hr' />
           <br />
           <h3 className='boxxed'>January 2026</h3>
           <br />
+
+          <p style={{ fontWeight: 600 }}>New Event Archived:</p>
+          <p>• <a href='/tournaments/2001_MEGA_TROPICAL_BATTLE/seniors'>2001 Tropical Mega Battle</a></p>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
           <p style={{ fontWeight: 600 }}>Newly Discovered Results:</p>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_WORLDS/masters'>2017 Worlds</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_WORLDS/masters/Ryo%20Yamamoto-JP' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={blank} alt="sprite" />
+              <img className="sprite second-sprite" src={gardevoir} alt="sprite" />
+            </div>
+            <p>Ryo Yamamoto (Masters) - 112<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_EUIC/masters/'>2017 EUIC</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_EUIC/masters/Andre%20Bortoni-BR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={mewtwoMegaY} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Andre Bortoni (Masters) - 53<sup>rd</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
+
+          <h4 className='archive-update-h4'><a href='/tournaments/2017_OCIC/masters/'>2017 OCIC</a></h4>
+          <br></br>
+
+          <a href='/tournaments/2017_OCIC/masters/Andre%20Bortoni-BR' className='new-div-fix-wrap'>
+            <div className="player-deck-icons">
+              <img className="sprite" src={jolteon} alt="sprite" />
+              <img className="sprite second-sprite" src={garbodor} alt="sprite" />
+            </div>
+            <p>Andre Bortoni (Masters) - 11<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
+          </a>
+
+          <hr className='archive-updates-mini-hr'></hr>
 
           <h4 className='archive-update-h4'><a href='/tournaments/2017_ORIGINS/masters'>2017 Origins Game Fair SPE</a></h4>
           <br></br>
@@ -258,21 +306,7 @@ const ArchiveUpdates = () => {
             <p>Grant Manley (Seniors) - 8<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a>
 
-           <hr className='archive-updates-mini-hr'></hr>
-
-          <h4 className='archive-update-h4'><a href='/tournaments/2013_NATS_US/juniors/'>2013 US Nationals</a></h4>
-          <br></br>
-
-          <a href='/tournaments/2013_NATS_US/juniors' className='new-div-fix-wrap'>
-            <div className="player-deck-icons">
-              <img className="sprite" src={kyurem} alt="sprite" />
-              <img className="sprite second-sprite" src={deoxys} alt="sprite" />
-            </div>
-            <p>Hayden Pyritz (Juniors) - 2<sup>nd</sup> Place</p>
-          </a>
-
-
-           <hr className='archive-updates-mini-hr'></hr>
+          <hr className='archive-updates-mini-hr'></hr>
 
           <h4 className='archive-update-h4'><a href='/tournaments/2005_WORLDS/seniors/'>2005 Worlds</a></h4>
           <br></br>
@@ -299,7 +333,9 @@ const ArchiveUpdates = () => {
               <img className="sprite second-sprite" src={rayquaza} alt="sprite" />
             </div>
             <p>Mike Fouchet (Seniors) - 17<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
-          </a> */}
+          </a> 
+          
+          */}
 
           <hr className='title-hr' />
           <br />

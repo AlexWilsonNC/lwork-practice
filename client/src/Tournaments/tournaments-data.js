@@ -4360,6 +4360,38 @@ const tournamentList = [
   "date": "Aug 24, 2002",
   "flag": usa
     },
+    {
+        "id": "2016_PHOENIX",
+        "name": "Phoenix Regionals",
+        "eventType": "regionals",
+        "eventLogo": regionals,
+        "date": "Oct 2, 2015",
+        "flag": usa
+    },
+    {
+        "id": "2016_FORT_WAYNE",
+    "name": "Fort Wayne Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 16, 2015",
+    "flag": usa
+    },
+    {
+        "id": "2016_LANCASTER",
+    "name": "Lancaster Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 9, 2015",
+    "flag": usa
+    },
+    {
+        "id": "2016_SAN_JOSE",
+    "name": "San Jose Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 16, 2015",
+    "flag": usa
+    },
 ];
 
 const parseDate = (dateStr) => {
