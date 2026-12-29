@@ -91,8 +91,7 @@
         "BS-N2",
         "TR-N1",
         "BS-G2",
-        "BS-TR",
-        "BS-JU"
+        "BS-TR"
     ],
     "seasons": [
         {
@@ -646,8 +645,8 @@
             "season": 1999,
             "formats": [
                 {
-                    "value": "BS-JU",
-                    "label": "BS-JU"
+                    "value": "BS-FO",
+                    "label": "BS-FO"
                 }
             ]
         }

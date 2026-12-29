@@ -9,7 +9,7 @@
     "id": "azul-garcia-griego-US",
     "name": "Azul Garcia Griego",
     "flag": "US",
-    "resultsCount": 89
+    "resultsCount": 90
   },
   {
     "id": "brent-tonisson-AU",
@@ -24,14 +24,14 @@
     "resultsCount": 86
   },
   {
-    "id": "caleb-gedemer-US",
-    "name": "Caleb Gedemer",
-    "flag": "US",
-    "resultsCount": 82
-  },
-  {
     "id": "jon-eng-US",
     "name": "Jon Eng",
+    "flag": "US",
+    "resultsCount": 83
+  },
+  {
+    "id": "caleb-gedemer-US",
+    "name": "Caleb Gedemer",
     "flag": "US",
     "resultsCount": 82
   },
@@ -51,7 +51,7 @@
     "id": "grant-manley-US",
     "name": "Grant Manley",
     "flag": "US",
-    "resultsCount": 77
+    "resultsCount": 78
   },
   {
     "id": "stephane-ivanoff-FR",
@@ -66,14 +66,14 @@
     "resultsCount": 71
   },
   {
-    "id": "calvin-connor-US",
-    "name": "Calvin Connor",
-    "flag": "US",
-    "resultsCount": 68
-  },
-  {
     "id": "michael-pramawat-US",
     "name": "Michael Pramawat",
+    "flag": "US",
+    "resultsCount": 69
+  },
+  {
+    "id": "calvin-connor-US",
+    "name": "Calvin Connor",
     "flag": "US",
     "resultsCount": 68
   },
