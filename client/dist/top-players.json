@@ -30,16 +30,16 @@
     "resultsCount": 84
   },
   {
-    "id": "caleb-gedemer-US",
-    "name": "Caleb Gedemer",
+    "id": "alex-schemanske-US",
+    "name": "Alex Schemanske",
     "flag": "US",
     "resultsCount": 83
   },
   {
-    "id": "alex-schemanske-US",
-    "name": "Alex Schemanske",
+    "id": "caleb-gedemer-US",
+    "name": "Caleb Gedemer",
     "flag": "US",
-    "resultsCount": 82
+    "resultsCount": 83
   },
   {
     "id": "gustavo-wada-BR",
@@ -81,7 +81,7 @@
     "id": "ian-robb-US",
     "name": "Ian Robb",
     "flag": "US",
-    "resultsCount": 65
+    "resultsCount": 66
   },
   {
     "id": "diego-cassiraga-AR",
@@ -90,14 +90,14 @@
     "resultsCount": 63
   },
   {
-    "id": "lucas-xing-CA",
-    "name": "Lucas Xing",
-    "flag": "CA",
-    "resultsCount": 58
-  },
-  {
     "id": "zach-lesage-CA",
     "name": "Zach Lesage",
+    "flag": "CA",
+    "resultsCount": 59
+  },
+  {
+    "id": "lucas-xing-CA",
+    "name": "Lucas Xing",
     "flag": "CA",
     "resultsCount": 58
   },
@@ -144,9 +144,9 @@
     "resultsCount": 52
   },
   {
-    "id": "fabrizio-inga-silva-PE",
-    "name": "Fabrizio Inga Silva",
-    "flag": "PE",
-    "resultsCount": 51
+    "id": "xander-pero-US",
+    "name": "Xander Pero",
+    "flag": "US",
+    "resultsCount": 52
   }
 ]

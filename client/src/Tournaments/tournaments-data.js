@@ -4326,7 +4326,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "May 27, 2016",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
   "id": "2016_HOUSTON",
@@ -4334,7 +4335,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 2, 2015",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
   "id": "1999_MEGA_TROPICAL_BATTLE/juniors",
@@ -4366,7 +4368,8 @@ const tournamentList = [
         "eventType": "regionals",
         "eventLogo": regionals,
         "date": "Oct 2, 2015",
-        "flag": usa
+        "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_FORT_WAYNE",
@@ -4374,7 +4377,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 16, 2015",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_LANCASTER",
@@ -4382,7 +4386,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 9, 2015",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_SAN_JOSE",
@@ -4390,7 +4395,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 16, 2015",
-    "flag": usa
+    "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_VANCOUVER",
@@ -4398,7 +4404,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Oct 16, 2015",
-    "flag": canada
+    "flag": canada,
+    "expanded": true
     },
     {
         "id": "2016_HUDDERSFIELD",
@@ -4406,7 +4413,8 @@ const tournamentList = [
     "eventType": "regionals",
     "eventLogo": regionals,
     "date": "Nov 7, 2015",
-    "flag": uk
+    "flag": uk,
+    "expanded": true
     },
     {
         "id": "2016_RICHMOND",
@@ -4414,7 +4422,8 @@ const tournamentList = [
   "eventType": "regionals",
   "eventLogo": regionals,
   "date": "Feb 12, 2016",
-  "flag": usa
+  "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_COLLINSVILLE",
@@ -4422,7 +4431,8 @@ const tournamentList = [
   "eventType": "regionals",
   "eventLogo": regionals,
   "date": "Feb 19, 2016",
-  "flag": usa
+  "flag": usa,
+    "expanded": true
     },
     {
         "id": "2016_ANAHEIM",
@@ -4430,15 +4440,44 @@ const tournamentList = [
   "eventType": "regionals",
   "eventLogo": regionals,
   "date": "Feb 19, 2016",
-  "flag": usa
+  "flag": usa,
+    "expanded": true
     },
     {
-        "id": "2016_ALBERTA",
-  "name": "Alberta Regionals",
+        "id": "2016_Edmonton",
+  "name": "Edmonton Regionals",
   "eventType": "regionals",
   "eventLogo": regionals,
   "date": "May 27, 2016",
-  "flag": canada
+  "flag": canada,
+    "expanded": true
+    },
+    {
+        "id": "2016_ATHENS",
+    "name": "Athens Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 20, 2016",
+    "flag": usa,
+    "expanded": true
+    },
+    {
+        "id": "2016_KANSAS_CITY",
+    "name": "Kansas City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 27, 2016",
+    "flag": usa,
+    "expanded": true
+    },
+    {
+        "id": "2016_TORONTO",
+    "name": "Toronto Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 13, 2016",
+    "flag": canada,
+    "expanded": true
     },
 ];
 

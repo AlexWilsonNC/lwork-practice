@@ -1318,6 +1318,8 @@ const customLabelsConfig = {
         'virizion-genesect': 'VirGen',
         'jolteon-slowking': 'Jolteon Slowking',
         'blank-darkrai': 'Darkrai',
+        'jolteon-regice': 'Jolteon Regice',
+        'jolteon-archeops': 'Jolteon Maxie\'s',
     },
     '2015': {
         'blank-rayquaza-mega': 'Mega Rayquaza',
