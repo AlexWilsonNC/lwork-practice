@@ -73,6 +73,8 @@
         "XY-FCO",
         "BLW-FCO",
         "XY-GEN",
+        "BLW-BKP",
+        "BLW-BKT",
         "BLW-AOR",
         "BCR-ROS",
         "BCR-PRC",
@@ -467,6 +469,14 @@
                 {
                     "value": "XY-GEN",
                     "label": "XY-GEN"
+                },
+                {
+                    "value": "BLW-BKP",
+                    "label": "BLW-BKP"
+                },
+                {
+                    "value": "BLW-BKT",
+                    "label": "BLW-BKT"
                 },
                 {
                     "value": "BLW-AOR",

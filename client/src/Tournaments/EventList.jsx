@@ -732,10 +732,6 @@ const EventList = () => {
               Retro
             </a> */}
           </div>
-          <div className='search-input'>
-            <span className="material-symbols-outlined hide-small-event-page">search</span>
-            <input type="text" className='searcheventsfield' placeholder="Search events..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
-          </div>
         </div>
       </div>
       <div className='upcoming-events'>
@@ -850,10 +846,20 @@ const EventList = () => {
               </select>
             </div>
           )}
-
-
           <button onClick={resetFilters} className="reset-btn">Reset</button>
         </FilterTop>
+        <div className="tournament-list-search mobile-event-search">
+          <span className="material-symbols-outlined">
+            search
+          </span>
+          <input
+            type="text"
+            placeholder="Search events..."
+            aria-label="Search events"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
         <div className="tournament-list-heading">
           <h2>
             {/* <span className="material-symbols-outlined">
@@ -865,8 +871,20 @@ const EventList = () => {
                 ? 'Upcoming Tournaments'
                 : 'Completed Tournaments'}
           </h2>
-
           <div className="tournament-list-actions">
+            <div className="tournament-list-search desktop-event-search">
+              <span className="material-symbols-outlined">
+                search
+              </span>
+              <input
+                type="text"
+                placeholder="Search events..."
+                aria-label="Search events"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+
             {!showRetro && (
               <div
                 className="tournament-format-filter"

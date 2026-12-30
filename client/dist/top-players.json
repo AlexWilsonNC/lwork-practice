@@ -3,13 +3,13 @@
     "id": "rahul-reddy-US",
     "name": "Rahul Reddy",
     "flag": "US",
-    "resultsCount": 93
+    "resultsCount": 94
   },
   {
     "id": "azul-garcia-griego-US",
     "name": "Azul Garcia Griego",
     "flag": "US",
-    "resultsCount": 90
+    "resultsCount": 91
   },
   {
     "id": "brent-tonisson-AU",
@@ -27,19 +27,19 @@
     "id": "jon-eng-US",
     "name": "Jon Eng",
     "flag": "US",
-    "resultsCount": 83
+    "resultsCount": 84
   },
   {
     "id": "caleb-gedemer-US",
     "name": "Caleb Gedemer",
     "flag": "US",
-    "resultsCount": 82
+    "resultsCount": 83
   },
   {
     "id": "alex-schemanske-US",
     "name": "Alex Schemanske",
     "flag": "US",
-    "resultsCount": 80
+    "resultsCount": 82
   },
   {
     "id": "gustavo-wada-BR",
@@ -69,7 +69,7 @@
     "id": "michael-pramawat-US",
     "name": "Michael Pramawat",
     "flag": "US",
-    "resultsCount": 69
+    "resultsCount": 70
   },
   {
     "id": "calvin-connor-US",
@@ -90,22 +90,28 @@
     "resultsCount": 63
   },
   {
+    "id": "lucas-xing-CA",
+    "name": "Lucas Xing",
+    "flag": "CA",
+    "resultsCount": 58
+  },
+  {
     "id": "zach-lesage-CA",
     "name": "Zach Lesage",
     "flag": "CA",
     "resultsCount": 58
   },
   {
-    "id": "lucas-xing-CA",
-    "name": "Lucas Xing",
-    "flag": "CA",
-    "resultsCount": 57
-  },
-  {
     "id": "jose-marrero-US",
     "name": "Jose Marrero",
     "flag": "US",
     "resultsCount": 56
+  },
+  {
+    "id": "daniel-altavilla-US",
+    "name": "Daniel Altavilla",
+    "flag": "US",
+    "resultsCount": 55
   },
   {
     "id": "grant-shen-US",
@@ -130,12 +136,6 @@
     "name": "Rowan Stavenow",
     "flag": "CA",
     "resultsCount": 54
-  },
-  {
-    "id": "daniel-altavilla-US",
-    "name": "Daniel Altavilla",
-    "flag": "US",
-    "resultsCount": 53
   },
   {
     "id": "regan-retzloff-US",

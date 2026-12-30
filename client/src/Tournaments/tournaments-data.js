@@ -4392,6 +4392,54 @@ const tournamentList = [
     "date": "Oct 16, 2015",
     "flag": usa
     },
+    {
+        "id": "2016_VANCOUVER",
+    "name": "Vancouver Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Oct 16, 2015",
+    "flag": canada
+    },
+    {
+        "id": "2016_HUDDERSFIELD",
+    "name": "Huddersfield Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 7, 2015",
+    "flag": uk
+    },
+    {
+        "id": "2016_RICHMOND",
+  "name": "Richmond Regionals",
+  "eventType": "regionals",
+  "eventLogo": regionals,
+  "date": "Feb 12, 2016",
+  "flag": usa
+    },
+    {
+        "id": "2016_COLLINSVILLE",
+  "name": "Collinsville Regionals",
+  "eventType": "regionals",
+  "eventLogo": regionals,
+  "date": "Feb 19, 2016",
+  "flag": usa
+    },
+    {
+        "id": "2016_ANAHEIM",
+  "name": "Anaheim Regionals",
+  "eventType": "regionals",
+  "eventLogo": regionals,
+  "date": "Feb 19, 2016",
+  "flag": usa
+    },
+    {
+        "id": "2016_ALBERTA",
+  "name": "Alberta Regionals",
+  "eventType": "regionals",
+  "eventLogo": regionals,
+  "date": "May 27, 2016",
+  "flag": canada
+    },
 ];
 
 const parseDate = (dateStr) => {
