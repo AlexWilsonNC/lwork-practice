@@ -4479,6 +4479,24 @@ const tournamentList = [
     "flag": canada,
     "expanded": true
     },
+    {
+        "id": "2016_SALT_LAKE_CITY",
+    "name": "Salt Lake City Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 27, 2016",
+    "flag": usa,
+    "expanded": true
+    },
+    {
+        "id": "2016_SEATTLE",
+    "name": "Seattle Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 13, 2016",
+    "flag": usa,
+    "expanded": true
+    },
 ];
 
 const parseDate = (dateStr) => {
