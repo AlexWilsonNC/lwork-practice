@@ -167,7 +167,6 @@ const flagForDiffPurpose = {
     poland: poland,
     portugal: portugal,
     russia: russia,
-    singapore: singapore,
     slovakia: slovakia,
     spain: spain,
     switzerland: switzerland,

@@ -1274,6 +1274,8 @@ const customLabelsConfig = {
         'bronzong-tyrantrum': 'Metal Dragons',
         'manectric-mega-ho-oh': 'Mega Manectric Ho-Oh',
         'houndoom-bunnelby': 'Houndoom Mill',
+        'blank-mewtwo-mega-y': 'Mega Mewtwo',
+        'latios-vileplume': 'Latios Vileplume',
         // expanded
         'yveltal-archeops': 'Yveltal Maxie\'s',
         'blank-xerneas-active': 'Rainbow Road',
@@ -1387,6 +1389,9 @@ const customLabelsConfig = {
         'groudon-primal-lucario-mega': 'Primal Groudon',
         'snorlax-suicune': 'Wall Stall',
         'manectric-mega-empoleon': 'Mega Manectric',
+        'blank-exeggutor': 'Exxegutor',
+        'blank-flareon': 'Flareon',
+        'gardevoir-mega-aromatisse': 'Mega Gardevoir Aromatisse',
     },
     '2014': {
         'manectric-pyroar': 'TricRoar',

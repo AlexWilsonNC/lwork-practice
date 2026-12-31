@@ -26,6 +26,8 @@ import btspalBanner from '../assets/article-images/bts-pal-banner.png';
 import btspafBanner from '../assets/article-images/bts-paf-banner.png';
 import melbourne22Image from '../assets/article-images/melbourne22.png';
 import worlds04 from '../assets/article-images/2004worlds.jpg';
+import LegendPointsBreakdown from './LegendPointsBreakdown';
+
 const worlds25image = 'https://media.api.sf.gov/original_images/the-arena-experience.webp';
 const graphTheory = 'https://upload.wikimedia.org/wikipedia/commons/8/89/4-tournament.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original';
 const seniorsPlaying = 'https://i0.wp.com/www.theassemblync.com/wp-content/uploads/2025/05/4.13.25-Pokemon-01829.jpg?resize=1200%2C800&ssl=1';
@@ -140,7 +142,7 @@ const ArticleComponent = () => {
         )
         .replace(
           '{{graphTheory}}',
-          `<img class='small-image' src='${graphTheory}' alt='graph theory' />
+          `<img class='center small-image' src='${graphTheory}' alt='graph theory' />
           <br>`
         )
         .replace(
@@ -359,10 +361,29 @@ const ArticleComponent = () => {
           </ol>
         </nav>
 
-        <div
-          className="article-content"
-          dangerouslySetInnerHTML={{ __html: article.content }}
-        ></div>
+        <div className="article-content">
+
+    {article.content
+        .split('{{legendPointsBreakdown}}')
+        .map((html, index) => (
+
+            <React.Fragment key={index}>
+
+                {index > 0 && (
+                    <LegendPointsBreakdown />
+                )}
+
+                <div
+                    dangerouslySetInnerHTML={{
+                        __html: html
+                    }}
+                />
+
+            </React.Fragment>
+
+        ))}
+
+</div>
 
       </ArticleContainer>
       <SidebarComponent></SidebarComponent>
