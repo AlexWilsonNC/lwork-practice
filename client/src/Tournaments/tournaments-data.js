@@ -4497,6 +4497,24 @@ const tournamentList = [
     "flag": usa,
     "expanded": true
     },
+    {
+        "id": "2016_MADISON",
+    "name": "Madison Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "May 20, 2016",
+    "flag": usa,
+    "expanded": true
+    },
+    {
+        "id": "2016_BIRMINGHAM",
+    "name": "Birmingham Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Nov 14, 2015",
+    "flag": uk,
+    "expanded": true
+    },
 ];
 
 const parseDate = (dateStr) => {

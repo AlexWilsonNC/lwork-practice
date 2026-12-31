@@ -18,16 +18,16 @@
     "resultsCount": 87
   },
   {
+    "id": "jon-eng-US",
+    "name": "Jon Eng",
+    "flag": "US",
+    "resultsCount": 87
+  },
+  {
     "id": "tord-reklev-NO",
     "name": "Tord Reklev",
     "flag": "NO",
     "resultsCount": 86
-  },
-  {
-    "id": "jon-eng-US",
-    "name": "Jon Eng",
-    "flag": "US",
-    "resultsCount": 84
   },
   {
     "id": "alex-schemanske-US",
@@ -90,20 +90,32 @@
     "resultsCount": 63
   },
   {
+    "id": "lucas-xing-CA",
+    "name": "Lucas Xing",
+    "flag": "CA",
+    "resultsCount": 59
+  },
+  {
     "id": "zach-lesage-CA",
     "name": "Zach Lesage",
     "flag": "CA",
     "resultsCount": 59
   },
   {
-    "id": "lucas-xing-CA",
-    "name": "Lucas Xing",
-    "flag": "CA",
-    "resultsCount": 58
+    "id": "isaiah-bradner-US",
+    "name": "Isaiah Bradner",
+    "flag": "US",
+    "resultsCount": 56
   },
   {
     "id": "jose-marrero-US",
     "name": "Jose Marrero",
+    "flag": "US",
+    "resultsCount": 56
+  },
+  {
+    "id": "regan-retzloff-US",
+    "name": "Regan Retzloff",
     "flag": "US",
     "resultsCount": 56
   },
@@ -126,22 +138,10 @@
     "resultsCount": 54
   },
   {
-    "id": "isaiah-bradner-US",
-    "name": "Isaiah Bradner",
-    "flag": "US",
-    "resultsCount": 54
-  },
-  {
     "id": "rowan-stavenow-CA",
     "name": "Rowan Stavenow",
     "flag": "CA",
     "resultsCount": 54
-  },
-  {
-    "id": "regan-retzloff-US",
-    "name": "Regan Retzloff",
-    "flag": "US",
-    "resultsCount": 52
   },
   {
     "id": "xander-pero-US",

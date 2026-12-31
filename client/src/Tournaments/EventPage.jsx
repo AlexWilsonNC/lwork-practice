@@ -297,7 +297,7 @@ const promoSets = {
     "AOR": "PR-XY",
     "ROS": "PR-XY",
     "DCR": "PR-XY",
-    "PRC": ["PR-XY", "PHF"],
+    "PRC": ["XY", "PR-XY", "PHF"],
     "PHF": "PR-XY",
     "FFI": "PR-XY",
     "FLF": "PR-XY",
