@@ -1,22 +1,22 @@
 const article1 = {
-  id: 'when-modern-becomes-retro',
-  title: 'When Modern Becomes Retro: 5 Formats to Consider Rebuilding',
-  author: 'Whimsicast',
-  authorSocial: '@Whimsicast',
-  authorSocialLink: 'https://twitter.com/Whimsicast?s=20',
-  authorImage: '/assets/authors/whimsicast.png',
-  date: 'May 17, 2024',
-  headerImage: '/assets/article-images/modern-retro-header.png',
-  imgMoveDown: true,
-  sneakPeakText: 'Five modern-era Pokémon TCG formats worth considering as future retro gauntlets. From Sword & Shield through Paldean Fates.',
-  tableOfContents: [
-    { id: 'limitss', text: '2021 Sword & Shield - Evolving Skies' },
-    { id: 'secondformat', text: '2022 Sword & Shield - Brilliant Stars' },
-    { id: 'thirdfordm', text: '2022 Sword & Shield - Lost Origin' },
-    { id: 'formatfour', text: '2023 Worlds Battle Styles - Paldea Evolved' },
-    { id: 'lastformat', text: '2023 Battle Styles - Paldean Fates' },
-  ],
-  content: `
+    id: 'when-modern-becomes-retro',
+    title: 'When Modern Becomes Retro: 5 Formats to Consider Rebuilding',
+    author: 'Whimsicast',
+    authorSocial: '@Whimsicast',
+    authorSocialLink: 'https://twitter.com/Whimsicast?s=20',
+    authorImage: '/assets/authors/whimsicast.png',
+    date: 'May 17, 2024',
+    headerImage: '/assets/article-images/modern-retro-header.png',
+    imgMoveDown: true,
+    sneakPeakText: 'Five modern-era Pokémon TCG formats worth considering as future retro gauntlets. From Sword & Shield through Paldean Fates.',
+    tableOfContents: [
+        { id: 'limitss', text: '2021 Sword & Shield - Evolving Skies' },
+        { id: 'secondformat', text: '2022 Sword & Shield - Brilliant Stars' },
+        { id: 'thirdfordm', text: '2022 Sword & Shield - Lost Origin' },
+        { id: 'formatfour', text: '2023 Worlds Battle Styles - Paldea Evolved' },
+        { id: 'lastformat', text: '2023 Battle Styles - Paldean Fates' },
+    ],
+    content: `
 <p>For many retro players, the question of “When does a format become retro” occasionally crosses their mind. A lot of players, with good reason, currently have “retro” format decks built up until 2019 Worlds (<a href='https://alexwilsonnc.github.io/ptcg-legends-legacy/decks-by-era/2019/4-upr-unm' target='_blank'>UPR-UNM</a>). Besides the printed World Championship Decks, you won’t find too many people with decks built for formats during or following the pandemic era of the game.</p>
 
                         <p>While many of the formats during (and following) this era are some of my least favorite formats that I’ve been unfortunate enough to play in, a few formats have caught my (and others) attention for good candidates to revisit for deck building. While it may seem outlandish to archive these relatively recent metagames, I think it’s important to remember that many players started their competitive journey in this era, and would be happy to revisit them down the road. Getting to play old formats with players, new and old, is one of my greatest joys in this game, and I’m sure many other retro players have similar sentiments.</p>

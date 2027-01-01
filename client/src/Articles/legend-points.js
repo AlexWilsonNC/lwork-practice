@@ -590,30 +590,32 @@ ${heading('ranking-methods', 'Career vs. Peak Performance')}
 
 <p>Is a player who won three World Championships over a short career greater than someone who spent fifteen years consistently winning Regionals and Internationals?</p>
 
-<p>There isn't necessarily a right answer, which is why the Legends Rankings offer four different ranking methods.</p>
+<p>There isn't necessarily a right answer, which is why the Legends Rankings offer four different ranking methods give a broader scope of ranking players throughout history.</p>
 
 <h4>Career Rankings</h4>
 <br>
 
-<p>The default ranking adds together every scoring result a player has achieved within the selected era, season and division.</p>
+<p>This is the default ranking, it adds together every result a player has achieved within the selected era, season and division.</p>
 
 ${formula('Career LP = Sum of all eligible tournament scores')}
 
 <p>This is where players with long, successful careers really shine. Every result counts, and there's no limit to how many tournaments can contribute to their total.</p>
 
-<h4>Best 3</h4>
+<h4>Peak Performance - Best 3</h4>
 <br>
 
 <p>Only a player's three highest-scoring results count.</p>
 
-<p>This is all about the biggest moments of someone's career. A three-time World Champion would have 600 LP, regardless of how many other tournaments they've attended.</p>
+<p>This is all about the biggest moments of someone's career. A three-time World Champion (could you imagine) would have 600 LP, the highest possible ranking within the category, regardless of how many other tournaments they've attended.</p>
 
-<h4>Best 10</h4>
+<p>This is where the Legends Rankings really shine. Who is the greatest player of all time, and what defines greatness? Is it a player's entire competitive career or the strength of their three greatest accomplishments? With multiple ranking methods and filters to explore, you can approach that question from several different perspectives.</p>
+
+<h4>Peak Performance - Best 10</h4>
 <br>
 
 <p>A player's ten highest-scoring results. This offers a nice balance between having a few incredible accomplishments and being able to produce those kinds of results consistently.</p>
 
-<h4>Best 20</h4>
+<h4>Peak Performance - Best 20</h4>
 <br>
 
 <p>A player's twenty highest-scoring results. This gives established veterans more room to showcase their accomplishments without counting every lower placement they've accumulated over the years.</p>
@@ -625,16 +627,16 @@ ${formula('Career LP = Sum of all eligible tournament scores')}
 
 <ul style='margin-left:25px;'>
     <li><b>Player A:</b> Three World Championship victories.</li><br>
-    <li><b>Player B:</b> Four International victories, ten Regional victories and twenty additional Regional Top 32 finishes, all at maximum-value tournaments.</li>
+    <li><b>Player B:</b> Two International victories, six Regional victories and twenty additional Regional Top 32 finishes, all at maximum-value tournaments.</li>
 </ul>
 
 ${table(
         ['Ranking Method', 'Player A', 'Player B'],
         [
-            ['Career', '600.00', '<b>1,300.00</b>'],
-            ['Best 3', '<b>600.00</b>', '300.00'],
-            ['Best 10', '600.00', '<b>760.00</b>'],
-            ['Best 20', '600.00', '<b>1,090.00</b>']
+            ['Career', '600.00', '<b>860.00</b>'],
+            ['Best 3', '<b>600.00</b>', '260.00'],
+            ['Best 10', '<b>600.00</b>', '590.00'],
+            ['Best 20', '600.00', '<b>740.00</b>']
         ]
     )}
 
@@ -659,12 +661,12 @@ ${heading('ranking-interpretation', 'Exploring the Legends Rankings')}
     <li>Players without any scoring results won't appear on that particular leaderboard.</li><br>
     <li>A player's rank can change even if their own LP total hasn't, as other players earn points or older results are discovered.</li>
 </ul>
-
+<br>
 <p>I'd encourage everyone to play around with the different filters. Some of the most interesting things I've found while building this feature came from looking beyond the default All-Time leaderboard.</p>
 
 {{worlds04}}
 
-
+<br>
 ${heading('historical-accuracy', 'The Challenges of Preserving History')}
 
 <p>If you've spent any time exploring the older tournaments on PTCG Legends, you've probably noticed that some have complete standings and decklists, while others only have a handful of names.</p>
@@ -678,14 +680,14 @@ ${heading('historical-accuracy', 'The Challenges of Preserving History')}
 
 <p>Finding those results is one of the most rewarding parts of working on PTCG Legends. Every time we recover an old tournament report or someone sends in a photograph of historical standings, another piece of Pokémon history comes back to life.</p>
 
-<p>As we discover more results and attendance figures, the rankings will change. You can follow those discoveries on our <a href='/archive-updates'>Archive Updates</a> page.</p>
+<p>As we discover more results and attendance figures, the rankings will change. You can follow those discoveries on our <a href='/archive-updates'>Archive Updates</a> page. (Making that page more important than ever!) </p>
 
 <h4>Identifying Players</h4>
 <br>
 
 <p>Another surprisingly difficult part of maintaining a historical tournament database is figuring out whether two differently spelled names belong to the same person.</p>
 
-<p>This is especially challenging with older Junior and Senior results, where surnames were often abbreviated. Players may also appear under different nationalities, spellings or names throughout their careers.</p>
+<p>This is especially challenging with Senior and Junior results, where surnames are often abbreviated. Players may also appear under different nationalities, spellings or names throughout their careers...</p>
 
 <p>Whenever we can confidently identify these players, their results are combined into a single profile without counting the same tournament result twice.</p>
 
@@ -693,7 +695,7 @@ ${heading('historical-accuracy', 'The Challenges of Preserving History')}
 
 <p>Even the smallest bit of information can be incredibly helpful.</p>
 
-
+<br>
 ${heading('transparency', 'The Future of Legend Points')}
 
 <p>One thing that was really important to me when building this feature was making sure you could see exactly where a player's points came from.</p>
@@ -710,20 +712,20 @@ ${heading('transparency', 'The Future of Legend Points')}
 
 {{walkinInNats}}
 
-
+<br>
 ${heading('conclusion', 'Closing Remarks')}
 
-<p>Competitive Pokémon has been around for a long time, and there's so much more to its history than the tournaments we watched last weekend.</p>
+<p>Competitive Pokémon has been around for a long time, and there's so much more to its history than the tournaments we watch on the weekends.</p>
 
 <p>There are generations of players who helped shape this game, developed incredible decks, won championships and created memories that many of us still talk about years later.</p>
 
-<p>I hope the Legends Rankings encourage people to explore some of that history. Maybe you'll discover a player you never knew about, revisit the results of a tournament you attended years ago, or find yourself comparing your favorite players from completely different generations.</p>
+<p>I hope the Legends Rankings inspire people not only to explore the history of our game, but to become a part of it. Maybe you'll discover a great player you've never heard of, revisit the results of a tournament you attended years ago, or find yourself comparing your favorite players from entirely different generations. Who knows, maybe one day you'll find yourself lifting the World Championship trophy and becoming a Legend yourself.</p>
 
-<p>And as for who the greatest Pokémon TCG player of all time is? I'll leave that debate to the community.</p>
+<p>And as for who the greatest Pokémon TCG player of all time is? I'll leave that debate to the community. (And hopefully using PTCG Legends to prove your friends wrong.)</p>
 
 <p>Preserving the history of competitive Pokémon has always been at the heart of PTCG Legends, and I'm excited to see where we can take it next.</p>
 
-<p><b>Thank you to everyone who has supported the site, contributed to the archive and helped keep the history of this incredible game alive.</b></p>
+<p><b>Thank you to everyone who has supported the site, contributed to the archive and helped keep the history of this incredible game alive!</b></p>
 
 <p>View the New Page: <a href='/players'>Legends Rankings</a></p>
 

@@ -27,6 +27,7 @@ import btspafBanner from '../assets/article-images/bts-paf-banner.png';
 import melbourne22Image from '../assets/article-images/melbourne22.png';
 import worlds04 from '../assets/article-images/2004worlds.jpg';
 import LegendPointsBreakdown from './LegendPointsBreakdown';
+import AuthorBio from './AuthorBio';
 
 const worlds25image = 'https://media.api.sf.gov/original_images/the-arena-experience.webp';
 const graphTheory = 'https://upload.wikimedia.org/wikipedia/commons/8/89/4-tournament.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original';
@@ -362,28 +363,30 @@ const ArticleComponent = () => {
         </nav>
 
         <div className="article-content">
+          {article.content
+            .split('{{legendPointsBreakdown}}')
+            .map((html, index) => (
 
-    {article.content
-        .split('{{legendPointsBreakdown}}')
-        .map((html, index) => (
-
-            <React.Fragment key={index}>
+              <React.Fragment key={index}>
 
                 {index > 0 && (
-                    <LegendPointsBreakdown />
+                  <LegendPointsBreakdown />
                 )}
 
                 <div
-                    dangerouslySetInnerHTML={{
-                        __html: html
-                    }}
+                  dangerouslySetInnerHTML={{
+                    __html: html
+                  }}
                 />
 
-            </React.Fragment>
+              </React.Fragment>
 
-        ))}
+            ))}
 
-</div>
+          {!article.content.includes("author-bio") && (
+            <AuthorBio author={article.author} />
+          )}
+        </div>
 
       </ArticleContainer>
       <SidebarComponent></SidebarComponent>
