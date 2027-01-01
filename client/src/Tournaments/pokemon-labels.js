@@ -1334,6 +1334,7 @@ const customLabelsConfig = {
         'seismitoad-slowking': 'Seismitoad Slowking',
         'manectric-mega-crobat': 'Mega Manectric Bats',
         'camerupt-entei': 'Magma\'s Camerupt',
+        'latios-altaria': 'Latios Altaria',
     },
     '2015': {
         'blank-rayquaza-mega': 'Mega Rayquaza',

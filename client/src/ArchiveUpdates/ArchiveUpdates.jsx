@@ -184,7 +184,7 @@ const ArchiveUpdates = () => {
         </Helmet>
         <div className='article-title'>
           <h2>Documented Archive Updates</h2>
-          <p>Last Updated: Dec 23, 2026</p>
+          <p>Last Updated: Jan 1, 2027</p>
         </div>
 
         {/* Article Image */}
@@ -195,14 +195,16 @@ const ArchiveUpdates = () => {
 
           {/* <hr className='archive-updates-mini-hr'></hr> */}
 
-          {/* 
+          
           
           <hr className='title-hr' />
           <br />
           <h3 className='boxxed'>January 2026</h3>
           <br />
 
-          <p style={{ fontWeight: 600 }}>New Event Archived:</p>
+          <p style={{ fontWeight: 600 }}>New Events Archived:</p>
+          <p>• <a href='/tournaments/completed'>2016 Nationals & Regionals</a></p>
+          <p>• <a href='/tournaments/completed'>2015 Nationals</a></p>
           <p>• <a href='/tournaments/2001_MEGA_TROPICAL_BATTLE/seniors'>2001 Tropical Mega Battle</a></p>
 
           <hr className='archive-updates-mini-hr'></hr>
@@ -334,8 +336,8 @@ const ArchiveUpdates = () => {
             </div>
             <p>Mike Fouchet (Seniors) - 17<sup>th</sup> Place <span className='small-text-archive archive-update-has-list'>list&nbsp;✔</span></p>
           </a> 
-          
-          */}
+
+
 
           <hr className='title-hr' />
           <br />

@@ -38,16 +38,16 @@ const formula = text => `
 
 const legendPointsArticle = {
     id: 'legend-points',
-    title: 'Ranking the History of the Pokémon TCG',
+    title: 'Ranking the Legends of the Pokémon TCG',
     author: 'Alex Wilson',
     authorSocial: '@alexwilsonTCG',
     authorSocialLink: 'https://twitter.com/alexwilsonTCG',
-    authorImage: '/assets/authors/ptcg-legends.png',
+    authorImage: '/assets/authors/alexwilson.jpg',
     date: 'Jan 1, 2027',
     headerImage: '/assets/article-images/test.avif',
     imgMoveDown: false,
 
-    sneakPeakText: "Who are the greatest Pokémon TCG players of all time? Introducing Legend Points, a new way to explore more than two decades of competitive Pokémon history.",
+    sneakPeakText: "Who are the greatest Pokémon TCG players of all time? Introducing Legend Points, a new way to explore decades of Pokémon history.",
 
     description: "Explore the history of competitive Pokémon through Legend Points, a ranking system celebrating the greatest players and tournament accomplishments across generations.",
 
@@ -68,7 +68,7 @@ const legendPointsArticle = {
         { id: 'early-competitive-history', text: 'The Early Years of Competitive Pokémon' },
         { id: 'age-divisions', text: 'Ranking Across Age Divisions' },
         { id: 'ranking-methods', text: 'Career vs. Peak Performance' },
-        { id: 'ranking-interpretation', text: 'Exploring the Legends Rankings' },
+        { id: 'ranking-interpretation', text: 'Exploring Legends Player Rankings' },
         { id: 'historical-accuracy', text: 'The Challenges of Preserving History' },
         { id: 'transparency', text: 'The Future of Legend Points' },
         { id: 'conclusion', text: 'Closing Remarks' },
@@ -76,7 +76,7 @@ const legendPointsArticle = {
 
     content: `
 
-<p>View the New Page: <a href='/players'>Legends Rankings</a></p>
+<p>View the New Page: <a href='/players'>Legends Player Rankings</a></p>
 
 <p id='introduction'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Who is the greatest Pokémon TCG player of all time? It's a question that comes up time and time again within our community, especially after someone wins another major championship or puts together an incredible season.</p>
 
@@ -129,7 +129,7 @@ ${heading('philosophy', 'What Makes a Legend?')}
 
 ${heading('eligible-events', 'Which Tournaments Count?')}
 
-<p>The following tournaments currently contribute toward the Legends Rankings:</p>
+<p>The following tournaments currently contribute toward the Legends Player Rankings:</p>
 
 <ul style='margin-left:25px;'>
     <li>World Championships</li>
@@ -440,7 +440,7 @@ ${heading('historical-eras', 'Modern, Legacy and Season Rankings')}
 
 <p>Not everyone is interested in comparing players across the entire history of the game. And in many ways, it's not even fair to only rely on that. It's just as important to see who dominated a particular generation or season.</p>
 
-<p>The Legends Rankings offer three main historical filters:</p>
+<p>The Legends Player Rankings offer three main historical filters:</p>
 
 <ul style='margin-left:25px;'>
     <li><b>All-Time:</b> Every eligible tournament in the archive.</li><br>
@@ -525,7 +525,7 @@ ${table(
 
 <p>Its structure was quite different from the Worlds we know today. There were restrictions on the ages of its competitors, and players aged 15 and older didn't have a conventional Masters Division to compete in. Instead, older players competed in the "Professor Challenge", though nearly everyone at that time considered those adult players equally competing for a Worlds title.</p>
 
-<p>For the purposes of the Legends Rankings, the 2002 World Championships are worth half of the usual World Championship values, and the Professor Challenge is counted toward the Masters Division.</p>
+<p>For the purposes of the Legends Player Rankings, the 2002 World Championships are worth half of the usual World Championship values, and the Professor Challenge is counted toward the Masters Division.</p>
 
 ${table(
         ['Placement', '2002 Worlds LP'],
@@ -541,7 +541,7 @@ ${table(
         ]
     )}
 
-<p>This is the only Professor tournament that contributes toward the Legends Rankings. (Funny how Wizards' aweful PR of old still causes problems today.)</p>
+<p>This is the only Professor tournament that contributes toward the Legends Player Rankings. (Funny how Wizards' aweful PR of old still causes problems today.)</p>
 
 <p>There's still a lot of work to be done uncovering results from these early events, but it's exciting to finally have a place for them alongside the rest of competitive Pokémon history.</p>
 
@@ -581,7 +581,7 @@ ${table(
 
 <p>The difference in points comes from the size of the tournament, not the age of the player.</p>
 
-<p>By default, the <a href='/players'>Legends Rankings homepage</a> displays the Masters Division. You can switch to Juniors, Seniors or All Divisions to explore the accomplishments of players throughout their entire competitive journey.</p>
+<p>By default, the <a href='/players'>Legends Player Rankings homepage</a> displays the Masters Division. You can switch to Juniors, Seniors or All Divisions to explore the accomplishments of players throughout their entire competitive journey.</p>
 
 <p>It's especially fun looking through the Junior and Senior leaderboards and recognizing names that would eventually become some of the biggest Masters division players in history.</p>
 
@@ -590,7 +590,7 @@ ${heading('ranking-methods', 'Career vs. Peak Performance')}
 
 <p>Is a player who won three World Championships over a short career greater than someone who spent fifteen years consistently winning Regionals and Internationals?</p>
 
-<p>There isn't necessarily a right answer, which is why the Legends Rankings offer four different ranking methods give a broader scope of ranking players throughout history.</p>
+<p>There isn't necessarily a right answer, which is why the Legends Player Rankings offer four different ranking methods give a broader scope of ranking players throughout history.</p>
 
 <h4>Career Rankings</h4>
 <br>
@@ -608,7 +608,7 @@ ${formula('Career LP = Sum of all eligible tournament scores')}
 
 <p>This is all about the biggest moments of someone's career. A three-time World Champion (could you imagine) would have 600 LP, the highest possible ranking within the category, regardless of how many other tournaments they've attended.</p>
 
-<p>This is where the Legends Rankings really shine. Who is the greatest player of all time, and what defines greatness? Is it a player's entire competitive career or the strength of their three greatest accomplishments? With multiple ranking methods and filters to explore, you can approach that question from several different perspectives.</p>
+<p>This is where the Legends Player Rankings really shine. Who is the greatest player of all time, and what defines greatness? Is it a player's entire competitive career or the strength of their three greatest accomplishments? With multiple ranking methods and filters to explore, you can approach that question from several different perspectives.</p>
 
 <h4>Peak Performance - Best 10</h4>
 <br>
@@ -647,9 +647,9 @@ ${table(
 <p>Peak rankings use a player's highest-valued results, not their most recent ones. If a player has fewer than three, ten or twenty results, we simply count the ones they have.</p>
 
 
-${heading('ranking-interpretation', 'Exploring the Legends Rankings')}
+${heading('ranking-interpretation', 'Exploring the Legends Player Rankings')}
 
-<p>Between the different eras, individual seasons, age divisions and ranking methods, there are currently 496 different ways to explore the Legends Rankings.</p>
+<p>Between the different eras, individual seasons, age divisions and ranking methods, there are countless ways to explore the Legends Player Rankings.</p>
 
 <p>You might find that a player ranked outside the All-Time Top 100 was actually one of the most dominant players of a particular season. Or that someone with a relatively short career ranks incredibly highly when looking at Best 3.</p>
 
@@ -704,7 +704,7 @@ ${heading('transparency', 'The Future of Legend Points')}
 
 <p>You'll also notice that some results are worth 0 LP. That doesn't mean those results weren't impressive! They might simply fall outside the scoring cutoff or belong to a tournament category that hasn't been incorporated yet.</p>
 
-<p>I expect the Legends Rankings to continue evolving alongside PTCG Legends. There are more historical tournaments to uncover, more categories to explore and probably a few things we'll learn along the way.</p>
+<p>I expect the Legends Player Rankings to continue evolving alongside PTCG Legends. There are more historical tournaments to uncover, more categories to explore and probably a few things we'll learn along the way.</p>
 
 <p>I'm genuinely interested in hearing what the community thinks of the system and how we might improve it.</p>
 
@@ -719,7 +719,7 @@ ${heading('conclusion', 'Closing Remarks')}
 
 <p>There are generations of players who helped shape this game, developed incredible decks, won championships and created memories that many of us still talk about years later.</p>
 
-<p>I hope the Legends Rankings inspire people not only to explore the history of our game, but to become a part of it. Maybe you'll discover a great player you've never heard of, revisit the results of a tournament you attended years ago, or find yourself comparing your favorite players from entirely different generations. Who knows, maybe one day you'll find yourself lifting the World Championship trophy and becoming a Legend yourself.</p>
+<p>I hope the Legends Player Rankings inspire people not only to explore the history of our game, but to become a part of it. Maybe you'll discover a great player you've never heard of, revisit the results of a tournament you attended years ago, or find yourself comparing your favorite players from entirely different generations. Who knows, maybe one day you'll find yourself lifting the World Championship trophy and becoming a Legend yourself.</p>
 
 <p>And as for who the greatest Pokémon TCG player of all time is? I'll leave that debate to the community. (And hopefully using PTCG Legends to prove your friends wrong.)</p>
 
@@ -727,7 +727,7 @@ ${heading('conclusion', 'Closing Remarks')}
 
 <p><b>Thank you to everyone who has supported the site, contributed to the archive and helped keep the history of this incredible game alive!</b></p>
 
-<p>View the New Page: <a href='/players'>Legends Rankings</a></p>
+<p>View the New Page: <a href='/players'>Legends Player Rankings</a></p>
 
 `
 };

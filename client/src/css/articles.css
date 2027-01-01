@@ -918,6 +918,9 @@
     .articles-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .article-card {
+        margin-bottom: 65px;
+    }
 }
 @media screen and (max-width: 560px) {
     .all-articles-page {
@@ -929,6 +932,9 @@
     }
     .article-card-image {
         height: 190px;
+    }
+    .article-card {
+        margin-bottom: -10px;
     }
 }
 .archive-update-h4 {

@@ -103,7 +103,7 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
         <li><a href='/tournaments/completed'>Tournaments</a></li>
         <li><a href='/cards/DLR'>Cards</a></li>
         <li><a href='/decks'>Decks</a></li>
-        <li><a href='/players'>Players</a></li>
+        <li><a href='/players'>Rankings</a></li>
       </ul>
       <Overlay open={open} onClick={() => setOpen(false)} />
       <BurgerOpen open={open} theme={theme} className='burgered-links'>
@@ -139,7 +139,7 @@ const RightNav = forwardRef(({ open, setOpen, dark }, ref) => {
           </a>
           <a href="/players">
             <span className="material-symbols-outlined">groups</span>
-            <strong>Players</strong>
+            <strong>Player Rankings</strong>
             <span className="material-symbols-outlined mobile-nav-arrow">chevron_right</span>
           </a>
         </div>

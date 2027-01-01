@@ -4547,6 +4547,15 @@ const tournamentList = [
     "date": "Jun 18, 2016",
     "flag": mexico
     },
+    {
+        "id": "2016_KISSIMMEE",
+    "name": "Kissimmee Regionals",
+    "eventType": "regionals",
+    "eventLogo": regionals,
+    "date": "Feb 26, 2016",
+    "flag": usa,
+    "expanded": true
+    },
 ];
 
 const parseDate = (dateStr) => {

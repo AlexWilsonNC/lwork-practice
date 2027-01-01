@@ -12,7 +12,7 @@ import playPokemonProfile from '../assets/profile-pics/play-pokemon-logo.png';
 import latestSet from '../assets/sets-filter-backgrounds/me/dlr.jpg';
 import deckBuilder from '../../public/images/deckbuilder-preview.png';
 
-import article2 from '../Articles/forgottenFormat';
+import article2 from '../Articles/legend-points';
 import patreonImg from '../assets/social-media-icons/patreon-red-old-logo.png';
 
 const Container = styled.div`
@@ -245,7 +245,7 @@ const Homepage = () => {
                                         <p>We've archived newly discovered results, ranging from 2015 US Nationals to the 2022 Worlds Championships! Check out these once lost decks!</p>
                                     </div>
                                     <div className='card-date-plus-read'>
-                                        <p>Dec 4, 2026</p>
+                                        <p>Jan 1, 2027</p>
                                         <p>View Updates</p>
                                     </div>
                                 </WrappedFeature>
@@ -501,7 +501,7 @@ const Homepage = () => {
                                     <p>We've archived newly discovered results, ranging from 2015 US Nationals to the 2022 Worlds Championships! Check out these once lost decks!</p>
                                 </div>
                                 <div className='card-date-plus-read'>
-                                    <p>Dec 4, 2026</p>
+                                    <p>Jan 1, 2027</p>
                                     <p>View Updates</p>
                                 </div>
                             </WrappedFeature>

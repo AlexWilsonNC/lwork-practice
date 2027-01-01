@@ -156,8 +156,34 @@ const PlayerFlag = ({ flag }) => {
 
 
 const rankingsCache = new Map();
-
 const LP_PAGE_SIZE = 100;
+const LP_FILTERS_STORAGE_KEY = 'ptcg-legends-ranking-filters';
+
+const defaultRankingFilters = {
+    era: 'allTime',
+    season: 'all',
+    division: 'masters',
+    method: 'career',
+    region: '',
+    country: '',
+    search: '',
+    page: 1
+};
+
+const getSavedRankingFilters = () => {
+    try {
+        const saved = sessionStorage.getItem(
+            LP_FILTERS_STORAGE_KEY
+        );
+
+        return {
+            ...defaultRankingFilters,
+            ...(saved ? JSON.parse(saved) : {})
+        };
+    } catch {
+        return { ...defaultRankingFilters };
+    }
+};
 
 const formatLP = points =>
     Number(points).toLocaleString('en-US', {
@@ -174,16 +200,18 @@ const normalizePlayerSearch = value =>
 
 const LegendsRankings = () => {
 
-    const [era, setEra] = useState('allTime');
-    const [season, setSeason] = useState('all');
-    const [division, setDivision] = useState('masters');
-    const [method, setMethod] = useState('career');
+    const [savedFilters] = useState(getSavedRankingFilters);
 
-    const [region, setRegion] = useState('');
-    const [country, setCountry] = useState('');
-    const [search, setSearch] = useState('');
+    const [era, setEra] = useState(savedFilters.era);
+    const [season, setSeason] = useState(savedFilters.season);
+    const [division, setDivision] = useState(savedFilters.division);
+    const [method, setMethod] = useState(savedFilters.method);
 
-    const [page, setPage] = useState(1);
+    const [region, setRegion] = useState(savedFilters.region);
+    const [country, setCountry] = useState(savedFilters.country);
+    const [search, setSearch] = useState(savedFilters.search);
+
+    const [page, setPage] = useState(savedFilters.page);
 
     const [rankings, setRankings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -194,6 +222,35 @@ const LegendsRankings = () => {
     const resultsRef = useRef(null);
 
     const datasetKey = `${season === 'all' ? era : season}-${division}`;
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem(
+                LP_FILTERS_STORAGE_KEY,
+                JSON.stringify({
+                    era,
+                    season,
+                    division,
+                    method,
+                    region,
+                    country,
+                    search,
+                    page
+                })
+            );
+        } catch {
+            // Rankings remain functional if storage is unavailable.
+        }
+    }, [
+        era,
+        season,
+        division,
+        method,
+        region,
+        country,
+        search,
+        page
+    ]);
 
     const seasonOptions = Array.from(
         { length: 2027 - 2000 + 1 },
@@ -283,7 +340,7 @@ const LegendsRankings = () => {
                     console.error(error);
 
                     setError(
-                        'The Legends Rankings are currently unavailable.'
+                        'The Legends Player Rankings are currently unavailable.'
                     );
                 }
 
@@ -359,8 +416,19 @@ const LegendsRankings = () => {
     ]);
 
     const countryCodes = useMemo(() => {
+        const representedCountries = new Set(
+            sortedRankings
+                .map(player => player.flag)
+                .filter(code =>
+                    code &&
+                    Object.prototype.hasOwnProperty.call(
+                        playerCountryDropdown,
+                        code
+                    )
+                )
+        );
 
-        return Object.keys(playerCountryDropdown)
+        return Array.from(representedCountries)
             .filter(code =>
                 !region ||
                 regions[region]?.includes(code)
@@ -371,7 +439,29 @@ const LegendsRankings = () => {
                 )
             );
 
-    }, [region]);
+    }, [sortedRankings, region]);
+
+    useEffect(() => {
+        if (
+            loading ||
+            error ||
+            rankingsCache.get(datasetKey) !== rankings
+        ) {
+            return;
+        }
+
+        if (country && !countryCodes.includes(country)) {
+            setCountry('');
+            setPage(1);
+        }
+    }, [
+        country,
+        countryCodes,
+        loading,
+        error,
+        rankings,
+        datasetKey
+    ]);
 
     const totalPlayers = filteredRankings.length;
 
@@ -512,7 +602,7 @@ const LegendsRankings = () => {
                 <div className="pd-eyebrow">
                     Pokémon Trading Card Game
                 </div>
-                <h1>Legends Rankings</h1>
+                <h1>Player Rankings</h1>
                 <div className="lp-segmented">
                     {eraOptions.map(([value, label]) => (
                         <button
@@ -1358,7 +1448,7 @@ const Players = () => {
 
                 <meta
                     name="twitter:description"
-                    content="Discover the greatest Pokémon TCG players of all time through the Legends Rankings and Legend Points (LP)."
+                    content="Discover the greatest Pokémon TCG players of all time through the Legends Player Rankings and Legend Points (LP)."
                 />
             </Helmet>
 
@@ -1385,7 +1475,7 @@ const Players = () => {
                             leaderboard
                         </span>
 
-                        Legends Rankings
+                        Player Rankings
                     </button>
 
                     <button
